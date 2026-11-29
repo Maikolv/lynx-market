@@ -314,9 +314,9 @@ def duracion(f) -> float:
                                 capture_output=True, text=True).stdout)
 
 
-# Voces grabadas cuando el programa se llamaba «Actinver Terminal»: se quita solo ese nombre (al final de «Miguel 1» y al
-# inicio de «Miguel 4», entre pausas medidas con silencedetect); no se sintetiza ninguna voz.
-RECORTES = {"Miguel 1": (0.0, 12.40), "Miguel 4": (1.95, None)}
+# «Miguel 1», «Miguel 4» y «Audio pt1» se regrabaron el 29-nov con el nombre Lynx Market (Miguel también lee la parte
+# que antes decía Daniela); ya no hace falta recortar. Formato: {voz: (inicio_s, fin_s | None)}.
+RECORTES: dict[str, tuple[float, float | None]] = {}
 
 
 def audio(origen, destino, pausa=0.5, recorte=None):

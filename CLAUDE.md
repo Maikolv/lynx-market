@@ -58,8 +58,9 @@ El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, pue
 - **Gemini:** generó y verificó el Excel del portafolio óptimo (`entregables/gemini/…_Gemini.xlsx`, mismos pesos que
   el id 7, diferencia < 1e-6); capturado en «Mis portafolios» como id 8. El código lo programaron Claude y Codex: así
   lo dicen el informe, los guiones y el video. Nunca atribuir el código a Gemini.
-- Video: portada «Finanzas en la Era de la IA · Lynx Market»; en las voces de Miguel 1 y Miguel 4 se recortó solo el
-  nombre viejo (`RECORTES` en `scripts/video_final.py`), sin voces sintéticas.
+- Video: portada «Finanzas en la Era de la IA · Lynx Market». El 29-nov Miguel regrabó «Miguel 1», «Miguel 4» y la
+  parte que decía Daniela («Audio pt1») con el nombre Lynx Market; ya no hay recortes. Dura 4 min 11 s; YouTube y TikTok
+  nuevos (enlaces en `data/medios/equipo.json`), Drive con los mismos enlaces (nueva versión del archivo).
 
 ## Estado comprobado: demo pública y cierre del desarrollo (27-nov-2026)
 

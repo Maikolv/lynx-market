@@ -2,6 +2,14 @@
  "preambulo": "# Changelog\r\n\r\nFormato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.\r\n\r\n",
  "versiones": [
   {
+   "version": "110",
+   "fecha": "29-nov-2026",
+   "titulo": "Voces regrabadas con el nombre Lynx Market",
+   "commit": null,
+   "cifras": {},
+   "texto": "## 29-nov-2026 — Voces regrabadas con el nombre Lynx Market\r\n\r\n- **Voces:** Miguel regrabó la apertura, el cierre y la parte que decía Daniela (ahora menciona a Gemini); se quitaron los\r\n  recortes de audio (`RECORTES` vacío). Los audios anteriores quedan archivados en `data/medios/video/voces/_retirados_20261129/`.\r\n- **Subtítulos:** la acotación «(en pantalla: …)» pasó a la columna Pantalla del guion para que no aparezca como subtítulo.\r\n- **Video:** 4 min 11 s en horizontal, vertical y TikTok; YouTube y TikTok resubidos, Drive actualizado como nueva versión\r\n  (mismos enlaces). Informe (Docs y PDF) con el enlace y el código QR nuevos de YouTube.\r\n\r\n"
+  },
+  {
    "version": "109",
    "fecha": "28-nov-2026",
    "titulo": "Lynx Market: nombre del equipo, Gemini y video «Finanzas en la Era de la IA»",
