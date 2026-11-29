@@ -34,6 +34,15 @@ const v = (texto) => new Paragraph({ numbering: { reference: "v", level: 0 }, sp
 const dice = (quien, texto) => new Paragraph({ spacing: { after: 120 }, indent: { left: 360 },
   border: { left: { style: BorderStyle.SINGLE, size: 18, color: ROJO, space: 8 } },
   children: [new TextRun({ text: `${quien}: `, bold: true, color: ROJO }), new TextRun({ text: `«${texto}»` })] });
+// Recuadro «Para no olvidar» al final de cada bloque.
+const recuadro = (r) => new Table({ width: { size: 9360, type: WidthType.DXA }, columnWidths: [9360], rows: [new TableRow({ cantSplit: true, children: [
+  new TableCell({ width: { size: 9360, type: WidthType.DXA }, shading: { fill: "F6E9E8", type: ShadingType.CLEAR, color: "auto" },
+    margins: { top: 80, bottom: 80, left: 140, right: 140 },
+    borders: { top: { style: BorderStyle.SINGLE, size: 4, color: ROJO }, bottom: { style: BorderStyle.SINGLE, size: 4, color: ROJO },
+      left: { style: BorderStyle.SINGLE, size: 18, color: ROJO }, right: { style: BorderStyle.SINGLE, size: 4, color: ROJO } },
+    children: [new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "Para no olvidar", bold: true, color: ROJO })] }),
+      ...r.clave.map((c) => new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "✓ ", bold: true, color: ROJO }), new TextRun(c)] })),
+      new Paragraph({ spacing: { before: 60 }, children: [new TextRun({ text: "Cede la palabra: ", bold: true }), new TextRun({ text: r.pasa, italics: true })] })] })] })] });
 const ANCHO = 9360;
 function tabla(cab, filas, anchos) {
   const borde = { style: BorderStyle.SINGLE, size: 4, color: "BFBFBF" };
@@ -95,6 +104,44 @@ const BLOQUES = [
       "Cerrar con el aviso: no es asesoría de inversión."] },
 ];
 
+// Ayudas de memoria por bloque (mismo orden que BLOQUES): lo esencial que no puede faltar y la frase para ceder la palabra.
+const RECUERDA = [
+  { clave: ["Decir el nombre del equipo y del programa: Lynx Market.", "Decir la temática: «Finanzas en la Era de la IA».",
+      "Aclarar: proyecto escolar, sin afiliación con Grupo Actinver; la terminal no envía órdenes."],
+    pasa: "«Daniela nos explica cómo usamos la inteligencia artificial.»" },
+  { clave: ["Gemini: código de optimización y Excel con Solver del portafolio óptimo.",
+      "El portafolio se ingresó en Lynx Market sin modificar el programa.",
+      "Lynx Market lo programamos antes con Claude y Codex; las decisiones y capturas fueron del equipo."],
+    pasa: "«Valeria presenta nuestro plan de inversión inicial.»" },
+  { clave: [`Seis instrumentos, tres sectores, perfil agresivo, seis semanas.`,
+      `Micron pesaba ${pct(d.inicial.posiciones[0].peso)}: casi el tope del Reto.`, "Reconocer que la concentración fue la decisión de mayor riesgo."],
+    pasa: "«Daniela cuenta cómo le dimos seguimiento.»" },
+  { clave: ["34 capturas del portal y 9 movimientos en octubre.", `Al 30 de octubre: ${mxn(oct.valor)} (${pct(oct.rend, 2)}).`,
+      "Los movimientos salen de comparar capturas; no hay datos inventados."],
+    pasa: "«Valeria analiza a Micron, nuestra mayor posición.»" },
+  { clave: ["Fundamental: buena empresa (liquidez, poca deuda, alta rentabilidad, P/E bajo).",
+      "Técnico: precio bajo sus medias de 20 y 50 días, MACD negativo, RSI 42: tendencia bajista.",
+      "Mensaje: la empresa era buena; el problema fue el precio y la concentración."],
+    pasa: "«Camila presenta el riesgo y el resultado final.»" },
+  { clave: [`Resultado: ${mxn(fin.valor)} (${pct(fin.rend, 2)}) contra NAFTRAC ${pct(bm.rendimiento, 2)}.`,
+      `Riesgo: desviación diaria ${pct(r.desv_diaria, 2)} y VaR 95 % de ${pct(r.var95_historico_diario, 2)} (19 de cada 20 días).`,
+      "Causa: casi la mitad del dinero en una sola acción."],
+    pasa: "«Miguel presenta el portafolio idóneo con Markowitz.»" },
+  { clave: [`Tope de ${pct(id.especificacion.peso_max, 0)} por emisora; 16 instrumentos; máximo Sharpe ${m.sharpe.toFixed(2)}.`,
+      "Gemini llegó a los mismos pesos; está en Mis portafolios como «Portafolio óptimo de Gemini».",
+      `Honestidad: fuera de muestra el Sharpe fue ${oos.propuesta.sharpe.toFixed(2)} contra ${oos["1/N"].sharpe.toFixed(2)} de 1/N; la ventaja no está demostrada.`],
+    pasa: "(Miguel sigue con Telegram.)" },
+  { clave: ["Telegram avisa movimientos significativos y cambios del plan.", "Solo informa: la decisión y la orden siempre son del equipo."],
+    pasa: "«Camila cierra con lo que aprendimos.»" },
+  { clave: ["Tres lecciones: medir la concentración, compararse con 1/N y la IA no adivina el futuro.",
+      "Mencionar el video (4 min 11 s) si hay tiempo.", "Cerrar con «no es asesoría de inversión» y dar las gracias."],
+    pasa: "«¿Tienen alguna pregunta?»" },
+];
+if (RECUERDA.length !== BLOQUES.length) throw new Error("RECUERDA debe tener una entrada por bloque");
+
+// Preguntas que conviene que conteste cada quien (índices de PREGUNTAS, definida abajo).
+const SUYAS = { [MIGUEL]: [1, 3, 7, 5], [DANIELA]: [4], [VALERIA]: [6], [CAMILA]: [2, 0] };
+
 const PREGUNTAS = [
   ["¿Por qué perdieron si usaron IA?", "Porque la decisión de concentrar casi 50 % en Micron fue nuestra y el sector cayó. La IA midió ese riesgo; no lo evitamos a tiempo. Por eso la propuesta final limita cada emisora a 10 %."],
   ["¿Qué es el Sharpe?", "Rendimiento por encima de la tasa libre de riesgo (CETES 28) por cada unidad de riesgo (desviación estándar). Markowitz busca el portafolio con el Sharpe más alto: el tangente."],
@@ -120,6 +167,24 @@ const RUBRICA = [
   ["Anexos: capturas, códigos, cursos, video", "Anexos A–F"],
 ];
 
+// Tarjeta por integrante: sus bloques, lo esencial, qué mostrar y sus preguntas.
+function tarjeta(quien, n) {
+  const mios = BLOQUES.map((x, k) => ({ ...x, r: RECUERDA[k] })).filter((x) => x.quien === quien);
+  return [
+    ...(n ? [new Paragraph({ children: [new PageBreak()] })] : []),
+    h2(`Tarjeta de ${quien}`),
+    p([b("Te toca: "), mios.map((x) => `${x.tit} (${x.min})`).join("; ") + "."]),
+    ...mios.flatMap((x) => [
+      p([b(x.tit)], { spacing: { before: 120, after: 60 } }),
+      ...x.r.clave.map((c) => v(c)),
+      v([b("Mostrar: "), x.muestra]),
+      v([b("Al terminar: "), x.r.pasa])]),
+    p([b("Preguntas que te conviene contestar:")], { spacing: { before: 120, after: 60 } }),
+    ...SUYAS[quien].map((q) => v([b(`${PREGUNTAS[q][0]} `), PREGUNTAS[q][1]])),
+    p([b("Recuerda: "), "habla con cifras exactas, mira al público y no a la pantalla, y si no sabes algo di que lo revisaremos; nunca inventes un dato."], { spacing: { before: 120 } }),
+  ];
+}
+
 const cont = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: "Guion y notas para la exposición", bold: true, size: 40, color: ROJO })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 }, children: [new TextRun({ text: `Equipo ${EQUIPO} · Concurso «Finanzas en la Era de la IA» · Reto Actinver 2026`, size: 22, color: GRIS })] }),
@@ -142,8 +207,12 @@ const cont = [
     ["CETES 28 (tasa libre de riesgo)", pct(d.cetes28.valor, 2)]], [4300, 5060]),
   new Paragraph({ children: [new PageBreak()] }),
   h1("Guion por bloque"),
-  ...BLOQUES.flatMap((x) => [h2(`${x.tit} · ${x.min} · ${x.quien}`), dice(x.quien, x.dice),
-    p([b("Mostrar: "), x.muestra]), ...x.notas.map((n) => v([i("Nota: "), n]))]),
+  ...BLOQUES.flatMap((x, k) => [h2(`${x.tit} · ${x.min} · ${x.quien}`), dice(x.quien, x.dice),
+    p([b("Mostrar: "), x.muestra]), ...x.notas.map((n) => v([i("Nota: "), n])), recuadro(RECUERDA[k])]),
+  new Paragraph({ children: [new PageBreak()] }),
+  h1("Tarjetas por integrante"),
+  p("Una tarjeta por persona para repasar antes de exponer y tener a la mano: qué bloques le tocan, lo esencial que no puede olvidar, qué mostrar y qué preguntas le conviene contestar."),
+  ...[MIGUEL, DANIELA, VALERIA, CAMILA].flatMap((quien, n) => tarjeta(quien, n)),
   new Paragraph({ children: [new PageBreak()] }),
   h1("Cómo usamos la IA para construir los portafolios"),
   p("Explicación para la exposición y para preguntas. Resume el proceso de principio a fin:"),
