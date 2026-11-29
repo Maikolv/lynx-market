@@ -170,9 +170,9 @@ function propuesta() {
 
 const portada = [
   new Paragraph({ spacing: { before: 1400, after: 300 }, alignment: AlignmentType.CENTER,
-    children: [new TextRun({ text: "Concurso Finanzas IA — Reto Actinver 2026", bold: true, size: 40, color: ROJO })] }),
+    children: [new TextRun({ text: "Finanzas en la Era de la IA — Reto Actinver 2026", bold: true, size: 40, color: ROJO })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: "Informe escrito", size: 30 })] }),
-  ...[["Nombre del concurso", "Reto Actinver 2026 — Concurso Finanzas IA"],
+  ...[["Nombre del concurso", "Concurso «Finanzas en la Era de la IA» — Reto Actinver 2026"],
     ["Nombre del equipo", eq.equipo],
     ["Nombres completos de los integrantes", eq.integrantes && eq.integrantes.join(", ").replace(/, ([^,]+)$/, " y $1")],
     ["Carrera", eq.carrera], ["Matrículas", eq.matriculas && Object.entries(eq.matriculas).map(([n, m]) => `${n}: ${m}`).join("; ")],
@@ -333,7 +333,7 @@ const anexos = [h1("Anexos"),
   fuente("Google Drive y YouTube «no listado»: los ve cualquier persona con el enlace; los mismos archivos MP4 van en el ZIP de la entrega.")] : [])];
 
 const doc = new Document({
-  creator: "Equipo Reto Actinver 2026", title: "Informe escrito — Concurso Finanzas IA",
+  creator: "Equipo Reto Actinver 2026", title: "Informe escrito — Finanzas en la Era de la IA",
   styles: { default: { document: { run: { font: FUENTE, size: 20 } } },
     paragraphStyles: [
       { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FUENTE, size: 28, bold: true, color: ROJO }, paragraph: { spacing: { before: 240, after: 160 }, keepNext: true, outlineLevel: 0 } },

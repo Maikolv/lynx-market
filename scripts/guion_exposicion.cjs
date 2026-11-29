@@ -122,7 +122,7 @@ const RUBRICA = [
 
 const cont = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: "Guion y notas para la exposición", bold: true, size: 40, color: ROJO })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 }, children: [new TextRun({ text: `Equipo ${EQUIPO} · Concurso «Finanzas en la era de la IA» · Reto Actinver 2026`, size: 22, color: GRIS })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 }, children: [new TextRun({ text: `Equipo ${EQUIPO} · Concurso «Finanzas en la Era de la IA» · Reto Actinver 2026`, size: 22, color: GRIS })] }),
   h1("Cómo usar este guion"),
   v("Duración sugerida: 11 minutos más 4 de preguntas. Cada bloque dice quién habla, qué decir, qué mostrar y notas para responder."),
   v("Antes de exponer: abrir Lynx Market (start.bat, http://127.0.0.1:8765) en las pestañas Mis portafolios, Ficha técnica (MU), Propuestas y Alertas; tener el PDF del informe y el video listos."),

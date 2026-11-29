@@ -1,10 +1,10 @@
-# Guion del video — Lynx Market · Finanzas en la era de la IA
+# Guion del video — Lynx Market · Finanzas en la Era de la IA
 
 **Equipo:** Lynx Market (por los mercados alcista y bajista: bull y bear market).
 
 **Voces (en off, nadie aparece a cámara):** Miguel, Daniela, Valeria y Camila.
 
-**Formato:** grabación de la pantalla de la terminal con voz en off; 1920×1080 para la presentación y 1080×1920 para TikTok. Duración: 2 min 42 s.
+**Formato:** grabación de la pantalla de la terminal con voz en off; 1920×1080 para la presentación y 1080×1920 para TikTok. Duración del video final: 4 min 11 s (los tiempos de la tabla son los del guion hablado; el video agrega la portada, la tarjeta de Gemini y las pantallas).
 
 **Advertencia fija en pantalla:** «Proyecto escolar independiente. No afiliado a Grupo Actinver. No es asesoría de inversión.»
 
@@ -31,7 +31,7 @@
 
 **Gemini en el video:** después del bloque de Markowitz, una tarjeta sin voz dice que Gemini generó el código de optimización y el Excel con Solver del portafolio óptimo (mismos pesos que Lynx Market, ingresado sin modificar el programa). La terminal la programaron Claude y Codex, como dice la voz de 0:08.
 
-## Correspondencia con el proyecto «Finanzas en la era de la IA»
+## Correspondencia con el proyecto «Finanzas en la Era de la IA»
 
 | Requisito del informe | Dónde lo cubre el video |
 |---|---|
