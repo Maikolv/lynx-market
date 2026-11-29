@@ -5,7 +5,7 @@ comprueba `tests/test_seguridad.py::test_no_existen_rutas_de_ordenes_reales`).
 
 ## Cómo usarlo
 
-1. Abre la terminal (`launcher\ActinverTerminal.exe` o `uv run terminal iniciar`) y ve a **Más**.
+1. Abre la terminal (`launcher\LynxMarket.exe` o `uv run terminal iniciar`) y ve a **Más**.
 2. **Velas**:
    - elige el instrumento, el intervalo (1 min a 1 día) y el rango;
    - pulsa **Actualizar desde proveedor**;

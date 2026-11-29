@@ -35,7 +35,7 @@ La skill codebase-memory se intentó mediante list_projects y devolvió Transpor
 
 ## Pruebas reproducibles
 
-Desde actinver-terminal:
+Desde lynx-market:
 
 ```powershell
 node --test tests/mesa.test.mjs tests/mesa_paridad.test.mjs tests/riesgo_nq_referencia.test.mjs tests/navegacion.test.mjs tests/guias.test.mjs

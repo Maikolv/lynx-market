@@ -2,19 +2,19 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "actinver-terminal",
+      "name": "lynx-market",
       "runtimeExecutable": "uv",
       "runtimeArgs": ["run", "terminal", "iniciar", "--sin-navegador"],
       "port": 8765
     },
     {
-      "name": "actinver-terminal-verificacion",
+      "name": "lynx-market-verificacion",
       "runtimeExecutable": "cmd",
       "runtimeArgs": ["/c", "set TERMINAL_SIN_MOTOR=1&& uv run uvicorn terminal.app:app --host 127.0.0.1 --port 8766"],
       "port": 8766
     },
     {
-      "name": "actinver-terminal-demo",
+      "name": "lynx-market-demo",
       "runtimeExecutable": "uv",
       "runtimeArgs": ["run", "terminal", "demo", "--sin-navegador"],
       "port": 8765

@@ -55,7 +55,7 @@ E           File "<string>", line 30, in <module>
 E         AssertionError
 E         
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['C:\\Users\\MIKE\\Desktop\\Repos\\actinver-terminal\\.venv\\Scripts\\python.exe', '-c', "\nimpo...to set cwd to temp dir\nTraceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError\n').returncode
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\MIKE\\Desktop\\Repos\\lynx-market\\.venv\\Scripts\\python.exe', '-c', "\nimpo...to set cwd to temp dir\nTraceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError\n').returncode
 
 tests\test_arranque_lectura.py:50: AssertionError
 =========================== short test summary info ===========================

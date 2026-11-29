@@ -5,7 +5,7 @@ using System.Net;
 using System.Threading;
 using System.Windows.Forms;
 
-internal static class ActinverTerminal
+internal static class LynxMarket
 {
     private const string LocalUrl = "http://127.0.0.1:8765/";
     private const string HealthUrl = "http://127.0.0.1:8765/api/estado";
@@ -18,7 +18,7 @@ internal static class ActinverTerminal
         if (!File.Exists(script))
         {
             MessageBox.Show("No encuentro el iniciador junto a este ejecutable. Mantenga el archivo .exe en la carpeta launcher del proyecto.",
-                "Actinver Terminal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                "Lynx Market", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
 
@@ -36,7 +36,7 @@ internal static class ActinverTerminal
             catch (Exception ex)
             {
                 MessageBox.Show("No pude iniciar la terminal: " + ex.Message,
-                    "Actinver Terminal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Lynx Market", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -47,7 +47,7 @@ internal static class ActinverTerminal
         if (!IsHealthy())
         {
             MessageBox.Show("La terminal no respondio. Abra iniciar-remoto.bat en el proyecto para ver el motivo, o revise data\\terminal_errores.log.",
-                "Actinver Terminal", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                "Lynx Market", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
@@ -58,7 +58,7 @@ internal static class ActinverTerminal
         catch (Exception ex)
         {
             MessageBox.Show("La terminal esta encendida, pero no pude abrir el navegador: " + ex.Message + "\n" + LocalUrl,
-                "Actinver Terminal", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                "Lynx Market", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 

@@ -1,4 +1,4 @@
-# PRD — Actinver Terminal
+# PRD — Lynx Market
 
 Documento de producto vigente al **30-sep-2026**. El PRD original (22-sep) con casos de uso y requisitos numerados está en [02-prd.md](02-prd.md); este archivo lo actualiza con lo añadido para el Reto Actinver 2026.
 

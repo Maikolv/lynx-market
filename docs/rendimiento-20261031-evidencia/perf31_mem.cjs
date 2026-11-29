@@ -1,5 +1,5 @@
 const fs=require('fs'),cp=require('child_process'),{chromium}=require('./ui-check/node_modules/playwright');
-const ev='C:/Users/MIKE/Desktop/Repos/actinver-terminal/docs/rendimiento-20261031-evidencia',url='http://127.0.0.1:8796';
+const ev='C:/Users/MIKE/Desktop/Repos/lynx-market/docs/rendimiento-20261031-evidencia',url='http://127.0.0.1:8796';
 (async()=>{const out=[];for(let i=0;i<3;i++)for(const phase of ['antes','despues']){
 const b=await chromium.launch({executablePath:'C:/Users/MIKE/AppData/Local/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-win64/chrome-headless-shell.exe'}),c=await b.newContext({viewport:{width:1440,height:1000}});
 await c.route('**/*',r=>{const u=r.request().url();if(!u.startsWith(url))return r.abort();if(phase==='antes'&&u.endsWith('/mesa.mjs'))return r.fulfill({contentType:'text/javascript',body:fs.readFileSync(ev+'/mesa.mjs.antes','utf8')});if(phase==='antes'&&u.endsWith('/mesa.html'))return r.fulfill({contentType:'text/html',body:fs.readFileSync(ev+'/mesa.html.antes','utf8')});return r.continue();});

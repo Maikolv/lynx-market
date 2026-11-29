@@ -249,7 +249,7 @@ def actualizar(con, ajustes, ahora=None, env=None, cliente=None):
                 continue
         propio = cliente is None
         cli = cliente or httpx.Client(timeout=8, follow_redirects=False,
-                                      headers={"User-Agent": "actinver-terminal/0.26 (investigacion local)"})
+                                      headers={"User-Agent": "lynx-market/0.26 (investigacion local)"})
         adapter = CONECTORES[fid](con, cfg, clave, cliente=cli)
         estado, mensaje, nuevos = "ok", "Consulta completada", 0
         try:

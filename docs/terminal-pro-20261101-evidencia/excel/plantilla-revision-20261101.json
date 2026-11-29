@@ -10,7 +10,7 @@
   "Guía": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Plantilla del modelo de Markowitz",
+     "DATOS SINTÉTICOS · Lynx Market · Plantilla del modelo de Markowitz",
      "General"
     ],
     "A2": [
@@ -216,7 +216,7 @@
   "Paramétrico Acelera": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Ejercicio del Taller de Portafolios (Acelera)",
+     "DATOS SINTÉTICOS · Lynx Market · Ejercicio del Taller de Portafolios (Acelera)",
      "General"
     ],
     "A2": [
@@ -930,7 +930,7 @@
   "Histórico Datos": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Precios (MXN) y rendimientos diarios",
+     "DATOS SINTÉTICOS · Lynx Market · Precios (MXN) y rendimientos diarios",
      "General"
     ],
     "A2": [
@@ -6028,7 +6028,7 @@
   "Histórico Modelo": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Modelo de Markowitz · plantilla con sus datos",
+     "DATOS SINTÉTICOS · Lynx Market · Modelo de Markowitz · plantilla con sus datos",
      "General"
     ],
     "A2": [

@@ -1,6 +1,6 @@
-# Guía paso a paso para abrir Actinver Terminal
+# Guía paso a paso para abrir Lynx Market
 
-[Repositorio en GitHub](https://github.com/Maikolv/actinver-terminal)
+[Repositorio en GitHub](https://github.com/Maikolv/lynx-market)
 
 | Ruta | Cuándo elegirla | Datos |
 |---|---|---|
@@ -10,7 +10,7 @@
 
 ## Ruta A — Demo en el navegador
 
-1. Abra la [portada pública](https://maikolv.github.io/actinver-terminal/) y busque el aviso **DATOS SIMULADOS**.
+1. Abra la [portada pública](https://maikolv.github.io/lynx-market/) y busque el aviso **DATOS SIMULADOS**.
 2. Pulse **Abrir la estación (demo)**. El monitor muestra los instrumentos y la columna **Dato** marca sus precios como **SIMULADO**.
 3. Pulse `/` para enfocar **Buscar instrumento**. Escriba, por ejemplo, `XOM` y pulse Enter para seleccionar la primera coincidencia. Use ↑ y ↓ para cambiar de fila. El filtro **Con gráfico en esta foto** deja solo los instrumentos con serie histórica.
 4. En el celular verá **Monitor**, **Gráfico** y **Detalle**. Toque una fila para abrir **Gráfico**.
@@ -58,13 +58,13 @@ Cierre y vuelva a abrir PowerShell. Compruebe que `git --version` y `uv --versio
 $repos = Join-Path $env:USERPROFILE 'Repos'
 New-Item -ItemType Directory -Path $repos -Force | Out-Null
 Set-Location -LiteralPath $repos
-git clone https://github.com/Maikolv/actinver-terminal.git
-Set-Location -LiteralPath .\actinver-terminal
+git clone https://github.com/Maikolv/lynx-market.git
+Set-Location -LiteralPath .\lynx-market
 uv sync
 if (-not (Test-Path -LiteralPath .env)) { copy .env.example .env }
 ```
 
-Si ya tiene el repositorio, entre en su carpeta actual, incluso si se llama `actinver-terminal`, y ejecute `git pull --ff-only` antes de `uv sync`. La copia de `.env.example` conserva cualquier `.env` que ya exista.
+Si ya tiene el repositorio, entre en su carpeta actual, incluso si se llama `lynx-market`, y ejecute `git pull --ff-only` antes de `uv sync`. La copia de `.env.example` conserva cualquier `.env` que ya exista.
 
 En la prueba, clonar tomó 43 segundos y `uv sync` tomó 2 minutos y 26 segundos, con Git y uv ya instalados. La primera descarga depende de su conexión y de los paquetes que uv tenga guardados.
 

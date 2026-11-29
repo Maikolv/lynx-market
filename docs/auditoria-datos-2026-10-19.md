@@ -16,4 +16,4 @@
 
 ## Recomendación
 
-Abre siempre la terminal con el lanzador (`launcher\ActinverTerminal.exe`), que usa el puerto 8765 y tus datos reales. Si una página no muestra datos, revisa primero que la dirección sea `127.0.0.1:8765` o `localhost:8765`.
+Abre siempre la terminal con el lanzador (`launcher\LynxMarket.exe`), que usa el puerto 8765 y tus datos reales. Si una página no muestra datos, revisa primero que la dirección sea `127.0.0.1:8765` o `localhost:8765`.

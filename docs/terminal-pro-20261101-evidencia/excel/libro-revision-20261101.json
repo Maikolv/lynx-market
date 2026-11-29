@@ -12,7 +12,7 @@
   "Guía": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · 2 portafolio(s) del generador",
+     "DATOS SINTÉTICOS · Lynx Market · 2 portafolio(s) del generador",
      "General"
     ],
     "A2": [
@@ -174,7 +174,7 @@
   "Resumen": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Resumen de portafolios",
+     "DATOS SINTÉTICOS · Lynx Market · Resumen de portafolios",
      "General"
     ],
     "A2": [
@@ -324,7 +324,7 @@
   "P1 Datos": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Precios (MXN) y rendimientos diarios",
+     "DATOS SINTÉTICOS · Lynx Market · Precios (MXN) y rendimientos diarios",
      "General"
     ],
     "A2": [
@@ -11494,7 +11494,7 @@
   "P1 Modelo": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Modelo de Markowitz · MUESTRA SINTÉTICA A",
+     "DATOS SINTÉTICOS · Lynx Market · Modelo de Markowitz · MUESTRA SINTÉTICA A",
      "General"
     ],
     "A2": [
@@ -12460,7 +12460,7 @@
   "P2 Datos": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Precios (MXN) y rendimientos diarios",
+     "DATOS SINTÉTICOS · Lynx Market · Precios (MXN) y rendimientos diarios",
      "General"
     ],
     "A2": [
@@ -19574,7 +19574,7 @@
   "P2 Modelo": {
    "celdas": {
     "A1": [
-     "DATOS SINTÉTICOS · Actinver Terminal · Modelo de Markowitz · MUESTRA SINTÉTICA B",
+     "DATOS SINTÉTICOS · Lynx Market · Modelo de Markowitz · MUESTRA SINTÉTICA B",
      "General"
     ],
     "A2": [

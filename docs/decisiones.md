@@ -3,7 +3,7 @@
 Formato: contexto → decisión → consecuencias. Fecha de todas: 2026-09-22.
 
 ### D-01 Repositorio central nuevo
-Contexto: 63 repositorios con pilas y licencias heterogéneas. Decisión: crear `actinver-terminal` y depender solo de bibliotecas publicadas. Consecuencias: builds reproducibles (`uv.lock`), sin acoplar a código de terceros no mantenido.
+Contexto: 63 repositorios con pilas y licencias heterogéneas. Decisión: crear `lynx-market` y depender solo de bibliotecas publicadas. Consecuencias: builds reproducibles (`uv.lock`), sin acoplar a código de terceros no mantenido.
 
 ### D-02 Un proceso Python + SQLite + HTML nativo
 Contexto: uso local, un usuario. Decisión: FastAPI sirve API e interfaz estática; SQLite en `data/`. Alternativas descartadas: Node/React (cadena de build), Postgres/Supabase (servicio adicional, RLS innecesario sin multiusuario), Electron (peso). Consecuencias: arranque con un comando; sin cuentas ni autenticación (no hay acceso remoto).
@@ -57,7 +57,7 @@ Descartados: Stooq (desafío anti-bot), Yahoo (acceso automatizado restringido, 
 - Números sueltos y errores tipográficos de las listas del encargo → no se tratan como metas ni requisitos.
 - Requisitos de sitio público → evaluados en la [matriz de aplicabilidad](matriz.md).
 
-### D-18 Renombre a `actinver-terminal`
+### D-18 Renombre a `lynx-market`
 Contexto: el nombre `terminal-portafolios` no reflejaba que el uso inmediato es el Reto Actinver 2026. Decisión: renombrar paquete, carpeta y referencias en documentación. Consecuencias: ninguna funcional; solo nombres.
 
 ### D-19 Reglas del Reto Actinver como configuración, no como código
@@ -156,7 +156,7 @@ Decisión: se usa desde su clon local (GPL-3.0), sin incorporarlo al código MIT
 Decisión: Kronos (torch + pesos de Hugging Face) y whisper (torch) quedan con interfaz y pruebas, sin descarga. Descargar torch, del orden de cientos de MB, requiere autorización explícita del usuario.
 
 ### D-45 Repositorio `reto-actinver`
-Contexto: la instrucción nombra `reto-actinver`, que no existe localmente. Decisión: se trabaja sobre `actinver-terminal`, que es el repositorio del Reto, en la rama `ampliacion-integral`, sin renombrarlo.
+Contexto: la instrucción nombra `reto-actinver`, que no existe localmente. Decisión: se trabaja sobre `lynx-market`, que es el repositorio del Reto, en la rama `ampliacion-integral`, sin renombrarlo.
 
 ### D-46 Pronóstico al cierre del Reto y barrera de decisión
 Contexto: se pidió un pronóstico hasta el 13-nov en MXN que influya en el plan solo con ventaja demostrada. Decisión: horizonte dinámico de sesiones BMV y precios del SIC × tipo de cambio ya publicado. El pronóstico solo influye si, en la prueba final intacta y después de costos, supera a «sin cambio», a pesos iguales y a la estrategia actual (media histórica, como el optimizador), con DM p < 0.05 frente a cada referencia de error. Con los datos al 30-sep no la supera: se muestra «señal experimental: sin ventaja demostrada» y el plan sigue el método actual. Kronos no se añade sin una prueba medida que quepa en memoria y mejore fuera de muestra. Ver `docs/pronostico-reto.md`.

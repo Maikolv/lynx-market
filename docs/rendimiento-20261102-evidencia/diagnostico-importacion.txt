@@ -41,7 +41,7 @@ E           File "<string>", line 8, in <module>
 E         AssertionError: ['sklearn', 'sklearn.__check_build', 'sklearn.__check_build._check_build', 'sklearn._config', 'sklearn._cyutility', 'sklearn._distributor_init', 'sklearn._loss', 'sklearn._loss._loss', 'sklearn._loss.link', 'sklearn._loss.loss', 'sklearn.base', 'sklearn.callback', 'sklearn.callback._base', 'sklearn.callback._callback_context', 'sklearn.callback._callback_support', 'sklearn.callback._progressbar', 'sklearn.callback._scoring_monitor', 'sklearn.callback._transport', 'sklearn.covariance', 'sklearn.covariance._elliptic_envelope']
 E         
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['C:\\Users\\MIKE\\Desktop\\Repos\\actinver-terminal\\.venv\\Scripts\\python.exe', '-c', "\nimpo...ring_monitor\', \'sklearn.callback._transport\', \'sklearn.covariance\', \'sklearn.covariance._elliptic_envelope\']\n').returncode
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\MIKE\\Desktop\\Repos\\lynx-market\\.venv\\Scripts\\python.exe', '-c', "\nimpo...ring_monitor\', \'sklearn.callback._transport\', \'sklearn.covariance\', \'sklearn.covariance._elliptic_envelope\']\n').returncode
 
 tests\test_arranque_lectura.py:36: AssertionError
 =========================== short test summary info ===========================

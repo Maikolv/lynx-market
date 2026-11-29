@@ -1,6 +1,6 @@
 # Centro de investigación — fuentes cuantitativas y herramientas
 
-Implementado el 11-oct-2026 en `actinver-terminal`. Abra **Más → Investigación**.
+Implementado el 11-oct-2026 en `lynx-market`. Abra **Más → Investigación**.
 
 ## Uso
 

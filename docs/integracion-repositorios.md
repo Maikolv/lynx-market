@@ -28,7 +28,7 @@ proveedor:
 
 ## 1. Matriz de repositorios
 
-Nota sobre licencias: `actinver-terminal` está en GitHub. **No se copia código GPL/AGPL/LGPL dentro del repositorio**, por
+Nota sobre licencias: `lynx-market` está en GitHub. **No se copia código GPL/AGPL/LGPL dentro del repositorio**, por
 las obligaciones que trae distribuirlo. Esos proyectos se usan como herramientas externas: el proceso del usuario genera
 un CSV o JSON que la terminal importa. El código MIT, BSD o Apache solo entra como dependencia declarada y opcional,
 nunca copiado.

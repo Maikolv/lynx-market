@@ -2,7 +2,7 @@
 // Recorre todas las pestañas con un navegador, graba cada respuesta GET de la API y copia la interfaz con rutas
 // reescritas. Nunca usar con la base real: verifica que /api/estado diga modo demo y aborta si no.
 //   1) TERMINAL_MODO=demo TERMINAL_SIN_MOTOR=1 uv run uvicorn terminal.app:app --host 127.0.0.1 --port 8767
-//   2) npm run estatico            (ORIGEN=http://127.0.0.1:8767  PREFIJO=/actinver-terminal/terminal/)
+//   2) npm run estatico            (ORIGEN=http://127.0.0.1:8767  PREFIJO=/lynx-market/terminal/)
 // Además de las lecturas, graba los cálculos sin efectos fuera de la base demo (simulación, generador de Mis portafolios,
 // backtest, Heston) para las combinaciones que se recorren aquí; el shim los sirve con la misma clave método+ruta+cuerpo.
 "use strict";
@@ -11,7 +11,7 @@ const fs = require("node:fs"), path = require("node:path");
 
 const RAIZ = path.resolve(__dirname, "..");
 const ORIGEN = process.env.ORIGEN || "http://127.0.0.1:8767";
-const PREFIJO = process.env.PREFIJO || "/actinver-terminal/terminal/";
+const PREFIJO = process.env.PREFIJO || "/lynx-market/terminal/";
 const SALIDA = path.join(RAIZ, "sitio", "terminal");
 // Cálculos que se graban: deben coincidir con CALCULOS de web/static/estatico.js.
 const CALCULOS = ["/api/simular", "/api/portafolios/generar", "/api/backtests", "/api/flujo/heston", "/api/asistente"];

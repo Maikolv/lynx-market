@@ -1,15 +1,15 @@
-# Auditoría y entrega — 23-nov-2026 (mega prompt Actinver Terminal y Concurso Finanzas IA)
+# Auditoría y entrega — 23-nov-2026 (mega prompt Lynx Market y Concurso Finanzas IA)
 
 ## (a) Identidad y nombre
 
 | Superficie | Estado |
 |---|---|
-| Interfaz, título, cabecera, 404, Mesa, Oficina, Cuaderno, Laboratorio | **Actinver Terminal** (restaurado) |
+| Interfaz, título, cabecera, 404, Mesa, Oficina, Cuaderno, Laboratorio | **Lynx Market** (restaurado) |
 | Telegram, Excel de Markowitz, lanzador (`launcher/`), scripts de arranque, `start.bat`, Worker | Restaurado |
 | README, DESIGN.md, Codespaces, portada de Pages, reporte ejecutivo, guía de inicio, propuesta de stand | Restaurado + aviso «no afiliado a Grupo Actinver» |
 | CHANGELOG, historial, prompts y auditorías anteriores | Sin cambios (registros de su época) |
-| **Repositorio en GitHub** (`Maikolv/actinver-terminal`) | **PENDIENTE (paso externo).** El sistema de permisos bloqueó `gh repo rename`. Comando para el usuario: `gh repo rename actinver-terminal -R Maikolv/actinver-terminal --yes`, y luego `git remote set-url origin https://github.com/Maikolv/actinver-terminal.git`. Al hacerlo, la URL de Pages pasa a `maikolv.github.io/actinver-terminal/` y hay que volver a exportar con `PREFIJO=/actinver-terminal/terminal/ npm run estatico` y reemplazar los enlaces. |
-| Carpeta local | Ya se llama `actinver-terminal` (no requiere cambio) |
+| **Repositorio en GitHub** (`Maikolv/lynx-market`) | **PENDIENTE (paso externo).** El sistema de permisos bloqueó `gh repo rename`. Comando para el usuario: `gh repo rename lynx-market -R Maikolv/lynx-market --yes`, y luego `git remote set-url origin https://github.com/Maikolv/lynx-market.git`. Al hacerlo, la URL de Pages pasa a `maikolv.github.io/lynx-market/` y hay que volver a exportar con `PREFIJO=/lynx-market/terminal/ npm run estatico` y reemplazar los enlaces. |
+| Carpeta local | Ya se llama `lynx-market` (no requiere cambio) |
 
 Sistema visual (DESIGN.md, sin cambios):
 - **Color:** grafito con rojo de identidad (#b3261e); violeta punteado = FUTURO; bandas 10–90 %.
@@ -45,7 +45,7 @@ Sistema visual (DESIGN.md, sin cambios):
 
 ## (c) Paridad local frente a GitHub Pages
 
-URL: https://maikolv.github.io/actinver-terminal/terminal/ (versión estática, **DEMO PÚBLICA con datos simulados**).
+URL: https://maikolv.github.io/lynx-market/terminal/ (versión estática, **DEMO PÚBLICA con datos simulados**).
 
 | Función local | Depende de | En Pages | Estado |
 |---|---|---|---|
@@ -65,7 +65,7 @@ URL: https://maikolv.github.io/actinver-terminal/terminal/ (versión estática, 
 - **Guiones A** (Miguel y Daniela) **y B** (Miguel, Daniela, Valeria y Camila): 60 s, con corte de 30 s, storyboard, tomas, caption, créditos, permisos y subtítulos `A-60s.srt` y `B-60s.srt`. Archivo: `docs/video/guiones-tiktok.md`.
 - **Tendencias de TikTok Creative Center:** no se consultaron (requieren sesión); queda indicado en el guion.
 - **Cuatro renders finales:** **no producidos**. No hay grabaciones del elenco para esta terminal; los audios de `Downloads` (Miguel 1–7 y Audios_Bruno) son de COATL. Se entregan **montajes provisionales rotulados** de la versión A: `docs/video/provisional/A-vertical-PROVISIONAL.mp4` (1080×1920) y `A-horizontal-PROVISIONAL.mp4` (1920×1080), de unos 59 s, con voz sintética.
-- **Video explicativo** `docs/video/actinver-terminal.mp4`: regenerado con las capturas nuevas.
+- **Video explicativo** `docs/video/lynx-market.mp4`: regenerado con las capturas nuevas.
 - **COATL:** el video final con las voces reales ya lo generó otra sesión (`coatl/entregables/COATL_Video.mp4`, 04:08 del 23-nov). Dos grabaciones quedaron fuera por desactualizadas, y no se usaron para no afirmar datos falsos:
   - Bruno «15-versiones» dice «13 versiones»;
   - Miguel «6» dice «coeficientes sin microdatos».

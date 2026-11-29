@@ -1,4 +1,4 @@
-# Nueve posts de Instagram — análisis y aplicación a Actinver-terminal
+# Nueve posts de Instagram — análisis y aplicación a Lynx Market
 
 Revisión:17-oct-2026. Se leyeron las nueve páginas con la sesión disponible, se recuperó su audio público para transcripción local y se inspeccionaron fotogramas de los reels con listas/reglas. La transcripción automática puede fallar en nombres: se contrastaron con texto visible y fuentes oficiales. No se enviaron comentarios ni mensajes privados.
 

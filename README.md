@@ -1,4 +1,4 @@
-# Actinver Terminal
+# Lynx Market
 
 Terminal local de análisis de portafolios: compara propuestas de inversión contra la cartera real, mide el riesgo, optimiza con Markowitz y muestra una estación de mercado. Nació para el **Reto Actinver 2026** y sigue como herramienta de largo plazo e intradía. Declara su incertidumbre en lugar de prometer certeza.
 
@@ -6,11 +6,11 @@ Terminal local de análisis de portafolios: compara propuestas de inversión con
 
 **Solo informa y simula.** Ninguna ruta envía órdenes a una casa de bolsa ni al simulador del Reto.
 
-**Sitio (demo pública):** https://maikolv.github.io/actinver-terminal/ · **Correr desde GitHub:** [![Abrir en Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Maikolv/actinver-terminal?quickstart=1)
+**Sitio (demo pública):** https://maikolv.github.io/lynx-market/ · **Correr desde GitHub:** [![Abrir en Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Maikolv/lynx-market?quickstart=1)
 
 ![Estación de Mercado](docs/capturas/mercado-despues-demo-1440.jpg)
 
-**[Abrir la terminal completa en el navegador (demo, sin instalar) →](https://maikolv.github.io/actinver-terminal/terminal/)** · [Capturas](#capturas) · [Guía paso a paso](docs/ruta-de-inicio.md)
+**[Abrir la terminal completa en el navegador (demo, sin instalar) →](https://maikolv.github.io/lynx-market/terminal/)** · [Capturas](#capturas) · [Guía paso a paso](docs/ruta-de-inicio.md)
 
 ## Qué hace
 
@@ -71,7 +71,7 @@ El puerto 8765 queda privado a su cuenta. Guía, seguridad y costo (gratis dentr
 
 ### En el navegador, sin instalar
 
-- [Demo pública en GitHub Pages](https://maikolv.github.io/actinver-terminal/): estación de Mercado con datos simulados.
+- [Demo pública en GitHub Pages](https://maikolv.github.io/lynx-market/): estación de Mercado con datos simulados.
 - Artifact de Claude (privado del autor): foto de la estación con cierres reales.
 
 Los datos reales no se publican en Pages: las licencias gratuitas de los proveedores no permiten redistribuirlos.
@@ -134,7 +134,7 @@ docs/            diseño, auditorías, metodología, decisiones y capturas
 | [Reporte ejecutivo (PDF)](docs/reporte-ejecutivo/reporte-ejecutivo.pdf) | Cómo funciona, metodología y conceptos para usarla |
 | [Guiones del video (TikTok/YouTube)](docs/video/guiones-tiktok.md) | Versiones A y B, storyboard, subtítulos y permisos |
 | [Auditoría 23-nov-2026](docs/auditoria-actinver-20261123.md) | Nombre, paridad con Pages, cobertura de precios e Infosel |
-| [Video explicativo](docs/video/actinver-terminal.mp4) | Recorrido narrado de 2 minutos (datos simulados) |
+| [Video explicativo](docs/video/lynx-market.mp4) | Recorrido narrado de 2 minutos (datos simulados) |
 | [Propuesta de stand](docs/propuesta-stand.md) | Recursos, presupuesto y guion para presentar la terminal |
 | [Mejoras desde COATL](docs/mejoras-desde-coatl.md) | Indicador de cálculo, historial único, escenario de referencia, QR, axe y documentos generados |
 | [Auditoría de incorporaciones](docs/auditoria-incorporaciones-20261115.md) | Asistente con Gemini y otras ideas, con costo y riesgo |

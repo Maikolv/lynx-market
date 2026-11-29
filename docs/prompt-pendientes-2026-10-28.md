@@ -11,7 +11,7 @@ auditorías del 18, 19, 20, 25 y 27 de octubre.
 | 1 | Decidir la fuente del GEX: (a) unir el spot de acciones de Alpaca con el mismo retraso, o (b) abrir una cuenta sandbox de Tradier y poner su token en `.env` como `TRADIER_SANDBOX_TOKEN` | Sin spot, gamma y OI juntos el GEX no se calcula (hoy: 0 de 902 contratos) | (a) gratis · (b) gratis con cuenta |
 | 2 | Decidir si contrata EODHD All World y, si sí, poner la clave en `.env` | 31 emisoras BMV con precio vencido | ≈ 20 USD/mes |
 | 3 | Llenar `config/capitalizacion_bmv.csv` (`clave,acciones_circulacion,fecha,fuente`) con los reportes trimestrales de bmv.com.mx | Clasificar por capitalización a las emisoras BMV | Gratis, manual |
-| 4 | Ajustar la energía de Windows para no suspender entre 07:00 y 15:30, y abrir `launcher\ActinverTerminal.exe` al iniciar sesión | Sin terminal encendida no hay descargas, avisos ni plan | Gratis |
+| 4 | Ajustar la energía de Windows para no suspender entre 07:00 y 15:30, y abrir `launcher\LynxMarket.exe` al iniciar sesión | Sin terminal encendida no hay descargas, avisos ni plan | Gratis |
 | 5 | Elegir el asistente: clave de Anthropic (`ANTHROPIC_API_KEY`) u Ollama local (`OLLAMA_URL`) | Respuestas redactadas en el Asistente | Pago por uso u Ollama gratis |
 | 6 | Revisar las 9 propuestas de revisión del mandato y la referencia del plan frente a 1/N | Pendientes desde el 30-sep y el 6-oct | — |
 | 7 | Abrir en Excel la plantilla y un portafolio descargado, y ver los widgets nuevos en Chrome | Hoy no se pudieron ver (Excel no respondió a la automatización; el navegador interno bloquea TradingView) | — |
@@ -20,8 +20,8 @@ auditorías del 18, 19, 20, 25 y 27 de octubre.
 ## B. Prompt para Claude Code o Codex
 
 ```text
-Trabaja en C:\Users\MIKE\Desktop\Repos\actinver-terminal (Actinver Terminal, Reto Actinver 2026; desde el
-13-nov-2026 15:00 se llamará actinver-terminal según docs/directriz-post-reto.md). Lee CLAUDE.md,
+Trabaja en C:\Users\MIKE\Desktop\Repos\lynx-market (Lynx Market, Reto Actinver 2026; desde el
+13-nov-2026 15:00 se llamará lynx-market según docs/directriz-post-reto.md). Lee CLAUDE.md,
 docs/auditoria-2026-10-28.md y docs/auditoria-2026-10-27.md antes de empezar.
 
 Límites (mandato v2, no negociables): sin dinero real ni órdenes; secretos solo en .env (nunca en logs, commits ni

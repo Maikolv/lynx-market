@@ -51,7 +51,7 @@ Los datos van del navegador a TradingView; la terminal no los guarda ni los usa 
 ## Prompt para la siguiente sesión
 
 ```text
-Trabaja en C:\Users\MIKE\Desktop\Repos\actinver-terminal (Actinver Terminal, Reto Actinver 2026). Lee CLAUDE.md y
+Trabaja en C:\Users\MIKE\Desktop\Repos\lynx-market (Lynx Market, Reto Actinver 2026). Lee CLAUDE.md y
 docs/auditoria-2026-10-25.md. Respeta el mandato v2: sin órdenes reales, secretos solo en .env, solo 127.0.0.1, no
 presentes datos retrasados como tiempo real, no automatices el portal del Reto, no contrates nada y no incluyas en tus
 commits el trabajo sin commitear de otras sesiones (TradingView, reels, NQ).

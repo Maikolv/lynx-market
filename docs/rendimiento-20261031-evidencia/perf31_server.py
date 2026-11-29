@@ -1,7 +1,7 @@
 import os, socket, sys
 os.environ.update(TERMINAL_SIN_MOTOR='1', TERMINAL_SIN_ENV='1', TERMINAL_MODO='real')
 os.environ['TERMINAL_DATA_DIR']=sys.argv[1]
-sys.path.insert(0,r'C:\Users\MIKE\Desktop\Repos\actinver-terminal')
+sys.path.insert(0,r'C:\Users\MIKE\Desktop\Repos\lynx-market')
 original=socket.socket.connect
 def local(self,address):
     if isinstance(address,tuple) and address[0] not in ('127.0.0.1','::1','localhost'):

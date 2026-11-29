@@ -1,4 +1,4 @@
-# Guion del video — Actinver Terminal · Finanzas en la era de la IA
+# Guion del video — Lynx Market · Finanzas en la era de la IA
 
 **Equipo:** Lynx Market (por los mercados alcista y bajista: bull y bear market).
 
@@ -14,7 +14,7 @@
 
 | Tiempo | Voz | Texto | Pantalla |
 |---|---|---|---|
-| 0:00–0:08 | Miguel | «En el Reto Actinver 2026 manejamos un millón de pesos simulados durante seis semanas. Para decidir con datos y no con corazonadas, construimos con inteligencia artificial nuestra propia terminal: Actinver Terminal.» | Portada de la terminal con el nombre y la advertencia |
+| 0:00–0:08 | Miguel | «En el Reto Actinver 2026 manejamos un millón de pesos simulados durante seis semanas. Para decidir con datos y no con corazonadas, construimos con inteligencia artificial nuestra propia terminal.» (en pantalla: «Lynx Market · Finanzas en la Era de la IA») | Portada de la terminal con el nombre y la advertencia |
 | 0:08–0:18 | Daniela | «La programamos con asistentes de IA, Claude y Codex: ellos escribieron y probaron el código, y nosotros revisamos cada decisión. Corre en nuestra computadora, usa solo fuentes de datos gratuitas y legales, y nunca envía órdenes: las operaciones se capturan a mano.» | Franja superior: «Operaciones reales: deshabilitadas»; pestaña Ayuda |
 | 0:18–0:30 | Valeria | «Primero, el plan de inversión inicial. Elegimos seis instrumentos de tres sectores: semiconductores, con Micron, AMD y Applied Materials; el ETF del Nasdaq; y dos emisoras mexicanas, Grupo México y Alpek.» | Mis portafolios: lista de instrumentos con su sector |
 | 0:30–0:42 | Camila | «Nuestro perfil fue agresivo, con horizonte de seis semanas. La terminal reparte el capital con el modelo de Markowitz: busca el mejor rendimiento por unidad de riesgo y respeta el tope del Reto de cincuenta por ciento por emisora.» | Mis portafolios: generador con perfil «Agresivo», máximo Sharpe y gráfica de distribución |
@@ -27,7 +27,7 @@
 | 1:54–2:06 | Valeria | «En la última semana rotamos hacia consumo y salud: FEMSA, Coca-Cola FEMSA, Arca Continental, Merck y Eli Lilly. Hoy la terminal permite elegir un portafolio principal y el plan dice qué vender, comprar o mantener, con su motivo.» | Mis portafolios: portafolio idóneo y «Usar como principal» |
 | 2:06–2:18 | Miguel | «Y no tenemos que vigilar la pantalla todo el día: la terminal nos avisa por Telegram cuando hay un movimiento significativo, como una caída fuerte de una posición, o cuando el plan indica que algo debe cambiar. Solo avisa; la decisión siempre es nuestra.» | Alertas: umbrales, canal de Telegram y avisos |
 | 2:18–2:32 | Camila | «Lo que aprendimos: la IA acelera el análisis, pero no adivina el futuro. Ningún modelo superó fuera de muestra a repartir el dinero en partes iguales, y la terminal lo dice. El riesgo de concentración se mide antes de buscar rendimiento.» | Propuestas y Backtesting: estrategia de pesos iguales (1/N) |
-| 2:32–2:42 | Miguel | «Actinver Terminal: datos con procedencia, riesgo medido y decisiones informadas. Pruébala gratis en GitHub. No es asesoría de inversión.» | Página pública en GitHub Pages; advertencia legal |
+| 2:32–2:42 | Miguel | «Datos con procedencia, riesgo medido y decisiones informadas. Pruébala gratis en GitHub. No es asesoría de inversión.» | Página pública en GitHub Pages; advertencia legal |
 
 ## Correspondencia con el proyecto «Finanzas en la era de la IA»
 
@@ -47,7 +47,7 @@
 
 ## Video final (24-nov-2026)
 
-Las voces se grabaron y el video está montado con estética de terminal financiera y la paleta de Actinver Terminal (`DESIGN.md`, tema oscuro: fondos #090a0c y #121419, rojo de identidad #d94848, texto #f3f4f6), en dos archivos en `entregables/video/`: la versión de los 4 integrantes en 16:9 y en 9:16. La versión de Miguel y Daniela se eliminó el 27-nov-2026.
+Las voces se grabaron y el video está montado con estética de terminal financiera y la paleta de Lynx Market (`DESIGN.md`, tema oscuro: fondos #090a0c y #121419, rojo de identidad #d94848, texto #f3f4f6), en dos archivos en `entregables/video/`: la versión de los 4 integrantes en 16:9 y en 9:16. La versión de Miguel y Daniela se eliminó el 27-nov-2026.
 
 1. `uv run python scripts/video_final.py necesidades` calcula cuántos segundos pide cada bloque; `node scripts/grabar_terminal.cjs` graba la terminal local (http://127.0.0.1:8765/, solo lectura: no pulsa botones que guarden o envíen) a 1060×770, el tamaño exacto de la ventana del video, sin recorte, escala ni cámara lenta, y anota en qué segundo queda lista cada vista.
 2. `uv run --with matplotlib python scripts/video_paneles.py` rehace con el mismo diseño las gráficas y tablas del informe (datos reales del Reto).

@@ -78,7 +78,7 @@ Se revisaron nombres de variables y rutas; **ningún valor se copió a este info
 | `paperclip/.env` contiene `BETTER_AUTH_SECRET` (20 caracteres) y `PAPERCLIP_TOOL_ACTION_SIGNING_SECRET` | No (ignorado) | `BETTER_AUTH_SECRET` es corto: sustituir por ≥ 32 bytes aleatorios (`openssl rand -base64 32`) y reiniciar |
 | `browser-use/.env` `BROWSER_USE_API_KEY` | No (ignorado) | Valor de ejemplo |
 | Patrones en archivos versionados de proyectos públicos (yt-dlp, penpot, pnpm, ccxt, FinceptTerminal, crewAI, hummingbot, paperclip, hyperframes, Plankton) | Sí, del proyecto original | No son secretos del usuario |
-| `actinver-terminal` (árbol e historial) | — | 0 hallazgos |
+| `lynx-market` (árbol e historial) | — | 0 hallazgos |
 
 Rotación de una clave de proveedor (Tiingo, EODHD, Banxico, Barchart, SEC User-Agent, SMTP, Telegram): panel del proveedor → revocar/regenerar → pegar la nueva en `.env` → reiniciar la terminal → revisar la pestaña Datos. Si una clave llegara a un commit: rotarla primero y después limpiar el historial (`git filter-repo`), porque ya debe considerarse comprometida.
 

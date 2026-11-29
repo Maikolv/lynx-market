@@ -1,4 +1,4 @@
-# CLAUDE.md — actinver-terminal
+# CLAUDE.md — lynx-market
 
 Este repo opera bajo el **prompt de autonomía total** («Terminal local de análisis
 de portafolios»). **Versión vigente: `docs/mandato-autonomia-v2.txt`**, aprobada por el
@@ -18,10 +18,10 @@ Al terminar el Reto:
 - se prioriza el mejor portafolio de largo plazo e intradía;
 - se conservan todas las funciones.
 
-**Nombre definitivo, decidido por el usuario el 27-nov-2026:** «Actinver Terminal». Ya está aplicado en:
-- el repositorio `Maikolv/actinver-terminal`;
-- la página `https://maikolv.github.io/actinver-terminal/`;
-- la carpeta local `actinver-terminal`;
+**Nombre definitivo, decidido por el usuario el 27-nov-2026:** «Lynx Market». Ya está aplicado en:
+- el repositorio `Maikolv/lynx-market`;
+- la página `https://maikolv.github.io/lynx-market/`;
+- la carpeta local `lynx-market`;
 - el código y los documentos.
 
 El nombre «help-quote-terminal» quedó retirado. Los límites duros de arriba no cambian. Los datos del Reto se archivan, no se borran.
@@ -49,7 +49,7 @@ Abre esta carpeta como proyecto. Lee primero, en este orden:
 
 Antes de leer archivos completos, busca el fragmento mínimo con
 `uv run python scripts/indice_contexto.py buscar "<tema>"` (ver `docs/token-budget.md`).
-El arranque para vista previa está en `.claude/launch.json` (`actinver-terminal`, puerto 8765).
+El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, puerto 8765).
 
 ## Estado comprobado: demo pública y cierre del desarrollo (27-nov-2026)
 
@@ -193,7 +193,7 @@ El detalle por fecha (capturas del 30-sep al 16-oct, versiones 0.6–0.30 y entr
 ## Comandos
 
 ```bash
-cd C:\Users\MIKE\Desktop\Repos\actinver-terminal
+cd C:\Users\MIKE\Desktop\Repos\lynx-market
 uv sync                      # entorno .venv (uv lo crea si falta)
 uv run terminal demo         # datos sintéticos, base separada en data/demo/
 uv run terminal actualizar   # descarga incremental respetando límites por proveedor

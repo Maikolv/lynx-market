@@ -4,13 +4,13 @@
   "alcance": "Recursos locales candidatos, no dependencias instaladas ni ejecución confirmada",
   "repositorios": [
     {
-      "repositorio": "maikolv/actinver-terminal",
-      "url": "https://github.com/maikolv/actinver-terminal",
+      "repositorio": "maikolv/lynx-market",
+      "url": "https://github.com/maikolv/lynx-market",
       "rutas": [
-        "C:\\Users\\MIKE\\Desktop\\Repos\\actinver-terminal"
+        "C:\\Users\\MIKE\\Desktop\\Repos\\lynx-market"
       ],
       "rutas_existentes": [
-        "C:\\Users\\MIKE\\Desktop\\Repos\\actinver-terminal"
+        "C:\\Users\\MIKE\\Desktop\\Repos\\lynx-market"
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera"
@@ -26,7 +26,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\Agent-Reach"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -53,7 +53,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -80,7 +80,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -94,7 +94,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -108,7 +108,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\config\\repositorios-reel-bots.json",
+        "lynx-market\\config\\repositorios-reel-bots.json",
         "repositorios-reel-DepEDXbRMRF.json"
       ]
     },
@@ -123,7 +123,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -136,7 +136,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\browser-use"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -150,7 +150,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -163,7 +163,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\claude-obsidian"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -176,7 +176,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\cline"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -189,7 +189,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\codebase-memory-mcp"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -203,8 +203,8 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\config\\oficina-pixel-repos.json",
-        "actinver-terminal\\docs\\oficina-inversion-pixel.md",
+        "lynx-market\\config\\oficina-pixel-repos.json",
+        "lynx-market\\docs\\oficina-inversion-pixel.md",
         "repositorios-tiktok-2026-10-19.json"
       ]
     },
@@ -218,7 +218,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\context-mode"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -231,7 +231,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\crewAI"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -258,7 +258,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -272,7 +272,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\instagram-2026-10-17.md",
+        "lynx-market\\docs\\instagram-2026-10-17.md",
         "repositorios-instagram-2026-10-17.csv",
         "repositorios-verificados.csv"
       ]
@@ -288,7 +288,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -314,7 +314,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\firecrawl"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -341,8 +341,8 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\config\\repositorios-reel-bots.json",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md",
+        "lynx-market\\config\\repositorios-reel-bots.json",
+        "lynx-market\\docs\\repository-adoption-matrix.md",
         "repositorios-reel-DepEDXbRMRF.json"
       ]
     },
@@ -356,7 +356,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\hallmark"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md",
+        "lynx-market\\docs\\repository-adoption-matrix.md",
         "repositorios-verificados.csv"
       ]
     },
@@ -410,7 +410,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -437,7 +437,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -464,7 +464,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\config\\repositorios-reel-bots.json",
+        "lynx-market\\config\\repositorios-reel-bots.json",
         "repositorios-reel-DepEDXbRMRF.json"
       ]
     },
@@ -492,8 +492,8 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\config\\repositorios-reel-bots.json",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md",
+        "lynx-market\\config\\repositorios-reel-bots.json",
+        "lynx-market\\docs\\repository-adoption-matrix.md",
         "repositorios-reel-DepEDXbRMRF.json"
       ]
     },
@@ -507,7 +507,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\ollama"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -572,7 +572,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\pdf-inspector"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -586,8 +586,8 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\config\\oficina-pixel-repos.json",
-        "actinver-terminal\\docs\\oficina-inversion-pixel.md",
+        "lynx-market\\config\\oficina-pixel-repos.json",
+        "lynx-market\\docs\\oficina-inversion-pixel.md",
         "repositorios-tiktok-2026-10-19.json"
       ]
     },
@@ -602,8 +602,8 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\config\\oficina-pixel-repos.json",
-        "actinver-terminal\\docs\\oficina-inversion-pixel.md",
+        "lynx-market\\config\\oficina-pixel-repos.json",
+        "lynx-market\\docs\\oficina-inversion-pixel.md",
         "repositorios-tiktok-2026-10-19.json"
       ]
     },
@@ -630,7 +630,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\ponytail"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md",
+        "lynx-market\\docs\\repository-adoption-matrix.md",
         "repositorios-verificados.csv"
       ]
     },
@@ -658,7 +658,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -684,7 +684,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\repomix"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -697,7 +697,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\Scrapling"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md",
+        "lynx-market\\docs\\repository-adoption-matrix.md",
         "repositorios-verificados.csv"
       ]
     },
@@ -712,7 +712,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -739,7 +739,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md",
+        "lynx-market\\docs\\repository-adoption-matrix.md",
         "trade-journal\\README.md",
         "trade-journal\\SECURITY.md",
         "trade-journal\\TRADEMARKS.md",
@@ -784,7 +784,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -798,7 +798,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -838,7 +838,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\config\\repositorios-reel-bots.json",
+        "lynx-market\\config\\repositorios-reel-bots.json",
         "repositorios-reel-DepEDXbRMRF.json"
       ]
     },
@@ -853,7 +853,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -866,7 +866,7 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\whisper"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -880,7 +880,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     },
     {
@@ -894,7 +894,7 @@
       ],
       "evidencias": [
         "Clon local de proyecto financiero o referencia financiera",
-        "actinver-terminal\\docs\\instagram-2026-10-17.md",
+        "lynx-market\\docs\\instagram-2026-10-17.md",
         "repositorios-instagram-2026-10-17.csv",
         "repositorios-verificados.csv"
       ]
@@ -909,13 +909,13 @@
         "C:\\Users\\MIKE\\Desktop\\Repos\\yt-dlp"
       ],
       "evidencias": [
-        "actinver-terminal\\docs\\repository-adoption-matrix.md"
+        "lynx-market\\docs\\repository-adoption-matrix.md"
       ]
     }
   ],
   "prioridades": {
     "nucleo": [
-      "actinver-terminal"
+      "lynx-market"
     ],
     "verificacion_externa": [
       "backtrader",

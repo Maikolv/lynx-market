@@ -4,7 +4,7 @@ Fecha: 2026-09-23. Rama de trabajo: `ampliacion-integral`, creada desde `main` e
 
 ## Identidad del repositorio
 
-La instrucción se refiere al repositorio `reto-actinver`. En `C:\Users\MIKE\Desktop\Repos` no existe una carpeta con ese nombre. El repositorio del Reto es `actinver-terminal`: se creó para el Reto Actinver 2026 y contiene todo el trabajo previo. No se renombra, para no romper rutas, `start.bat` ni el índice de código.
+La instrucción se refiere al repositorio `reto-actinver`. En `C:\Users\MIKE\Desktop\Repos` no existe una carpeta con ese nombre. El repositorio del Reto es `lynx-market`: se creó para el Reto Actinver 2026 y contiene todo el trabajo previo. No se renombra, para no romper rutas, `start.bat` ni el índice de código.
 
 No hay ningún `AGENTS.md`. Las instrucciones vigentes del proyecto están en `CLAUDE.md`.
 

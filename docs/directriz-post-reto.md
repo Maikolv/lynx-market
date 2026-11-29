@@ -1,8 +1,8 @@
-# Directriz post-Reto y nombre definitivo «Actinver Terminal»
+# Directriz post-Reto y nombre definitivo «Lynx Market»
 
-> **27-nov-2026:** el usuario fijó el nombre definitivo **Actinver Terminal**. El nombre «help-quote-terminal» queda retirado.
-> - Repositorio: `Maikolv/actinver-terminal`.
-> - Página: `https://maikolv.github.io/actinver-terminal/`.
+> **27-nov-2026:** el usuario fijó el nombre definitivo **Lynx Market**. El nombre «help-quote-terminal» queda retirado.
+> - Repositorio: `Maikolv/lynx-market`.
+> - Página: `https://maikolv.github.io/lynx-market/`.
 > - Rama de respaldo: `respaldo-pre-reto`.
 
 
@@ -12,11 +12,11 @@ aplica nada de esto: el Reto sigue rigiendo la terminal.
 
 ## Qué hacer a partir de esa fecha
 
-1. **Nuevo nombre: `actinver-terminal`** (nombre visible: «Actinver Terminal»). Debe cambiar en:
+1. **Nuevo nombre: `lynx-market`** (nombre visible: «Lynx Market»). Debe cambiar en:
    - el código: paquete en `pyproject.toml`, títulos de la interfaz, Telegram, reportes, lanzador y scripts de arranque;
    - toda la documentación local: README, CLAUDE.md, `docs/`, CHANGELOG (nueva entrada; el historial anterior se conserva
      tal cual);
-   - GitHub: el repositorio `Maikolv/actinver-terminal` pasa a `actinver-terminal`;
+   - GitHub: el repositorio `Maikolv/lynx-market` pasa a `lynx-market`;
    - la carpeta local, las notas de memoria de Claude y cualquier otro archivo o chat local que nombre la terminal.
 2. **Quitar todas las reglas del Reto:**
    - mínimo de 5 emisoras y máximo de 50 % por emisora;

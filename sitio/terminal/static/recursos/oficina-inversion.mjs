@@ -86,7 +86,7 @@ if (typeof document !== 'undefined') {
   function actualizarAccesos(){
     const id=$('simbolo').value, q=encodeURIComponent(id);
     for(const [a,sub] of [['ir-velas','velas'],['ir-orderflow','orderflow'],['ir-optionflow','optionflow']]){
-      $(a).href=id?`/actinver-terminal/terminal/?vista=tab-ficha&sub=${sub}&simbolo=${q}`:`/actinver-terminal/terminal/?vista=tab-ficha&sub=${sub}`;
+      $(a).href=id?`/lynx-market/terminal/?vista=tab-ficha&sub=${sub}&simbolo=${q}`:`/lynx-market/terminal/?vista=tab-ficha&sub=${sub}`;
       if(id)$(a).removeAttribute('aria-disabled');else $(a).setAttribute('aria-disabled','true');
     }
     $('accesos-ayuda').textContent=!id?'Elija un instrumento para ver sus accesos directos.'
@@ -129,7 +129,7 @@ if (typeof document !== 'undefined') {
   });
   $('claude').addEventListener('click',()=>{
     if(!informe)return;
-    $('prompt-comite').value='Actúa como comité de investigación de Actinver-terminal. Examina esta evidencia con seis roles: Datos, Cuantitativo, Order Flow, Crítico, Riesgo y Coordinación. Son perspectivas de una revisión, no agentes ejecutándose de forma autónoma. Separa hechos, hipótesis y datos ausentes. Cita fuente, feed, fecha y calidad; no confundas hora del informe con vigencia del mercado. No inventes cotizaciones, alfa, gamma, órdenes ni P&L. Propón un experimento preregistrado con costes, holdout temporal y permutaciones por bloques; rechaza usos intradía si el feed es insuficiente. Resume desacuerdos y próximos pasos sin ejecutar operaciones. Si faltan observaciones crudas, solicítalas antes de cálculos nuevos.\n\nEvidencia local:\n'+JSON.stringify(informe,null,2);
+    $('prompt-comite').value='Actúa como comité de investigación de Lynx Market. Examina esta evidencia con seis roles: Datos, Cuantitativo, Order Flow, Crítico, Riesgo y Coordinación. Son perspectivas de una revisión, no agentes ejecutándose de forma autónoma. Separa hechos, hipótesis y datos ausentes. Cita fuente, feed, fecha y calidad; no confundas hora del informe con vigencia del mercado. No inventes cotizaciones, alfa, gamma, órdenes ni P&L. Propón un experimento preregistrado con costes, holdout temporal y permutaciones por bloques; rechaza usos intradía si el feed es insuficiente. Resume desacuerdos y próximos pasos sin ejecutar operaciones. Si faltan observaciones crudas, solicítalas antes de cálculos nuevos.\n\nEvidencia local:\n'+JSON.stringify(informe,null,2);
     $('analisis-claude').hidden=false;$('prompt-comite').focus();
   });
   cargarCatalogo();

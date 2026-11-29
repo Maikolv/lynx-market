@@ -1,6 +1,6 @@
 const fs=require('fs'),cp=require('child_process'),path=require('path');
 const {chromium}=require('./ui-check/node_modules/playwright');
-const root='C:/Users/MIKE/Desktop/Repos/actinver-terminal',ev=root+'/docs/rendimiento-20261031-evidencia';fs.mkdirSync(ev,{recursive:true});
+const root='C:/Users/MIKE/Desktop/Repos/lynx-market',ev=root+'/docs/rendimiento-20261031-evidencia';fs.mkdirSync(ev,{recursive:true});
 const phase=process.argv[2],url='http://127.0.0.1:8796';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const stats=pid=>JSON.parse(cp.execFileSync('powershell',['-NoProfile','-Command',`Get-Process -Id ${pid} | Select-Object CPU,WorkingSet64 | ConvertTo-Json -Compress`],{encoding:'utf8'}));

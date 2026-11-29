@@ -6,14 +6,14 @@ const { chromium } = require("playwright");
 const fs = require("node:fs"), path = require("node:path");
 const RAIZ = path.resolve(__dirname, "..");
 const SITIO = path.join(RAIZ, "sitio");
-const BASE = "https://demo.local/actinver-terminal/";
+const BASE = "https://demo.local/lynx-market/";
 const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".pdf": "application/pdf", ".csv": "text/csv", ".zip": "application/zip" };
 
 (async () => {
   const b = await chromium.launch({ channel: process.env.CANAL || "msedge", headless: true });
   const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
   await c.route("https://demo.local/**", (r) => {
-    let rel = decodeURIComponent(new URL(r.request().url()).pathname.replace(/^\/actinver-terminal\//, ""));
+    let rel = decodeURIComponent(new URL(r.request().url()).pathname.replace(/^\/lynx-market\//, ""));
     let f = path.join(SITIO, rel);
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
     if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: "no" });

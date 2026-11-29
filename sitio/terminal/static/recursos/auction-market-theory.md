@@ -6,7 +6,7 @@ Revisión: 19 de octubre de 2026. AMT organiza hipótesis de aceptación, rechaz
 
 | Proyecto | Entrega | Alcance comprobable |
 |---|---|---|
-| Actinver-terminal | Order Flow → Auction Market Theory | Tabla por sesión, rejilla configurable, POC TPO observado, VAH/VAL previos, IB, cobertura y contexto |
+| Lynx Market | Order Flow → Auction Market Theory | Tabla por sesión, rejilla configurable, POC TPO observado, VAH/VAL previos, IB, cobertura y contexto |
 | API existente | `/api/flujo/perfiles?simbolo=…&paso_precio=0.25` | Campo `subasta`; sólo lectura; errores 422 para rejilla inválida |
 | Módulo de la terminal | `terminal/flujo/subasta.py` y `tests/test_subasta.py` | Mismo cálculo que ve la interfaz; reproducible con CSV propio o barras de prueba; no órdenes |
 | TradingView | `tradingview/actinver_amt.pine` | Indicador Pine v6 para niveles previos introducidos manualmente, IB y alertas al cierre; compilado, añadido al gráfico y guardado en TradingView como «Actinver AMT - Contexto RTH v1»; pendiente validar señales con niveles reales de futuros |
@@ -15,7 +15,7 @@ Se conservan los cálculos de volumen y delta existentes. No se reemplazan por T
 
 ## Equivalencias en la terminal
 
-| Herramienta típica de una plataforma de futuros | Dónde está en Actinver Terminal |
+| Herramienta típica de una plataforma de futuros | Dónde está en Lynx Market |
 |---|---|
 | Gráfico TPO / Market Profile | Order Flow › TPO (letras por bloque de 30 min, POC, VA, IB) |
 | Perfil de volumen (POC, VAH, VAL) | Order Flow › Perfil de volumen |
@@ -52,7 +52,7 @@ Ninguna de estas secciones envía órdenes.
 
 ## Reproducir sin cuentas
 
-Todo dentro de Actinver Terminal, sin cuentas ni plataformas externas:
+Todo dentro de Lynx Market, sin cuentas ni plataformas externas:
 
 1. **Velas › Importar CSV** con barras de 1, 5 o 15 minutos que tenga derecho a usar.
 2. **Order Flow** con ese instrumento y la rejilla deseada: la tabla AMT, el TPO y el perfil se calculan solos.

@@ -1,4 +1,4 @@
-# Arquitectura — Actinver Terminal
+# Arquitectura — Lynx Market
 
 Estado al **30-sep-2026**. Los diagramas de límites de confianza y de la ruta de una alerta están en [arquitectura.md](arquitectura.md). Las decisiones fechadas (D-01…D-45) están en [decisiones.md](decisiones.md).
 

@@ -291,7 +291,7 @@ def experimentos(con) -> list[dict]:
 
 def exportar(con, eid: int) -> dict:
     f = _fila(con, eid)
-    return {"formato": "actinver-terminal/laboratorio v1", "id": eid, "creado_en": f["creado_en"],
+    return {"formato": "lynx-market/laboratorio v1", "id": eid, "creado_en": f["creado_en"],
             "preregistro": json.loads(f["preregistro"]), "huella_preregistro": f["huella_preregistro"],
             "evaluado_en": f["evaluado_en"], "huella_datos_holdout": f["huella_datos"],
             "resultado": json.loads(f["resultado"]) if f["resultado"] else None}

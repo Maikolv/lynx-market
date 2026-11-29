@@ -35,7 +35,7 @@ Capital virtual; sin reglas Lucid/Apex. Margin=1, sin apalancamiento. Los precio
 
 ## Plataformas
 
-- Actinver-terminal: usa este laboratorio como proceso offline opcional; conserva los backtests y pruebas de robustez existentes. Informe descargable en Aprender y recursos y referencia en la oficina. Sin un endpoint web que ejecute Python ni procesos en segundo plano.
+- Lynx Market: usa este laboratorio como proceso offline opcional; conserva los backtests y pruebas de robustez existentes. Informe descargable en Aprender y recursos y referencia en la oficina. Sin un endpoint web que ejecute Python ni procesos en segundo plano.
 - Quantower: trasladar reglas a C# con el SDK instalado y comprobar equivalencia sobre las mismas barras; ninguno de estos repositorios es por sí mismo un plugin Quantower. Prompt ampliado; plugin no compilado ni instalado.
 - TradingView: `sma_referencia.pine` es un indicador de referencia para comparar medias y cruces confirmados; no abre operaciones ni envía alertas. Copia/compilación en Pine Editor quedan pendientes de la plataforma. No ejecuta Python/Rust, no llama HTTP a localhost y no importa los otros motores.
 - Tradovate: LEAN y Nautilus no muestran Tradovate en las listas oficiales consultadas. Eso no prueba imposibilidad de un adaptador personalizado. TradersPost documenta conexiones Tradovate/ProjectX; es un servicio externo con sus propias condiciones, no un repositorio gratuito ni una obligación técnica. No se contrató ni conectó. Las reglas de cada firma/cuenta requieren verificación vigente antes de plantear cualquier ejecución.

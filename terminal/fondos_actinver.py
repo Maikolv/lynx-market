@@ -160,7 +160,7 @@ def actualizar(con: sqlite3.Connection, ajustes, cliente: httpx.Client | None = 
     except LimiteAlcanzado:
         return {"estado": "en_espera", "fecha_valuacion": ultima}
     cli = cliente or httpx.Client(timeout=60, follow_redirects=True,
-                                  headers={"User-Agent": "actinver-terminal/uso-personal (lectura de la hoja publica)"})
+                                  headers={"User-Agent": "lynx-market/uso-personal (lectura de la hoja publica)"})
     try:
         r = cli.get(URL)
         if r.status_code in (429, 503) and "Retry-After" in r.headers:

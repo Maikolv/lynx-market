@@ -49,7 +49,7 @@ tmp_path = WindowsPath('C:/Users/MIKE/AppData/Local/Temp/pytest-of-MIKE/pytest-6
 E       AssertionError: warning: Failed to set cwd to temp dir
 E         Traceback (most recent call last):
 E           File "<string>", line 18, in <module>
-E           File "C:\Users\MIKE\Desktop\Repos\actinver-terminal\.venv\Lib\site-packages\starlette\testclient.py", line 681, in __enter__
+E           File "C:\Users\MIKE\Desktop\Repos\lynx-market\.venv\Lib\site-packages\starlette\testclient.py", line 681, in __enter__
 E             self.portal = portal = stack.enter_context(anyio.from_thread.start_blocking_portal(**self.async_backend))
 E                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E           File "C:\Users\MIKE\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 526, in enter_context
@@ -58,7 +58,7 @@ E                      ^^^^^^^^^^
 E           File "C:\Users\MIKE\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 137, in __enter__
 E             return next(self.gen)
 E                    ^^^^^^^^^^^^^^
-E           File "C:\Users\MIKE\Desktop\Repos\actinver-terminal\.venv\Lib\site-packages\anyio\from_thread.py", line 554, in start_blocking_portal
+E           File "C:\Users\MIKE\Desktop\Repos\lynx-market\.venv\Lib\site-packages\anyio\from_thread.py", line 554, in start_blocking_portal
 E             portal = future.result()
 E                      ^^^^^^^^^^^^^^^
 E           File "C:\Users\MIKE\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 456, in result
@@ -66,12 +66,12 @@ E             return self.__get_result()
 E                    ^^^^^^^^^^^^^^^^^^^
 E           File "C:\Users\MIKE\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
 E             raise self._exception
-E           File "C:\Users\MIKE\Desktop\Repos\actinver-terminal\.venv\Lib\site-packages\anyio\from_thread.py", line 538, in run_blocking_portal
+E           File "C:\Users\MIKE\Desktop\Repos\lynx-market\.venv\Lib\site-packages\anyio\from_thread.py", line 538, in run_blocking_portal
 E             run_eventloop(
-E           File "C:\Users\MIKE\Desktop\Repos\actinver-terminal\.venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83, in run
+E           File "C:\Users\MIKE\Desktop\Repos\lynx-market\.venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83, in run
 E             return async_backend.run(func, args, {}, backend_options)
 E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E           File "C:\Users\MIKE\Desktop\Repos\actinver-terminal\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2547, in run
+E           File "C:\Users\MIKE\Desktop\Repos\lynx-market\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2547, in run
 E             with Runner(debug=debug, loop_factory=loop_factory) as runner:
 E                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E           File "C:\Users\MIKE\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
@@ -104,7 +104,7 @@ E           File "C:\Users\MIKE\AppData\Roaming\uv\python\cpython-3.12-windows-x
 E         AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
 E         
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['C:\\Users\\MIKE\\Desktop\\Repos\\actinver-terminal\\.venv\\Scripts\\python.exe', '-c', "\nimpo...events.py", line 779, in _close_self_pipe\nAttributeError: \'ProactorEventLoop\' object has no attribute \'_ssock\'\n').returncode
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\MIKE\\Desktop\\Repos\\lynx-market\\.venv\\Scripts\\python.exe', '-c', "\nimpo...events.py", line 779, in _close_self_pipe\nAttributeError: \'ProactorEventLoop\' object has no attribute \'_ssock\'\n').returncode
 
 tests\test_arranque_lectura.py:47: AssertionError
 =========================== short test summary info ===========================

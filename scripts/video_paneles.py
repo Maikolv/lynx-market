@@ -1,4 +1,4 @@
-"""Paneles del video con estética de terminal (fondos oscuros y rojo de Actinver Terminal, Consolas): las gráficas y tablas del informe rehechas con
+"""Paneles del video con estética de terminal (fondos oscuros y rojo de Lynx Market, Consolas): las gráficas y tablas del informe rehechas con
 el mismo diseño, colores y fuente del video. Datos reales del Reto (data/medios/informe/*.json, privados).
 
     uv run --with matplotlib python scripts/video_paneles.py   → data/medios/video/paneles/*.png (1060×770)
@@ -18,7 +18,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 INF = RAIZ / "data" / "medios" / "informe"
 SAL = RAIZ / "data" / "medios" / "video" / "paneles"
 W, H = 1060, 770
-# Paleta de Actinver Terminal (DESIGN.md, tema oscuro); AMBAR conserva el nombre pero es el rojo de identidad.
+# Paleta de Lynx Market (DESIGN.md, tema oscuro); AMBAR conserva el nombre pero es el rojo de identidad.
 NEGRO, PANEL, AMBAR, BLANCO, GRIS, LINEA = "#090a0c", "#121419", "#d94848", "#f3f4f6", "#b4bac4", "#343942"
 VERDE, ROJO, AZUL = "#4cc38a", "#f2777a", "#c9ced6"
 FONDO_DIR = Path("C:/Windows/Fonts")

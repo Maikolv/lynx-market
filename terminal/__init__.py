@@ -2,6 +2,6 @@
 from importlib.metadata import PackageNotFoundError, version
 
 try:  # una sola fuente: pyproject.toml (también sella backtests y evaluaciones)
-    __version__ = version("actinver-terminal")
+    __version__ = version("lynx-market")
 except PackageNotFoundError:
     __version__ = "desconocida"

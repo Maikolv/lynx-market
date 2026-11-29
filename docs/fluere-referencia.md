@@ -2,7 +2,7 @@
 
 Se examinó la página pública de [Fluere](https://capitalfluere.com/) con `rea` mediante una sesión aislada de Chrome DevTools Protocol. La captura registró el árbol visible y de accesibilidad; no incluyó módulos de pago ni el funcionamiento interno del producto. Las funciones descritas en la página son afirmaciones públicas del proveedor, no funciones verificadas dentro de su terminal.
 
-## Incorporado a actinver-terminal
+## Incorporado a lynx-market
 
 - Una barra de comandos abre secciones con códigos cortos y localiza un símbolo del universo local por coincidencia exacta. `Ctrl+K` enfoca la barra. Si la clave no es única o no tiene gráfica, se informa sin navegar a otro instrumento.
 - El panel **Modelos** calcula un precio teórico de opción europea con Black-Scholes-Merton, dividendos continuos y griegas. Una prima introducida manualmente permite estimar volatilidad implícita por bisección. La respuesta indica unidades y límites.

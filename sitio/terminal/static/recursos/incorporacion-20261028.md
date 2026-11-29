@@ -45,7 +45,7 @@ Entorno: se instalaron desde clones locales TA, SMC, TvDatafeed y PyneCore; sus 
 
 ## Uso local
 
-Desde C:/Users/MIKE/Desktop/Repos/actinver-terminal, en PowerShell:
+Desde C:/Users/MIKE/Desktop/Repos/lynx-market, en PowerShell:
 
 ```powershell
 uv run --with ta --with smartmoneyconcepts python tools/reel_research.py --input barras.csv --output resultado.json
@@ -56,7 +56,7 @@ uv run --with ta --with smartmoneyconcepts python -m unittest discover -s tools 
 
 ## Compatibilidad y límites
 
-| Recurso | Actinver Terminal | TradingView |
+| Recurso | Lynx Market | TradingView |
 |---|---|---|
 |  TvDatafeed | Import instalado; proveedor opcional no conectado. README limita descargas a 5,000 barras y acceso sin login a símbolos disponibles. No es API oficial ni garantiza CME actual. | Fuente histórica externa; no modifica derechos de datos del plan.  |
 |  TA | Indicadores calculados offline. | Equivalentes deben contrastarse barra a barra con ta.* de Pine.  |

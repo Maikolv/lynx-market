@@ -11,7 +11,7 @@
 ✔ la oficina lista primero los instrumentos con datos guardados (1.2814ms)
 ✔ todas las áreas comparten logo, cabecera y la misma barra de navegación (9.5577ms)
 ✔ los recursos de backtesting viven en Datos y fuentes (2.6102ms)
-file:///C:/Users/MIKE/Desktop/Repos/actinver-terminal/tests/mesa.test.mjs:4
+file:///C:/Users/MIKE/Desktop/Repos/lynx-market/tests/mesa.test.mjs:4
 import {normalizarAltos} from '../web/static/mesa.mjs';
         ^^^^^^^^^^^^^^^
 SyntaxError: The requested module '../web/static/mesa.mjs' does not provide an export named 'normalizarAltos'

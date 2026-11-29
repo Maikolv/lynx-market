@@ -6,113 +6,113 @@
     },
     {
       "titulo": "Oficina de inversión",
-      "url": "/actinver-terminal/terminal/static/recursos/oficina-inversion.html"
+      "url": "/lynx-market/terminal/static/recursos/oficina-inversion.html"
     },
     {
       "titulo": "Cuaderno financiero",
-      "url": "/actinver-terminal/terminal/static/recursos/practica-proyectos-financieros.html"
+      "url": "/lynx-market/terminal/static/recursos/practica-proyectos-financieros.html"
     },
     {
       "titulo": "Mesa de investigación",
-      "url": "/actinver-terminal/terminal/static/mesa.html"
+      "url": "/lynx-market/terminal/static/mesa.html"
     },
     {
       "titulo": "Laboratorio de secuencias",
-      "url": "/actinver-terminal/terminal/static/recursos/lab-secuencias.html"
+      "url": "/lynx-market/terminal/static/recursos/lab-secuencias.html"
     }
   ],
   "secciones": [
     {
       "titulo": "Plan de acción",
-      "url": "/actinver-terminal/terminal/?vista=tab-resumen"
+      "url": "/lynx-market/terminal/?vista=tab-resumen"
     },
     {
       "titulo": "Mi portafolio",
-      "url": "/actinver-terminal/terminal/?vista=tab-cartera"
+      "url": "/lynx-market/terminal/?vista=tab-cartera"
     },
     {
       "titulo": "Riesgo",
-      "url": "/actinver-terminal/terminal/?vista=tab-riesgo"
+      "url": "/lynx-market/terminal/?vista=tab-riesgo"
     },
     {
       "titulo": "Boletas e historial",
-      "url": "/actinver-terminal/terminal/?vista=tab-tiempo"
+      "url": "/lynx-market/terminal/?vista=tab-tiempo"
     },
     {
       "titulo": "Alertas",
-      "url": "/actinver-terminal/terminal/?vista=tab-alertas"
+      "url": "/lynx-market/terminal/?vista=tab-alertas"
     },
     {
       "titulo": "Perfil",
-      "url": "/actinver-terminal/terminal/?vista=tab-perfil"
+      "url": "/lynx-market/terminal/?vista=tab-perfil"
     },
     {
       "titulo": "Propuestas",
-      "url": "/actinver-terminal/terminal/?vista=tab-propuestas"
+      "url": "/lynx-market/terminal/?vista=tab-propuestas"
     },
     {
       "titulo": "Mis portafolios",
-      "url": "/actinver-terminal/terminal/?vista=tab-portafolios"
+      "url": "/lynx-market/terminal/?vista=tab-portafolios"
     },
     {
       "titulo": "Ranking",
-      "url": "/actinver-terminal/terminal/?vista=tab-ranking"
+      "url": "/lynx-market/terminal/?vista=tab-ranking"
     },
     {
       "titulo": "Robustez",
-      "url": "/actinver-terminal/terminal/?vista=tab-robustez"
+      "url": "/lynx-market/terminal/?vista=tab-robustez"
     },
     {
       "titulo": "Backtesting",
-      "url": "/actinver-terminal/terminal/?vista=tab-backtesting"
+      "url": "/lynx-market/terminal/?vista=tab-backtesting"
     },
     {
       "titulo": "Modelos",
-      "url": "/actinver-terminal/terminal/?vista=tab-modelos"
+      "url": "/lynx-market/terminal/?vista=tab-modelos"
     },
     {
       "titulo": "Plan intradía",
-      "url": "/actinver-terminal/terminal/?vista=tab-intradia"
+      "url": "/lynx-market/terminal/?vista=tab-intradia"
     },
     {
       "titulo": "Mercado",
-      "url": "/actinver-terminal/terminal/?vista=tab-mercado"
+      "url": "/lynx-market/terminal/?vista=tab-mercado"
     },
     {
       "titulo": "Ficha técnica",
-      "url": "/actinver-terminal/terminal/?vista=tab-ficha"
+      "url": "/lynx-market/terminal/?vista=tab-ficha"
     },
     {
       "titulo": "Seguimiento",
-      "url": "/actinver-terminal/terminal/?vista=tab-seguimiento"
+      "url": "/lynx-market/terminal/?vista=tab-seguimiento"
     },
     {
       "titulo": "Movimientos públicos",
-      "url": "/actinver-terminal/terminal/?vista=tab-movimientos"
+      "url": "/lynx-market/terminal/?vista=tab-movimientos"
     },
     {
       "titulo": "Investigación",
-      "url": "/actinver-terminal/terminal/?vista=tab-investigacion"
+      "url": "/lynx-market/terminal/?vista=tab-investigacion"
     },
     {
       "titulo": "Asistente",
-      "url": "/actinver-terminal/terminal/?vista=tab-asistente"
+      "url": "/lynx-market/terminal/?vista=tab-asistente"
     },
     {
       "titulo": "Datos y fuentes",
-      "url": "/actinver-terminal/terminal/?vista=tab-universo"
+      "url": "/lynx-market/terminal/?vista=tab-universo"
     },
     {
       "titulo": "Ayuda",
-      "url": "/actinver-terminal/terminal/?vista=tab-ayuda"
+      "url": "/lynx-market/terminal/?vista=tab-ayuda"
     },
     {
       "titulo": "Apariencia",
-      "url": "/actinver-terminal/terminal/?vista=tab-apariencia"
+      "url": "/lynx-market/terminal/?vista=tab-apariencia"
     },
     {
       "titulo": "Aviso legal",
-      "url": "/actinver-terminal/terminal/?vista=tab-legal"
+      "url": "/lynx-market/terminal/?vista=tab-legal"
     }
   ]
 }

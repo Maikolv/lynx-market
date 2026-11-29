@@ -35,8 +35,8 @@ Capital virtual; Margin=1, sin apalancamiento. Los precios OHLC se multiplican p
 
 ## Plataformas
 
-- Actinver-terminal: usa este laboratorio como proceso offline opcional; conserva los backtests y pruebas de robustez existentes. Informe descargable en Aprender y recursos y referencia en la oficina. Sin un endpoint web que ejecute Python ni procesos en segundo plano.
-- Actinver Terminal: comparar las reglas con Backtesting y Robustez sobre las mismas barras; ninguno de estos repositorios se instala dentro de la terminal.
+- Lynx Market: usa este laboratorio como proceso offline opcional; conserva los backtests y pruebas de robustez existentes. Informe descargable en Aprender y recursos y referencia en la oficina. Sin un endpoint web que ejecute Python ni procesos en segundo plano.
+- Lynx Market: comparar las reglas con Backtesting y Robustez sobre las mismas barras; ninguno de estos repositorios se instala dentro de la terminal.
 - TradingView: `sma_referencia.pine` es un indicador de referencia para comparar medias y cruces confirmados; no abre operaciones ni envía alertas. Copia/compilación en Pine Editor quedan pendientes de la plataforma. No ejecuta Python/Rust, no llama HTTP a localhost y no importa los otros motores.
 
 ## Recursos y licencias

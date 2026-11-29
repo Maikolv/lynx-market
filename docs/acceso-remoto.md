@@ -1,4 +1,4 @@
-# Acceso remoto privado a Actinver Terminal
+# Acceso remoto privado a Lynx Market
 
 La terminal sigue escuchando solo en `127.0.0.1:8765`. **Tailscale Serve** ofrece una dirección HTTPS accesible únicamente desde dispositivos de la misma red privada Tailscale. La terminal exige además el nombre DNS de esta PC y la identidad de la cuenta Tailscale. No se usa Tailscale Funnel ni se abre el puerto del router.
 

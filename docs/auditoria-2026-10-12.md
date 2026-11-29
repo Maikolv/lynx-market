@@ -1,6 +1,6 @@
 # Auditoría integral — 12-oct-2026
 
-Alcance: cambios recientes de Actinver Terminal (barra de comandos, opciones europeas, centro de investigación, mapa de
+Alcance: cambios recientes de Lynx Market (barra de comandos, opciones europeas, centro de investigación, mapa de
 calor, serie local con SMA20/RSI14, enlace al widget de TradingView y separación real/demostración). Es diagnóstico:
 **no se modificó código** en esta auditoría. No se imprimieron secretos.
 

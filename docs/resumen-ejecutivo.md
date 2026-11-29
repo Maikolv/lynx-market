@@ -1,4 +1,4 @@
-# Resumen ejecutivo — Actinver Terminal
+# Resumen ejecutivo — Lynx Market
 
 *Estado comprobado al 29 de septiembre de 2026 · versión 0.12.1*
 
@@ -81,7 +81,7 @@ La terminal muestra **148 de 174 instrumentos con precio**: 41 vigentes, 107 ret
 ## Cómo usarla
 
 ```bat
-cd C:\Users\MIKE\Desktop\Repos\actinver-terminal
+cd C:\Users\MIKE\Desktop\Repos\lynx-market
 .\start.bat
 ```
 

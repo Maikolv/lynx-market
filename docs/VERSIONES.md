@@ -4,7 +4,7 @@ Generado por `scripts/versiones.py` desde `docs/versiones.json`; no lo edite a m
 
 | Versión | Fecha | Commit | Cambios | Cifras de referencia |
 |---|---|---|---|---|
-| 103 | 23-nov-2026 | — | Regreso a Actinver Terminal, informe del concurso, guiones del video y auditoría | node: 55 |
+| 103 | 23-nov-2026 | — | Regreso a Lynx Market, informe del concurso, guiones del video y auditoría | node: 55 |
 | 102 | 17-nov-2026 | — | Perfil reiniciado tras el Reto y auditoría para el escenario real | node: 55 |
 | 101 | 17-nov-2026 | — | Terminal completa en GitHub Pages y prácticas de COATL | pytest: 962 · node: 55 · axe: 0 |
 | 100 | 15-nov-2026 | 96daead | Sin espacios en blanco, apariencia, aviso legal, reporte ejecutivo, video y stand | pytest: 954 + 2 por orden (corregido) · node: 52 |
@@ -32,7 +32,7 @@ Generado por `scripts/versiones.py` desde `docs/versiones.json`; no lo edite a m
 | 78 | 3-nov-2026 | — | Seguimiento: comparación de varios instrumentos y captura 27 | — |
 | 77 | [2026-11-01 | — | comprobación manual gratuita de proveedores] | — |
 | 76 | [2026-11-01 | — | conectores opcionales de Mesa, sin activar proveedores] | — |
-| 75 | [2026-11-01 (mañana, 5) | — | documentos de la terminal solo sobre Actinver Terminal] | — |
+| 75 | [2026-11-01 (mañana, 5) | — | documentos de la terminal solo sobre Lynx Market] | — |
 | 74 | [2026-11-01 (mañana, 4) | — | sin futuros-lab en la terminal y acceso directo con el logo] | — |
 | 73 | [2026-11-01 (mañana, 3) | — | sin Quantower, Python aplicado dentro del Cuaderno y más indicadores de terminal] | — |
 | 72 | [2026-11-01 (mañana, 2) | — | sin cripto, mapas de calor verde/rojo/gris y aprobación de cualquier cobro] | — |

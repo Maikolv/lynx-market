@@ -2,7 +2,7 @@
 
 Revisión: 18 de octubre de 2026. Post: [chrispathway — Dej_B7_MXrX](https://www.instagram.com/p/Dej_B7_MXrX/).
 
-La aplicación comprobada del reel es educativa y de evaluación de herramientas: se incorporó su ficha al catálogo de la terminal, se identificaron y clonaron yfinance y FinBERT y se ejecutaron demostraciones aisladas. **No se reprodujo dentro de actinver-terminal toda la arquitectura del video.** FRED y SEC ya tenían integraciones anteriores, con un alcance distinto del que presenta el reel. La terminal no obtiene rentabilidad por haber añadido estos recursos.
+La aplicación comprobada del reel es educativa y de evaluación de herramientas: se incorporó su ficha al catálogo de la terminal, se identificaron y clonaron yfinance y FinBERT y se ejecutaron demostraciones aisladas. **No se reprodujo dentro de lynx-market toda la arquitectura del video.** FRED y SEC ya tenían integraciones anteriores, con un alcance distinto del que presenta el reel. La terminal no obtiene rentabilidad por haber añadido estos recursos.
 
 ## Matriz de aplicación real
 
@@ -42,4 +42,4 @@ Se usó la skill `codebase-memory`: búsqueda de símbolos, cobertura de doce ar
 
 La transcripción automática del reel confunde algunos nombres (por ejemplo “FinBird”); se tomó la interpretación ya contrastada en el informe anterior y no se presenta la transcripción como cita literal. La auditoría no contactó brokers, no usó cuentas de trading, no alteró código ni consultó secretos. Se revisó la presencia de pruebas unitarias con respuestas simuladas. Se intentó ejecutar `tests/test_adaptadores.py`, `tests/test_fuentes_web.py` y `tests/test_centro_investigacion.py` con el Python de `.venv`; el proceso no produjo resultados de pytest durante la espera y se detuvo. **Esta auditoría no certifica que esas pruebas hayan aprobado hoy**; su presencia y contenido se comprobaron mediante lectura. No se diagnosticó la causa del bloqueo.
 
-Fuentes locales auditadas: repositorio `C:/Users/MIKE/Desktop/Repos/actinver-terminal`; transcripción `work/instagram-17/Dej_B7_MXrX.txt`; informes `outputs/instagram-2026-10-17.md` y `outputs/claude-ejecucion-yfinance-finbert-2026-10-17.md` de este espacio de trabajo. Las líneas corresponden al estado local del 18 de octubre; pueden cambiar con ediciones posteriores.
+Fuentes locales auditadas: repositorio `C:/Users/MIKE/Desktop/Repos/lynx-market`; transcripción `work/instagram-17/Dej_B7_MXrX.txt`; informes `outputs/instagram-2026-10-17.md` y `outputs/claude-ejecucion-yfinance-finbert-2026-10-17.md` de este espacio de trabajo. Las líneas corresponden al estado local del 18 de octubre; pueden cambiar con ediciones posteriores.

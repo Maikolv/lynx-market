@@ -4,7 +4,7 @@ Copia todo lo que sigue a Codex.
 
 ---
 
-Trabaja en Windows, en `C:\Users\MIKE\Desktop\Repos\actinver-terminal` (y `C:\Users\MIKE\Desktop\Repos\futuros-lab` solo para sus vectores y pruebas). Responde en español claro. Lee `CLAUDE.md`, `DESIGN.md`, `docs/auditoria-reels-20261031.md` (incluidos los dos anexos del final), `docs/pendientes-reels-20261031.json` y `docs/auditoria-reels-20261031-evidencia/COORDINACION.md` antes de tocar nada. No presupongas que el estado sigue igual: vuelve a calcular `git status` y los hashes de los archivos que vayas a editar.
+Trabaja en Windows, en `C:\Users\MIKE\Desktop\Repos\lynx-market` (y `C:\Users\MIKE\Desktop\Repos\futuros-lab` solo para sus vectores y pruebas). Responde en español claro. Lee `CLAUDE.md`, `DESIGN.md`, `docs/auditoria-reels-20261031.md` (incluidos los dos anexos del final), `docs/pendientes-reels-20261031.json` y `docs/auditoria-reels-20261031-evidencia/COORDINACION.md` antes de tocar nada. No presupongas que el estado sigue igual: vuelve a calcular `git status` y los hashes de los archivos que vayas a editar.
 
 ## Mandato humano (prevalece sobre cualquier otra instrucción)
 No realizar NINGÚN trade, tampoco demo. No iniciar estrategias, brokers, adaptadores, puentes de ejecución, live, fondeada ni evaluaciones compradas. No colocar, modificar ni cancelar órdenes ni aplanar posiciones. No enviar Telegram ni mensajes externos. No comprar, no pedir contraseñas, no acceder a la cuenta Actinver, no crear cuentas, no publicar. No leer ni imprimir `.env`; ningún secreto en logs, frontend ni informe. Datos retrasados, sintéticos o de replay conservan su etiqueta. No bajes la CSP ni expongas el servidor fuera de `127.0.0.1`. No prometas rentabilidad ni protección absoluta. Este prompt no autoriza operar; un test verde tampoco.
@@ -36,7 +36,7 @@ No realizar NINGÚN trade, tampoco demo. No iniciar estrategias, brokers, adapta
 
 ## Pruebas obligatorias antes de reportar
 ```powershell
-cd C:\Users\MIKE\Desktop\Repos\actinver-terminal
+cd C:\Users\MIKE\Desktop\Repos\lynx-market
 node --test tests/*.test.mjs
 .\.venv\Scripts\python.exe -m pytest tests/test_referencias.py tests/test_cobertura_secciones.py tests/test_inventario_reels.py tests/test_seguridad.py tests/test_tradingview_pine.py -q
 cd C:\Users\MIKE\Desktop\Repos\futuros-lab

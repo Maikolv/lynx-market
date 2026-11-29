@@ -66,7 +66,7 @@ uv run python scripts/historia_externa.py verificar
 ```
 
 - `uv sync` instala el entorno, con `ccxt` incluido en el grupo `cripto`.
-- `uv run terminal iniciar` levanta la terminal en http://127.0.0.1:8765; también arranca con `launcher\ActinverTerminal.exe`.
+- `uv run terminal iniciar` levanta la terminal en http://127.0.0.1:8765; también arranca con `launcher\LynxMarket.exe`.
 - `uv run pytest -q` corre todas las pruebas.
 - `uv run terminal robustez` corre el protocolo de robustez (15–20 min).
 - `scripts/historia_externa.py verificar` revisa la historia externa (Excel).

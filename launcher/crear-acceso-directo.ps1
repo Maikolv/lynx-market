@@ -1,12 +1,12 @@
 ﻿$ErrorActionPreference = 'Stop'
-# Crea (o actualiza) en el Escritorio el acceso «Actinver Terminal» con el logo de la terminal. Si falta el iniciador,
+# Crea (o actualiza) en el Escritorio el acceso «Lynx Market» con el logo de la terminal. Si falta el iniciador,
 # lo compila. El iniciador enciende la terminal si no responde y abre http://127.0.0.1:8765 en el navegador.
 $repo = Split-Path -Parent $PSScriptRoot
-$exe = Join-Path $PSScriptRoot 'ActinverTerminal.exe'
-$icono = Join-Path $PSScriptRoot 'actinver-terminal.ico'
+$exe = Join-Path $PSScriptRoot 'LynxMarket.exe'
+$icono = Join-Path $PSScriptRoot 'lynx-market.ico'
 if (-not (Test-Path -LiteralPath $exe)) { & (Join-Path $PSScriptRoot 'compilar.ps1') | Out-Null }
 $desktop = [Environment]::GetFolderPath('Desktop')
-$shortcutPath = Join-Path $desktop 'Actinver Terminal.lnk'
+$shortcutPath = Join-Path $desktop 'Lynx Market.lnk'
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($shortcutPath)
 $shortcut.TargetPath = $exe

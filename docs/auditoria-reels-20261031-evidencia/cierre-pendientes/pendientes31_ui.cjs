@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('assert/strict'),{chromium}=require('./ui-check/node_modules/playwright');
-const ev='C:/Users/MIKE/Desktop/Repos/actinver-terminal/docs/auditoria-reels-20261031-evidencia/cierre-pendientes',url='http://127.0.0.1:8796';
+const ev='C:/Users/MIKE/Desktop/Repos/lynx-market/docs/auditoria-reels-20261031-evidencia/cierre-pendientes',url='http://127.0.0.1:8796';
 (async()=>{const b=await chromium.launch({executablePath:'C:/Users/MIKE/AppData/Local/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-win64/chrome-headless-shell.exe'});const resultados=[];
 for(const theme of ['light','dark'])for(const width of [390,768,1440]){
  const c=await b.newContext({viewport:{width,height:1000},colorScheme:theme});let fallo=null;

@@ -7,7 +7,7 @@ cuentas o pagos, que no se hacen sin su decisión) o el código. Datos medidos h
 
 | Tema | Estado | Qué hacer | Quién |
 |---|---|---|---|
-| Terminal encendida | Estuvo apagada del 20-oct a las 00:54 hasta las 14:50: la PC se suspendió a las 03:54 y despertó a las 11:11 sin reabrir la terminal. Sin terminal no hay descargas, ni avisos de pérdida, ni plan actualizado | (a) Configurar la energía de Windows para no suspender en horario de mercado (07:00–15:30). (b) Opcional: abrir `launcher\ActinverTerminal.exe` al iniciar sesión (carpeta Inicio o Programador de tareas) | **Usuario** (son ajustes del sistema) |
+| Terminal encendida | Estuvo apagada del 20-oct a las 00:54 hasta las 14:50: la PC se suspendió a las 03:54 y despertó a las 11:11 sin reabrir la terminal. Sin terminal no hay descargas, ni avisos de pérdida, ni plan actualizado | (a) Configurar la energía de Windows para no suspender en horario de mercado (07:00–15:30). (b) Opcional: abrir `launcher\LynxMarket.exe` al iniciar sesión (carpeta Inicio o Programador de tareas) | **Usuario** (son ajustes del sistema) |
 | Una sola terminal | La otra sesión levanta servidores de prueba (puertos 8766–8771). Si tienen el motor encendido, compiten por la única conexión en vivo de Alpaca y por la base | Usar solo el puerto 8765 para operar. Los servidores de prueba deben arrancar con `TERMINAL_SIN_MOTOR=1` | Usuario y sesiones de desarrollo |
 | Captura del portal | Funciona: 14 capturas confirmadas. Desde hoy, una captura tomada después de las 14:00 también sirve de cierre BMV de respaldo | Capturar después del cierre (14:00–14:30) y, si se opera, después de cada operación | Usuario |
 | Plan por Telegram | Funciona («enviada»). Correo sin SMTP | Opcional: configurar SMTP en `.env` | Usuario |

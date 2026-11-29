@@ -21,7 +21,7 @@ oficial y no alimenta la valuación.
 2. Validar el Pine sin abrir TradingView (compilación oficial del servidor):
    ```bash
    cd C:\Users\MIKE\Desktop\Repos\tradingviewmcp
-   node src/cli/index.js pine check --file C:\Users\MIKE\Desktop\Repos\actinver-terminal\tradingview\actinver_cruce_nivel.pine
+   node src/cli/index.js pine check --file C:\Users\MIKE\Desktop\Repos\lynx-market\tradingview\actinver_cruce_nivel.pine
    ```
 3. Instalarlo en el gráfico (TradingView abierto con `node src/cli/index.js launch`): con las herramientas MCP
    `pine_set_source` → `pine_smart_compile` → `pine_save`, o pegando el archivo en el editor Pine.

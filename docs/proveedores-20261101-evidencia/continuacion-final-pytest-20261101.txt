@@ -32,7 +32,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = WindowsPath('C:/Users/MIKE/Desktop/Repos/actinver-terminal/docs/terminal-pro-20261101-evidencia/excel/~$plantilla-sintetico-despues.xlsx')
+self = WindowsPath('C:/Users/MIKE/Desktop/Repos/lynx-market/docs/terminal-pro-20261101-evidencia/excel/~$plantilla-sintetico-despues.xlsx')
 mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'ignore'
 newline = None
 
@@ -46,12 +46,12 @@ newline = None
             encoding = io.text_encoding(encoding)
 >       return io.open(self, mode, buffering, encoding, errors, newline)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\MIKE\\Desktop\\Repos\\actinver-terminal\\docs\\terminal-pro-20261101-evidencia\\excel\\~$plantilla-sintetico-despues.xlsx'
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\MIKE\\Desktop\\Repos\\lynx-market\\docs\\terminal-pro-20261101-evidencia\\excel\\~$plantilla-sintetico-despues.xlsx'
 
 ..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\starlette\testclient.py:53
-  C:\Users\MIKE\Desktop\Repos\actinver-terminal\.venv\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  C:\Users\MIKE\Desktop\Repos\lynx-market\.venv\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

@@ -147,7 +147,7 @@ def telegram(_args) -> None:
         _fijar_env("TELEGRAM_CHAT_ID", chat)
         os.environ["TELEGRAM_CHAT_ID"] = chat
         print(f"Chat detectado ({chats[0]['nombre']}) y guardado en .env como TELEGRAM_CHAT_ID.")
-    r = notificador.telegram("Actinver Terminal — Telegram conectado",
+    r = notificador.telegram("Lynx Market — Telegram conectado",
                              "Desde ahora recibirá aquí las alertas con su motivo y la acción sugerida "
                              "(en horario de la BMV). Solo informativo: no se envían órdenes.")
     print("Mensaje de prueba enviado." if r == "enviada" else f"No se pudo enviar el mensaje de prueba ({r}).")
@@ -299,7 +299,7 @@ def fondos(args) -> None:
         else:
             import httpx
             r = httpx.get(fa.URL, timeout=60, follow_redirects=True,
-                          headers={"User-Agent": "actinver-terminal/uso-personal (lectura de la hoja publica)"})
+                          headers={"User-Agent": "lynx-market/uso-personal (lectura de la hoja publica)"})
             if r.status_code != 200:
                 sys.exit(f"No se pudo descargar la hoja (HTTP {r.status_code}); descárguela en actinver.com/fondos y use --archivo.")
             rep = fa.importar(con, r.content, fa.URL)

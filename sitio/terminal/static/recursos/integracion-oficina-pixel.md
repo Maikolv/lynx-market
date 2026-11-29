@@ -1,4 +1,4 @@
-# Oficina de inversión del TikTok: incorporación a Actinver-terminal
+# Oficina de inversión del TikTok: incorporación a Lynx Market
 
 Revisión: 19 de octubre de 2026. Fuente: [TikTok de desde_ciro](https://vt.tiktok.com/ZSghdDLfa/), vídeo 7698135026516413717. La descripción visible propone crear un fondo con IA y enlaza los tres proyectos de abajo. No se presenta esa propuesta como un fondo autorizado ni como evidencia de rentabilidad. Se verificaron descripción y repositorios; no se afirma haber transcrito íntegramente el vídeo.
 
@@ -24,11 +24,11 @@ La vista reutiliza dos GET locales ya existentes: velas de siete días y operaci
 
 Gamma, Option Flow, TPO y validación de alfa permanecen en las herramientas existentes; esta oficina no fabrica esos datos ni los sustituye por votos de agentes. La siguiente fase, si se desea, es integrar un único servicio de análisis por demanda con esquema validado, presupuesto y trazabilidad; no está implementado como agente autónomo en esta entrega.
 
-## Actinver Terminal y TradingView
+## Lynx Market y TradingView
 
 | Plataforma | Incorporado ahora | Trabajo posterior necesario |
 |---|---|---|
-| Actinver-terminal | Oficina funcional de sólo lectura, informe y prompt de comité; referencias y repos locales | Un feed autorizado para cada futuro; LLM sólo si se configura expresamente |
+| Lynx Market | Oficina funcional de sólo lectura, informe y prompt de comité; referencias y repos locales | Un feed autorizado para cada futuro; LLM sólo si se configura expresamente |
 | TradingView | Prompt ampliado: contexto y checklist compartidos; separación de análisis externo y Pine | Portar sólo reglas matemáticas compatibles a Pine y validar bar-close, sesiones y rollover. No se publicó ni pegó código en tu cuenta |
 
 Pine obtiene datos mediante las funciones documentadas de `request.*`: [fuente oficial](https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/). No se promete ejecutar estas apps Node/Svelte o consultar un endpoint localhost arbitrario desde Pine. Los webhooks salen de TradingView hacia un receptor accesible; no alcanzan automáticamente 127.0.0.1 ni devuelven decisiones al indicador. No se abrió ningún túnel. Comprobar plan, permisos y conexión reales antes de usar footprint o alertas.

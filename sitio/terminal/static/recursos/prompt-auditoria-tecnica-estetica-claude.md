@@ -1,6 +1,6 @@
-# Prompt para Claude Code: auditoría técnica, estética y de utilidad de Actinver-terminal
+# Prompt para Claude Code: auditoría técnica, estética y de utilidad de Lynx Market
 
-Actúa como auditor de software y diseñador de producto. Audita y mejora `C:/Users/MIKE/Desktop/Repos/actinver-terminal`, incluida su oficina de inversión. El objetivo es una terminal fiable, rápida, comprensible y visualmente coherente, donde cada elemento tenga una función comprobable. Da prioridad al espacio útil, a la jerarquía y a los recorridos de trabajo; añadir más controles no es una mejora por sí mismo.
+Actúa como auditor de software y diseñador de producto. Audita y mejora `C:/Users/MIKE/Desktop/Repos/lynx-market`, incluida su oficina de inversión. El objetivo es una terminal fiable, rápida, comprensible y visualmente coherente, donde cada elemento tenga una función comprobable. Da prioridad al espacio útil, a la jerarquía y a los recorridos de trabajo; añadir más controles no es una mejora por sí mismo.
 
 ## Preparación y evidencia
 

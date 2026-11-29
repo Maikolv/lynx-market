@@ -30,7 +30,7 @@ VOCES, GRAB, PAN = MED / "video" / "voces", MED / "video" / "grabaciones", MED /
 SAL = RAIZ / "entregables" / "video"
 FPS = 25  # igual que las grabaciones: sin cuadros duplicados
 
-# Paleta de Actinver Terminal (DESIGN.md, tema oscuro): fondos casi negros, rojo de identidad y texto claro.
+# Paleta de Lynx Market (DESIGN.md, tema oscuro): fondos casi negros, rojo de identidad y texto claro.
 NEGRO, BARRA, LINEA = (9, 10, 12), (18, 20, 25), (52, 57, 66)  # --fondo, --superficie, --borde
 AMBAR, SOLIDO, MARCA = (240, 106, 106), (180, 38, 38), (217, 72, 72)  # --acento (texto), --acento-solido, --acento-grafico
 BLANCO, GRIS = (243, 244, 246), (180, 186, 196)  # --texto, --texto-2
@@ -66,11 +66,11 @@ def bloques() -> list[dict]:
     ini = d["inicial"]["posiciones"]
     finales = sorted(fin["posiciones"], key=lambda x: -x["peso"])[:5]
     return [
-        dict(cod="TERM", titulo="ACTINVER TERMINAL", origen=DEMO, items=[("rec", "inicio")],
-             datos=[("CAPITAL SIMULADO", "$1,000,000", BLANCO), ("PERIODO", "05-OCT → 12-NOV", BLANCO),
+        dict(cod="TERM", titulo="LYNX MARKET", origen=DEMO, items=[("rec", "inicio")],
+             datos=[("TEMÁTICA", "FINANZAS EN LA ERA DE LA IA", AMBAR), ("CAPITAL SIMULADO", "$1,000,000", BLANCO), ("PERIODO", "05-OCT → 12-NOV", BLANCO),
                     ("EQUIPO", NOMBRE_EQUIPO.upper() or "—", AMBAR), ("HERRAMIENTA", "PROPIA · CON IA", BLANCO)]),
         dict(cod="IA", titulo="LA IA COMO HERRAMIENTA", origen=DEMO, items=[("rec", "legal")],
-             datos=[("ASISTENTES", "CLAUDE · CODEX", AZUL), ("DECISIONES", "DEL EQUIPO", AMBAR),
+             datos=[("CÓDIGO", "CLAUDE · CODEX", AZUL), ("EXCEL ÓPTIMO", "GEMINI", AMBAR), ("DECISIONES", "DEL EQUIPO", AMBAR),
                     ("ÓRDENES", "CAPTURA MANUAL", BLANCO), ("FUENTES", "GRATUITAS Y LEGALES", BLANCO)]),
         dict(cod="01 PLAN", titulo="PLAN DE INVERSIÓN INICIAL", origen=REAL, items=[("panel", "distribucion")],
              datos=[(sym(x["instrumento"]), f"{x['peso'] * 100:.1f} %", AMBAR if i == 0 else BLANCO) for i, x in enumerate(ini)]),
@@ -196,9 +196,9 @@ def chrome(g, destino):
     d.rectangle([0, g["barra"], W, g["barra"] + 3], fill=MARCA)
     f = fuente(26 if W > H else 34)
     if g.get("centro"):
-        d.text((g["centro"], g["barra"] // 2), "ACTINVER TERMINAL", font=f, fill=AMBAR, anchor="mm")
+        d.text((g["centro"], g["barra"] // 2), "LYNX MARKET", font=f, fill=AMBAR, anchor="mm")
     else:
-        d.text((22, g["barra"] // 2), "ACTINVER TERMINAL", font=f, fill=AMBAR, anchor="lm")
+        d.text((22, g["barra"] // 2), "LYNX MARKET", font=f, fill=AMBAR, anchor="lm")
     der = f"{NOMBRE_EQUIPO.upper()}  │  RETO ACTINVER 2026  │  UVM" if NOMBRE_EQUIPO else "RETO ACTINVER 2026  │  UVM"
     if not g.get("centro"):
         d.text((W - 22, g["barra"] // 2), der, font=fuente(18 if W > H else 20, False), fill=GRIS, anchor="rm")
@@ -211,7 +211,7 @@ def chrome(g, destino):
     ux = x + 100
     d.rounded_rectangle([ux, y + 8, x + w - 16, y + g["url_h"] - 8], radius=13, fill=NEGRO, outline=LINEA)
     d.text((ux + 16, y + g["url_h"] // 2), "127.0.0.1:8765", font=fuente(18 if W > H else 20), fill=BLANCO, anchor="lm")
-    d.text((x + w - 30, y + g["url_h"] // 2), "ACTINVER TERMINAL · LOCAL · SOLO LECTURA" if W > H else "LOCAL · SOLO LECTURA",
+    d.text((x + w - 30, y + g["url_h"] // 2), "LYNX MARKET · LOCAL · SOLO LECTURA" if W > H else "LOCAL · SOLO LECTURA",
            font=fuente(15 if W > H else 16, False), fill=GRIS, anchor="rm")
     sx, sy, sw, sh = g["sub"]
     d.rectangle([sx, sy, sx + 6, sy + sh], fill=MARCA)
@@ -314,8 +314,14 @@ def duracion(f) -> float:
                                 capture_output=True, text=True).stdout)
 
 
-def audio(origen, destino, pausa=0.5):
-    ff("-i", origen, "-af", f"highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur={pausa}", "-ar", 48000, "-ac", 2, destino)
+# Voces grabadas cuando el programa se llamaba «Actinver Terminal»: se quita solo ese nombre (al final de «Miguel 1» y al
+# inicio de «Miguel 4», entre pausas medidas con silencedetect); no se sintetiza ninguna voz.
+RECORTES = {"Miguel 1": (0.0, 12.40), "Miguel 4": (1.95, None)}
+
+
+def audio(origen, destino, pausa=0.5, recorte=None):
+    ini, fin = recorte or (0.0, None)
+    ff("-ss", ini, *(["-to", fin] if fin else []), "-i", origen, "-af", f"highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur={pausa}", "-ar", 48000, "-ac", 2, destino)
 
 
 def silencio(seg, destino):
@@ -401,7 +407,7 @@ def segmento(b, texto, wav, g, base, t, offset, destino):
         fin = D if j == len(partes) - 1 else t_ini + dur
         fil.append(f"[{ultimo}][{n}:v]overlay=x={sx + (15 if g.get('centro') else 22)}:y={sy}:enable='between(t,{t_ini:.3f},{fin:.3f})'[s{j}]")
         ultimo, n, t_ini = f"s{j}", n + 1, t_ini + dur
-    largo = int(ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength("ACTINVER TERMINAL", font=fuente(26 if W > H else 34)))
+    largo = int(ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength("LYNX MARKET", font=fuente(26 if W > H else 34)))
     cursor = g["centro"] + largo // 2 + 10 if g.get("centro") else 22 + largo + 10
     fil.append(f"[{ultimo}]drawbox=x={cursor}:y={g['barra'] // 2 - 12}:w=12:h=24:color=0xD94848:t=fill:enable='lt(mod(t,1),0.5)',"
                f"fade=t=in:st=0:d=0.25,format=yuv420p[out]")
@@ -438,23 +444,24 @@ def render(version: str, W: int, H: int, modo=None):
     if falta:
         sys.exit(f"Faltan audios en {VOCES}: {falta}")
     SAL.mkdir(parents=True, exist_ok=True)
-    destino = SAL / f"Video_Actinver_Terminal_{version}_{modo or ('vertical' if H > W else 'horizontal')}.mp4"
+    destino = SAL / f"Video_Lynx_Market_{version}_{modo or ('vertical' if H > W else 'horizontal')}.mp4"
     g = geometria(W, H, modo)
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         base = {"chrome": t / "chrome.png", "cinta": t / "cinta.png"}
         chrome(g, base["chrome"]); base["seg"] = cinta(g, base["cinta"])
         partes = [t / "intro.mp4"]
-        tarjeta_video([("ACTINVER TERMINAL", 76, AMBAR), ("RETO ACTINVER 2026 · FINANZAS EN LA ERA DE LA IA", 30, BLANCO),
+        tarjeta_video([("FINANZAS EN LA ERA DE LA IA", 54, BLANCO), ("LYNX MARKET", 76, AMBAR),
+                       ("PROGRAMA: LYNX MARKET · RETO ACTINVER 2026", 26, BLANCO),
                        *([(f"EQUIPO {NOMBRE_EQUIPO.upper()}", 34, AMBAR)] if NOMBRE_EQUIPO else []),
-                       ("UNIVERSIDAD DEL VALLE DE MÉXICO · CAMPUS HISPANO", 22, GRIS)], 3.5, g, t, "intro", partes[0])
+                       ("UNIVERSIDAD DEL VALLE DE MÉXICO · CAMPUS HISPANO", 22, GRIS)], 4.5, g, t, "intro", partes[0])
         offset = 0.0
         for i, (b, texto, arch) in enumerate(zip(bloques(), textos(), archivos)):
             if arch not in disponibles:
                 print(f"  AVISO: falta el audio «{arch}»; el bloque {b['titulo']} queda fuera de este video", flush=True)
                 continue
             st = t / f"b{i:02d}"; st.mkdir()
-            wav = st / "voz.wav"; audio(disponibles[arch], wav)
+            wav = st / "voz.wav"; audio(disponibles[arch], wav, recorte=RECORTES.get(arch))
             out = t / f"seg{i:02d}.mp4"
             offset += segmento(b, texto, wav, g, base, st, offset, out)
             partes.append(out)
@@ -462,7 +469,7 @@ def render(version: str, W: int, H: int, modo=None):
         partes.append(t / "fin.mp4")
         tarjeta_video([(f"EQUIPO {NOMBRE_EQUIPO.upper()}".strip(), 44, AMBAR), *[(n.upper(), 26, BLANCO) for n in EQUIPO],
                        ("LIC. EN CONTADURÍA Y FINANZAS PÚBLICAS · UVM CAMPUS HISPANO", 20, GRIS),
-                       ("GITHUB.COM/MAIKOLV/ACTINVER-TERMINAL", 24, AMBAR),
+                       ("GITHUB.COM/MAIKOLV/LYNX-MARKET", 24, AMBAR),
                        ("PANTALLAS: GRABADAS EN NUESTRA TERMINAL · CIFRAS DEL RETO: REALES", 18, GRIS),
                        (AVISO.upper(), 16, GRIS)], 6.0, g, t, "fin", partes[-1])
         lista = t / "lista.txt"

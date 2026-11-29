@@ -1,5 +1,5 @@
 // Guiones del video en Word, generados desde docs/video/guiones-tiktok.md (una sola fuente).
-//   node scripts/guiones_word.cjs   → docs/video/Guion_Video_Actinver_Terminal.docx
+//   node scripts/guiones_word.cjs   → docs/video/Guion_Video_Lynx_Market.docx
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
 const { Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType,
@@ -61,7 +61,7 @@ for (let i = 0; i < lineas.length; i++) {
 }
 
 const doc = new Document({
-  creator: "Equipo Actinver Terminal", title: "Guiones del video — Actinver Terminal",
+  creator: "Equipo Lynx Market", title: "Guiones del video — Lynx Market",
   styles: { default: { document: { run: { font: FUENTE, size: 20 } } },
     paragraphStyles: [
       { id: "Title", name: "Title", basedOn: "Normal", run: { font: FUENTE, size: 40, bold: true, color: ROJO }, paragraph: { spacing: { before: 0, after: 240 } } },
@@ -70,7 +70,7 @@ const doc = new Document({
     { reference: "vinetas", levels: [0, 1].map((n) => ({ level: n, format: LevelFormat.BULLET, text: n ? "–" : "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540 + n * 360, hanging: 270 } } } })) },
     { reference: "numeros", levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 300 } } } }] }] },
   sections: [{ properties: { page: { size: { width: 12240, height: 15840, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1008, bottom: 1008, left: 1008, right: 1008 } } },
-    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: "Actinver Terminal · proyecto escolar independiente, no afiliado a Grupo Actinver · página ", size: 16, color: "6B7280" }), new TextRun({ children: [PageNumber.CURRENT], size: 16, color: "6B7280" })] })] }) },
+    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: "Lynx Market · proyecto escolar independiente, no afiliado a Grupo Actinver · página ", size: 16, color: "6B7280" }), new TextRun({ children: [PageNumber.CURRENT], size: 16, color: "6B7280" })] })] }) },
     children: hijos }],
 });
 Packer.toBuffer(doc).then((b) => { fs.writeFileSync(SALIDA, b); console.log(SALIDA); });

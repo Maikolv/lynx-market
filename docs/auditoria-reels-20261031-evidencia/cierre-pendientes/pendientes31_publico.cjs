@@ -1,5 +1,5 @@
 const fs=require('fs'),{chromium}=require('./ui-check/node_modules/playwright');
-const ev='C:/Users/MIKE/Desktop/Repos/actinver-terminal/docs/auditoria-reels-20261031-evidencia/cierre-pendientes',url='http://127.0.0.1:8796';
+const ev='C:/Users/MIKE/Desktop/Repos/lynx-market/docs/auditoria-reels-20261031-evidencia/cierre-pendientes',url='http://127.0.0.1:8796';
 (async()=>{const b=await chromium.launch({executablePath:'C:/Users/MIKE/AppData/Local/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-win64/chrome-headless-shell.exe'}),out=[];
 for(const modo of ['sandbox-sin-referer','sin-sandbox-sin-referer','sandbox-referer-default']){const c=await b.newContext({viewport:{width:1440,height:1100}}),p=await c.newPage();await c.route('**/*',r=>['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());let fallos=[];p.on('pageerror',e=>fallos.push(e.message.slice(0,200)));await p.goto(url+'/static/mesa.html');await p.waitForFunction(()=>!document.querySelector('#mesa-simbolo').disabled);await p.locator('#mesa-simbolo').selectOption('SIC:NVDA');
 // Prueba de atributos solo en este navegador aislado; no cambia la fuente de producción.

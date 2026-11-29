@@ -8,7 +8,7 @@ Revisión de `C:\Users\MIKE\Desktop\Repos` el 2026-09-23. Se leyó README, licen
 
 | Uso | Repositorios |
 |---|---|
-| núcleo | skfolio, actinver-terminal |
+| núcleo | skfolio, lynx-market |
 | soporte | tradingviewmcp (simbología y widget oficial de TradingView), ollama (LLM local opcional para titulares) |
 | herramienta de desarrollo | pdf-inspector, codebase-memory-mcp, cline |
 | referencia | awesome-quant, awesome-systematic-trading, public-apis, free-for-dev, OpenBB, trade-journal, backtrader, worldmonitor, awesome-design-md, hallmark, open-design, docs (Plausible), whisper, nautilus_trader, freqtrade, hummingbot, ccxt, awesome-mcp-servers, awesome-agent-skills, awesome-llm-apps, anything-llm, crewAI, Kronos, RD-Agent, TradingAgents_TauricResearch, AutoHedge, Vibe-Trading, firecrawl, Agent-Reach |
@@ -20,7 +20,7 @@ Mantenimiento: **activo** = commit en los últimos 30 días; **moderado** = últ
 
 ## Núcleo
 
-### actinver-terminal
+### lynx-market
 - **Lectura fácil:** Es esta terminal. Junta los datos, calcula las carteras y avisa cuándo cambiar algo. Es como un copiloto que mira el tablero mientras usted maneja.
 - **Técnico:** Python 3.12 · MIT (propio) · activo · FastAPI, SQLite, skfolio, exchange-calendars · sin dependencias de interfaz.
 - **Uso:** núcleo.

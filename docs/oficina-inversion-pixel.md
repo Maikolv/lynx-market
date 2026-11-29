@@ -1,4 +1,4 @@
-# Oficina de inversión del TikTok: incorporación a Actinver-terminal
+# Oficina de inversión del TikTok: incorporación a Lynx Market
 
 Revisión: 19 de octubre de 2026. Fuente: [TikTok de desde_ciro](https://vt.tiktok.com/ZSghdDLfa/), vídeo 7698135026516413717. La descripción visible propone crear un fondo con IA y enlaza los tres proyectos de abajo. No se presenta esa propuesta como un fondo autorizado ni como evidencia de rentabilidad. Se verificaron descripción y repositorios; no se afirma haber transcrito íntegramente el vídeo.
 
@@ -28,7 +28,7 @@ Gamma, Option Flow, TPO y validación de alfa permanecen en las herramientas exi
 
 | Plataforma | Incorporado ahora | Trabajo posterior necesario |
 |---|---|---|
-| Actinver-terminal | Oficina funcional de sólo lectura, informe y prompt de comité; referencias y repos locales | Un feed autorizado para cada futuro; LLM sólo si se configura expresamente |
+| Lynx Market | Oficina funcional de sólo lectura, informe y prompt de comité; referencias y repos locales | Un feed autorizado para cada futuro; LLM sólo si se configura expresamente |
 | Quantower | Prompt ampliado con estas referencias y contrato de integración de sólo lectura | Compilar y probar un adaptador C# con el SDK instalado que exporte datos autorizados a los contratos de importación existentes. No se instaló un plugin ni se modificó la plataforma |
 | TradingView | Prompt ampliado: contexto y checklist compartidos; separación de análisis externo y Pine | Portar sólo reglas matemáticas compatibles a Pine y validar bar-close, sesiones y rollover. No se publicó ni pegó código en tu cuenta |
 

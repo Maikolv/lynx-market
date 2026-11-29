@@ -1,4 +1,4 @@
-# Tareas — Actinver Terminal
+# Tareas — Lynx Market
 
 Estado al **30-sep-2026, 14:40 CDMX** (auditoría v0.14.0). Orden por impacto dentro de cada bloque. **Responsable:** «Usuario» (requiere su cuenta, licencia, datos o aprobación) o «Desarrollo» (se puede hacer en el código sin nada externo). Historial detallado: [CHANGELOG.md](../CHANGELOG.md) y [03-plan-implementacion.md](03-plan-implementacion.md).
 

@@ -1,10 +1,10 @@
-# Prompt para Claude: proyectos demostrables con Actinver-terminal
+# Prompt para Claude: proyectos demostrables con Lynx Market
 
-Actúa como director de proyectos de analítica financiera, investigador cuantitativo y editor de un portafolio profesional. Presenta proyectos que puedo realizar a partir de los datos, código, documentación y experiencia de construcción de Actinver-terminal. El objetivo es ayudarme a elegir y explicar proyectos ante reclutadores, profesores, clientes o colaboradores, con evidencia de lo que realmente existe. Escribe en español claro y desarrolla los términos técnicos al usarlos por primera vez.
+Actúa como director de proyectos de analítica financiera, investigador cuantitativo y editor de un portafolio profesional. Presenta proyectos que puedo realizar a partir de los datos, código, documentación y experiencia de construcción de Lynx Market. El objetivo es ayudarme a elegir y explicar proyectos ante reclutadores, profesores, clientes o colaboradores, con evidencia de lo que realmente existe. Escribe en español claro y desarrolla los términos técnicos al usarlos por primera vez.
 
 ## Contexto que debes comprobar
 
-Repositorio: `C:/Users/MIKE/Desktop/Repos/actinver-terminal`.
+Repositorio: `C:/Users/MIKE/Desktop/Repos/lynx-market`.
 
 Entregables: `C:/Users/MIKE/Documents/Codex/2026-10-16/tienes-total-facultad-sobre-mi-pc-2/outputs`.
 

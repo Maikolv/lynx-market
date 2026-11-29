@@ -95,7 +95,7 @@ USO = {
    "Evaluados: aimarket-plugins, modelmarket.dev, creative-claw-marketplace → ninguno de datos BMV; política: no activar MCP sin revisar claves y procedencia", "USADO EN EVALUACIÓN"),
  "codebase-memory-mcp": ("Índice de grafo de código vía MCP (MIT)", "ninguna (herramienta del asistente)",
    "Recuperación de símbolos sin releer archivos", "docs/token-budget.md",
-   "Indexado actinver-terminal: 1,193 nodos / 4,837 aristas; búsqueda «precio confiable» devolvió 5 funciones con líneas (~200 tokens vs ~8,000)", "HERRAMIENTA DE DESARROLLO"),
+   "Indexado lynx-market: 1,193 nodos / 4,837 aristas; búsqueda «precio confiable» devolvió 5 funciones con líneas (~200 tokens vs ~8,000)", "HERRAMIENTA DE DESARROLLO"),
  "context-mode": ("mksglu/context-mode: reducción de contexto para agentes (Elastic License)", "ninguna",
    "Política de ahorro de tokens", "docs/token-budget.md; scripts/indice_contexto.py",
    "Adoptado el método (salida mínima + recuperación puntual), no el código (Elastic License restringe redistribución)", "ADOPTADO (método)"),

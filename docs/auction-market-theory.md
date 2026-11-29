@@ -6,7 +6,7 @@ Revisión: 19 de octubre de 2026. AMT organiza hipótesis de aceptación, rechaz
 
 | Proyecto | Entrega | Alcance comprobable |
 |---|---|---|
-| Actinver-terminal | Order Flow → Auction Market Theory | Tabla por sesión, rejilla configurable, POC TPO observado, VAH/VAL previos, IB, cobertura y contexto |
+| Lynx Market | Order Flow → Auction Market Theory | Tabla por sesión, rejilla configurable, POC TPO observado, VAH/VAL previos, IB, cobertura y contexto |
 | API existente | `/api/flujo/perfiles?simbolo=…&paso_precio=0.25` | Campo `subasta`; sólo lectura; errores 422 para rejilla inválida |
 | futuros-lab | `futuros_lab/amt.py`, `amt_replay.py` | Mismo cálculo Python; CSV o ejemplo sintético reproducible; no órdenes |
 | Quantower | `AmtObservador` y `PerfilSubasta` | Perfil TPO de ticks recibidos, métricas POC/VAH/VAL; compilación sin errores/advertencias contra DLL instalada; DLL propia instalada; no iniciado ni validado con feed en la plataforma |
@@ -40,8 +40,8 @@ En `C:\Users\MIKE\Desktop\Repos\futuros-lab`:
 
 ```powershell
 # El .venv de futuros-lab apunta a un intérprete eliminado; se usa el entorno local funcional de la terminal.
-& ..\actinver-terminal\.venv\Scripts\python.exe -m futuros_lab.amt_replay --demo --hasta 2026-10-16T21:00:00Z
-& ..\actinver-terminal\.venv\Scripts\python.exe -m futuros_lab.amt_replay --csv datos.csv --paso .25 --hasta 2026-10-19T16:00:00Z --salida contexto.json
+& ..\lynx-market\.venv\Scripts\python.exe -m futuros_lab.amt_replay --demo --hasta 2026-10-16T21:00:00Z
+& ..\lynx-market\.venv\Scripts\python.exe -m futuros_lab.amt_replay --csv datos.csv --paso .25 --hasta 2026-10-19T16:00:00Z --salida contexto.json
 & .\_tools\dotnet\dotnet.exe build .\quantower\ActinverAMT.Quantower\ActinverAMT.Quantower.csproj --no-restore
 & .\_tools\dotnet\dotnet.exe run --project .\quantower\FuturosLab.Pruebas\FuturosLab.Pruebas.csproj --no-restore
 ```

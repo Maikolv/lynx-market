@@ -1,4 +1,4 @@
-# Propuesta de stand físico — Actinver Terminal
+# Propuesta de stand físico — Lynx Market
 
 Objetivo: que un evaluador o inversionista entienda en **30 segundos** qué hace la terminal y en **3 minutos** por qué es seria (metodología, datos honestos, seguridad).
 
@@ -44,8 +44,8 @@ Objetivo: que un evaluador o inversionista entienda en **30 segundos** qué hace
 
 ### Contenido digital (ya existe o se genera con el repo)
 
-- Video explicativo en bucle: `docs/video/actinver-terminal.mp4` (≈ 2 min).
-- Demo pública: https://maikolv.github.io/actinver-terminal/ (QR).
+- Video explicativo en bucle: `docs/video/lynx-market.mp4` (≈ 2 min).
+- Demo pública: https://maikolv.github.io/lynx-market/ (QR).
 - Terminal en modo demostración: `start.bat demo` (datos simulados; no muestra cuentas reales).
 - Reporte ejecutivo PDF y aviso legal (pestaña «Legal»).
 

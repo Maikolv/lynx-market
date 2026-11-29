@@ -1,6 +1,6 @@
 """Miniaturas del video del concurso: YouTube (1280×720) y portada de TikTok (1080×1920).
 
-Usan una captura real de Actinver Terminal (velas de MU en «Ficha técnica», grabación local) y las cifras reales del Reto.
+Usan una captura real de Lynx Market (velas de MU en «Ficha técnica», grabación local) y las cifras reales del Reto.
 Paleta de la terminal (DESIGN.md): fondo #090a0c, superficie #121419, rojo de identidad #d94848.
     uv run python scripts/miniaturas.py   → entregables/miniaturas/{miniatura_youtube,portada_tiktok}.png
 """
@@ -57,7 +57,7 @@ def ventana(img: Image.Image, ancho: int) -> Image.Image:
     for k, c in enumerate((ROJO, GRIS, GRIS)):
         cx = 4 + barra // 2 + k * (barra * 2 // 3)
         d.ellipse([cx - barra // 6, 4 + barra // 2 - barra // 6, cx + barra // 6, 4 + barra // 2 + barra // 6], fill=c)
-    d.text((4 + barra * 2 + 30, 4 + barra // 2), "127.0.0.1:8765  ·  ACTINVER TERMINAL", font=fuente("consolab.ttf", int(barra * 0.5)),
+    d.text((4 + barra * 2 + 30, 4 + barra // 2), "127.0.0.1:8765  ·  LYNX MARKET", font=fuente("consolab.ttf", int(barra * 0.5)),
            fill=BLANCO, anchor="lm")
     v.paste(img.resize((ancho, alto), Image.LANCZOS), (4, barra + 4))
     return v

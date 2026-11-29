@@ -2129,7 +2129,7 @@
       "detalle": "Ejercicios locales con números manuales o sintéticos, sin red ni operaciones."
     },
     {
-      "titulo": "Prompt para presentar proyectos basados en Actinver-terminal",
+      "titulo": "Prompt para presentar proyectos basados en Lynx Market",
       "url": "/static/recursos/prompt-claude-presentacion-proyectos-actinver.md",
       "detalle": "Opciones de proyectos con evidencia, datos disponibles, brechas y presentación profesional; no implementa ni publica automáticamente."
     },

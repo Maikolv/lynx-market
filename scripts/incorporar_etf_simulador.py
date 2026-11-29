@@ -42,7 +42,7 @@ BOLSAS = {"Q": "NASDAQ", "P": "NYSE Arca", "N": "NYSE", "Z": "Cboe BZX", "A": "N
 
 
 def directorio() -> dict[str, dict]:
-    h = {"User-Agent": "actinver-terminal (uso personal; verificacion de simbolos)"}
+    h = {"User-Agent": "lynx-market (uso personal; verificacion de simbolos)"}
     out = {}
     for url, sym, bolsa in (("https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt", "Symbol", None),
                             ("https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt", "ACT Symbol", "Exchange")):
