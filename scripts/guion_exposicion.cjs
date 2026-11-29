@@ -50,7 +50,7 @@ function tabla(cab, filas, anchos) {
 // Bloques de la exposición: minuto, quién, qué decir, qué mostrar y notas para responder.
 const BLOQUES = [
   { tit: "1. Apertura y objetivo", min: "0:00–1:00", quien: MIGUEL,
-    dice: `Somos el equipo ${EQUIPO}. En el Reto Actinver 2026 administramos un millón de pesos simulados del 5 de octubre al 12 de noviembre. Nuestro objetivo fue decidir con datos y no con corazonadas, y para eso construimos con inteligencia artificial nuestra propia herramienta: Lynx Market.`,
+    dice: `Somos el equipo ${EQUIPO} y este es nuestro proyecto para «Finanzas en la Era de la IA». En el Reto Actinver 2026 administramos un millón de pesos simulados del 5 de octubre al 12 de noviembre. Nuestro objetivo fue decidir con datos y no con corazonadas, y para eso construimos con inteligencia artificial nuestra propia herramienta: Lynx Market.`,
     muestra: "Portada del informe y, en la terminal, la barra superior con «Operaciones reales: deshabilitadas».",
     notas: ["Aclarar desde el inicio: proyecto escolar, no afiliado a Grupo Actinver; la terminal solo informa y simula, no envía órdenes.",
       "Mencionar la estructura: plan inicial, seguimiento, análisis, resultado y propuesta final."] },
@@ -66,7 +66,7 @@ const BLOQUES = [
       "Justificación: auge de la memoria para IA (MU), exposición al cobre en dólares (GMEXICO) y diversificación con ETF.",
       "Reconocer la debilidad: la concentración en tecnología fue la decisión de mayor riesgo."] },
   { tit: "4. Seguimiento intermedio (Entregable 2)", min: "3:45–4:45", quien: DANIELA,
-    dice: `Registramos ${d.capturas} capturas del portal. Entre el 6 y el 31 de octubre hicimos ${d.movimientos_octubre.length} movimientos: entraron NVIDIA, Exxon y Novavax, y salieron el ETF y Applied Materials. Al 30 de octubre la cartera valía ${mxn(oct.valor)}, ${pct(oct.rend, 2)}.`,
+    dice: `Durante el Reto registramos 34 capturas del portal. Entre el 6 y el 31 de octubre hicimos ${d.movimientos_octubre.length} movimientos: entraron NVIDIA, Exxon y Novavax, y salieron el ETF y Applied Materials. Al 30 de octubre la cartera valía ${mxn(oct.valor)}, ${pct(oct.rend, 2)}.`,
     muestra: "Tabla de movimientos del informe (sección 3.1).", notas: ["Cada movimiento se dedujo comparando capturas consecutivas; no hay operaciones inventadas."] },
   { tit: "5. Análisis fundamental y técnico de Micron", min: "4:45–6:15", quien: VALERIA,
     dice: `Micron tenía liquidez holgada, con razón circulante de ${fm.razon_circulante.toFixed(2)}; poco apalancamiento, ${fm.pasivo_capital.toFixed(2)} de pasivo por peso de capital; margen neto de ${pct(fm.margen_neto)} y ROE de ${pct(fm.roe)}. Su P/E era de ${(t.cierre / fm.bpa_diluido_usd).toFixed(1)} veces. Pero técnicamente el precio, ${t.cierre.toFixed(2)} dólares, cayó debajo de sus medias de 20 y 50 días, el MACD quedó bajo su señal y el RSI en ${t.rsi14.toFixed(0)}: tendencia bajista sin sobreventa.`,
@@ -89,8 +89,8 @@ const BLOQUES = [
     muestra: "Alertas: umbrales (deriva ≥ 5 pp, stop −8 %, toma de utilidad +15 %, caída desde máximo −10 %), canal de Telegram configurado y monitor en la nube activo.",
     notas: ["Si marcan el portafolio idóneo como principal, el plan de acción y Telegram comparan contra sus pesos."] },
   { tit: "9. Reflexión y cierre", min: "9:45–11:00", quien: CAMILA,
-    dice: "Aprendimos que el riesgo de concentración se mide antes de buscar rendimiento, que siempre hay que comparar contra una referencia simple y que la IA acelera el análisis pero no adivina el futuro. Ningún modelo superó con claridad a repartir el dinero en partes iguales, y lo declaramos.",
-    muestra: "Video del proyecto (4 min) si hay tiempo, o su versión corta; enlace en el anexo F.",
+    dice: "Aprendimos que el riesgo de concentración se mide antes de buscar rendimiento, que siempre hay que comparar contra una referencia simple y que la IA acelera el análisis pero no adivina el futuro. Ningún modelo superó con claridad a repartir el dinero en partes iguales, y lo declaramos. Gracias: esto fue Lynx Market.",
+    muestra: "Video del proyecto (4 min 11 s) si hay tiempo, o su versión corta; enlace en el anexo F.",
     notas: ["Errores: tope por emisora demasiado alto, reacción tardía a la caída del sector, posiciones pequeñas sin valor informativo (SLV, ACTDUAL, PFE).",
       "Cerrar con el aviso: no es asesoría de inversión."] },
 ];
