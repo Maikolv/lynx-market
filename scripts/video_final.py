@@ -70,7 +70,7 @@ def bloques() -> list[dict]:
              datos=[("TEMÁTICA", "FINANZAS EN LA ERA DE LA IA", AMBAR), ("CAPITAL SIMULADO", "$1,000,000", BLANCO), ("PERIODO", "05-OCT → 12-NOV", BLANCO),
                     ("EQUIPO", NOMBRE_EQUIPO.upper() or "—", AMBAR), ("HERRAMIENTA", "PROPIA · CON IA", BLANCO)]),
         dict(cod="IA", titulo="LA IA COMO HERRAMIENTA", origen=DEMO, items=[("rec", "legal")],
-             datos=[("CÓDIGO", "CLAUDE · CODEX", AZUL), ("EXCEL ÓPTIMO", "GEMINI", AMBAR), ("DECISIONES", "DEL EQUIPO", AMBAR),
+             datos=[("CÓDIGO DEL PORTAFOLIO", "GEMINI", AMBAR), ("EXCEL ÓPTIMO", "GEMINI", AMBAR), ("TERMINAL", "CLAUDE · CODEX", AZUL), ("DECISIONES", "DEL EQUIPO", BLANCO),
                     ("ÓRDENES", "CAPTURA MANUAL", BLANCO), ("FUENTES", "GRATUITAS Y LEGALES", BLANCO)]),
         dict(cod="01 PLAN", titulo="PLAN DE INVERSIÓN INICIAL", origen=REAL, items=[("panel", "distribucion")],
              datos=[(sym(x["instrumento"]), f"{x['peso'] * 100:.1f} %", AMBAR if i == 0 else BLANCO) for i, x in enumerate(ini)]),
@@ -466,6 +466,14 @@ def render(version: str, W: int, H: int, modo=None):
             offset += segmento(b, texto, wav, g, base, st, offset, out)
             partes.append(out)
             print(f"  {version} {W}x{H} bloque {i + 1}/{len(archivos)}", flush=True)
+            if b["titulo"] == "PERFIL AGRESIVO · MARKOWITZ":  # tarjeta sin voz: lo que hizo Gemini en el concurso
+                gem = t / f"gemini{i:02d}.mp4"
+                tarjeta_video([("GEMINI · PORTAFOLIO ÓPTIMO", 50, AMBAR),
+                               ("GENERÓ EL CÓDIGO DE OPTIMIZACIÓN Y EL EXCEL CON SOLVER", 24, BLANCO),
+                               ("MÁXIMO SHARPE 3.13 · TOPE 10 % · 16 INSTRUMENTOS", 24, BLANCO),
+                               ("MISMOS PESOS QUE LYNX MARKET · INGRESADO SIN MODIFICAR EL PROGRAMA", 20, GRIS)],
+                              4.5, g, st, "gemini", gem)
+                partes.append(gem); offset += 4.5
         partes.append(t / "fin.mp4")
         tarjeta_video([(f"EQUIPO {NOMBRE_EQUIPO.upper()}".strip(), 44, AMBAR), *[(n.upper(), 26, BLANCO) for n in EQUIPO],
                        ("LIC. EN CONTADURÍA Y FINANZAS PÚBLICAS · UVM CAMPUS HISPANO", 20, GRIS),

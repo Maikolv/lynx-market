@@ -29,6 +29,8 @@
 | 2:18–2:32 | Camila | «Lo que aprendimos: la IA acelera el análisis, pero no adivina el futuro. Ningún modelo superó fuera de muestra a repartir el dinero en partes iguales, y la terminal lo dice. El riesgo de concentración se mide antes de buscar rendimiento.» | Propuestas y Backtesting: estrategia de pesos iguales (1/N) |
 | 2:32–2:42 | Miguel | «Datos con procedencia, riesgo medido y decisiones informadas. Pruébala gratis en GitHub. No es asesoría de inversión.» | Página pública en GitHub Pages; advertencia legal |
 
+**Gemini en el video:** después del bloque de Markowitz, una tarjeta sin voz dice que Gemini generó el código de optimización y el Excel con Solver del portafolio óptimo (mismos pesos que Lynx Market, ingresado sin modificar el programa). La terminal la programaron Claude y Codex, como dice Daniela.
+
 ## Correspondencia con el proyecto «Finanzas en la era de la IA»
 
 | Requisito del informe | Dónde lo cubre el video |

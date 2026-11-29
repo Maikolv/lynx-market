@@ -1,6 +1,6 @@
 # Directriz post-Reto y nombre definitivo «Lynx Market»
 
-> **27-nov-2026:** el usuario fijó el nombre definitivo **Lynx Market**. El nombre «help-quote-terminal» queda retirado.
+> **28-nov-2026:** el programa se llama **Lynx Market**, como el equipo (pedido de la maestra). Los nombres «Actinver Terminal» (27-nov) y «help-quote-terminal» quedan retirados.
 > - Repositorio: `Maikolv/lynx-market`.
 > - Página: `https://maikolv.github.io/lynx-market/`.
 > - Rama de respaldo: `respaldo-pre-reto`.

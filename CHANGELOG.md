@@ -2,6 +2,18 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 28-nov-2026 — Lynx Market: nombre del equipo, Gemini y video «Finanzas en la Era de la IA»
+
+- **Nombre:** el programa se llama Lynx Market, como el equipo (pedido de la maestra). Repositorio `Maikolv/lynx-market`,
+  demo `https://maikolv.github.io/lynx-market/terminal/`, lanzador `launcher/LynxMarket.exe`.
+- **Gemini:** generó el código de optimización (Python, SciPy, 500 puntos de inicio) y el Excel con Solver del portafolio
+  óptimo de Markowitz; mismos pesos que la terminal (diferencia < 1e-6). Se ingresó en «Mis portafolios» (id 8) sin
+  modificar el programa. La terminal la programaron Claude y Codex; así lo dicen el informe, los guiones y el video.
+- **Video:** portada «Finanzas en la Era de la IA · Lynx Market», tarjeta de Gemini y pantallas regrabadas; en dos voces
+  se recortó solo el nombre viejo. Subido a YouTube (no listado), TikTok («Solo yo») y Drive; versiones viejas borradas.
+- Pruebas: Node 55/55; Python 968 aprobadas y 2 fallas (versiones.json desfasado, ya corregido; arranque por tiempo bajo
+  carga, aprueba sola).
+
 ## 27-nov-2026 — Demo que guarda en el navegador y enlace de la demo en el informe
 
 - **Demo de GitHub Pages:** guardar, editar, eliminar y abrir portafolios de «Mis portafolios», elegir el principal,
