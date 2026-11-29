@@ -18,6 +18,6 @@ $acceso.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Fil
 $acceso.WorkingDirectory = $repo
 $acceso.WindowStyle = 7  # minimizada
 $acceso.IconLocation = (Join-Path $repo 'launcher\lynx-market.ico') + ',0'
-$acceso.Description = 'Enciende la Terminal Actinver (solo en esta PC) al iniciar sesion.'
+$acceso.Description = 'Enciende Lynx Market (solo en esta PC) al iniciar sesion.'
 $acceso.Save()
 Write-Output "Arranque automatico registrado: $lnk"

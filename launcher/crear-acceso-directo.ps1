@@ -11,7 +11,7 @@ $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($shortcutPath)
 $shortcut.TargetPath = $exe
 $shortcut.WorkingDirectory = $repo
-$shortcut.Description = 'Abre la Terminal Actinver e inicia el servicio local si hace falta.'
+$shortcut.Description = 'Abre Lynx Market e inicia el servicio local si hace falta.'
 $shortcut.IconLocation = "$icono,0"
 $shortcut.Save()
 Write-Output $shortcutPath

@@ -1,5 +1,5 @@
 @echo off
-rem Inicia la Terminal Actinver y comparte solo dentro de la red privada Tailscale.
+rem Inicia Lynx Market y comparte solo dentro de la red privada Tailscale.
 setlocal
 cd /d "%~dp0"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\iniciar-remoto.ps1"

@@ -18,13 +18,13 @@ Al terminar el Reto:
 - se prioriza el mejor portafolio de largo plazo e intradía;
 - se conservan todas las funciones.
 
-**Nombre definitivo, decidido por el usuario el 27-nov-2026:** «Lynx Market». Ya está aplicado en:
+**Nombre definitivo, 28-nov-2026 (la maestra pidió que el programa lleve el nombre del equipo):** «Lynx Market». Ya está aplicado en:
 - el repositorio `Maikolv/lynx-market`;
 - la página `https://maikolv.github.io/lynx-market/`;
 - la carpeta local `lynx-market`;
 - el código y los documentos.
 
-El nombre «help-quote-terminal» quedó retirado. Los límites duros de arriba no cambian. Los datos del Reto se archivan, no se borran.
+Los nombres «Actinver Terminal» (27-nov) y «help-quote-terminal» quedaron retirados; solo el historial los conserva. Los límites duros de arriba no cambian. Los datos del Reto se archivan, no se borran.
 
 Detalle: `docs/directriz-post-reto.md`.
 
@@ -50,6 +50,16 @@ Abre esta carpeta como proyecto. Lee primero, en este orden:
 Antes de leer archivos completos, busca el fragmento mínimo con
 `uv run python scripts/indice_contexto.py buscar "<tema>"` (ver `docs/token-budget.md`).
 El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, puerto 8765).
+
+## Estado comprobado: retroalimentación de la maestra (28-nov-2026)
+
+- Presentación en tiempo real el 8-dic. Programa renombrado a **Lynx Market** (repo `Maikolv/lynx-market`, demo
+  `https://maikolv.github.io/lynx-market/terminal/`, lanzador `launcher/LynxMarket.exe`).
+- **Gemini:** generó y verificó el Excel del portafolio óptimo (`entregables/gemini/…_Gemini.xlsx`, mismos pesos que
+  el id 7, diferencia < 1e-6); capturado en «Mis portafolios» como id 8. El código lo programaron Claude y Codex: así
+  lo dicen el informe, los guiones y el video. Nunca atribuir el código a Gemini.
+- Video: portada «Finanzas en la Era de la IA · Lynx Market»; en las voces de Miguel 1 y Miguel 4 se recortó solo el
+  nombre viejo (`RECORTES` en `scripts/video_final.py`), sin voces sintéticas.
 
 ## Estado comprobado: demo pública y cierre del desarrollo (27-nov-2026)
 

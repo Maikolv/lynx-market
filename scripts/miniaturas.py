@@ -101,7 +101,7 @@ def youtube(cap, datos):
     d = ImageDraw.Draw(im)
     flecha_bajista(d, [(900, 330), (1010, 420), (1080, 400), (1215, 560)])
     # Texto principal a la izquierda
-    etiqueta(d, (40, 36), "RETO ACTINVER 2026", fuente("bahnschrift.ttf", 30), ROJO)
+    etiqueta(d, (40, 36), "FINANZAS EN LA ERA DE LA IA", fuente("bahnschrift.ttf", 30), ROJO)
     texto_borde(d, (40, 110), "CREAMOS", fuente("impact.ttf", 92), BLANCO)
     texto_borde(d, (40, 205), "NUESTRA", fuente("impact.ttf", 92), BLANCO)
     texto_borde(d, (40, 300), "TERMINAL", fuente("impact.ttf", 92), BLANCO)
@@ -121,7 +121,7 @@ def tiktok(cap, datos):
     W, H = 1080, 1920
     im = fondo(W, H)
     d = ImageDraw.Draw(im)
-    etiqueta(d, (60, 150), "RETO ACTINVER 2026", fuente("bahnschrift.ttf", 44), ROJO)
+    etiqueta(d, (60, 150), "FINANZAS EN LA ERA DE LA IA", fuente("bahnschrift.ttf", 44), ROJO)
     texto_borde(d, (60, 250), "CREAMOS", fuente("impact.ttf", 150), BLANCO, grosor=6)
     texto_borde(d, (60, 405), "NUESTRA TERMINAL", fuente("impact.ttf", 104), BLANCO, grosor=5)
     texto_borde(d, (60, 520), "CON IA", fuente("impact.ttf", 150), ROJO, borde=(40, 6, 6), grosor=6)
