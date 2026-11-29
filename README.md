@@ -8,8 +8,6 @@ Terminal local de análisis de portafolios: compara propuestas de inversión con
 
 **Sitio (demo pública):** https://maikolv.github.io/lynx-market/ · **Correr desde GitHub:** [![Abrir en Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Maikolv/lynx-market?quickstart=1)
 
-![Estación de Mercado](docs/capturas/mercado-despues-demo-1440.jpg)
-
 **[Abrir la terminal completa en el navegador (demo, sin instalar) →](https://maikolv.github.io/lynx-market/terminal/)** · [Capturas](#capturas) · [Guía paso a paso](docs/ruta-de-inicio.md)
 
 ## Qué hace
@@ -30,19 +28,191 @@ Terminal local de análisis de portafolios: compara propuestas de inversión con
 
 ## Capturas
 
-Todas en modo demostración con **datos simulados**: no muestran ninguna cuenta real.
+Única sección con imágenes. Cada captura es la página completa de una sección de la demo pública, con **datos simulados** (ninguna cuenta real), tomada de la versión vigente (`node scripts/capturas_readme.cjs`). Se recorren las 23 secciones de la terminal y sus 4 áreas adicionales.
 
-| Estación de Mercado (1440 px) | Estación en celular (375 px) |
-|---|---|
-| ![Estación de Mercado](docs/capturas/mercado-despues-demo-1440.jpg) | ![Estación en celular](docs/capturas/estacion-movil.jpg) |
-| **Estación en modo claro** | **Plan de acción** |
-| ![Modo claro](docs/capturas/mercado-despues-demo-claro-1440.jpg) | ![Plan de acción](docs/capturas/inicio.png) |
-| **Propuestas** | **Mis portafolios y portafolio principal** |
-| ![Propuestas](docs/capturas/propuestas.png) | ![Mis portafolios](docs/capturas/portafolios.png) |
-| **Riesgo** | **Ranking** |
-| ![Riesgo](docs/capturas/riesgo.png) | ![Ranking](docs/capturas/ranking.png) |
-| **Antes del rediseño** | **Mercado (widgets)** |
-| ![Antes](docs/capturas/mercado-antes-demo-1440.jpg) | ![Mercado](docs/capturas/mercado.png) |
+### Mi cuenta
+
+<details open><summary><b>Plan de acción</b> · Qué hacer hoy: vende, compra o mantén cada posición, con cantidad, precio límite, motivo y la condición que lo invalida.</summary>
+
+![Plan de acción](docs/capturas/resumen.png)
+
+</details>
+
+<details><summary><b>Mi portafolio</b> · La cartera registrada: títulos, costo, valor, peso y rendimiento de cada posición.</summary>
+
+![Mi portafolio](docs/capturas/cartera.png)
+
+</details>
+
+<details><summary><b>Riesgo</b> · VaR y CVaR, contribución de cada emisora al riesgo, escenarios y reglas validadas fuera de muestra.</summary>
+
+![Riesgo](docs/capturas/riesgo.png)
+
+</details>
+
+<details><summary><b>Boletas e historial</b> · Boletas e historial: cada captura del portal y los movimientos deducidos entre capturas.</summary>
+
+![Boletas e historial](docs/capturas/tiempo.png)
+
+</details>
+
+<details><summary><b>Alertas</b> · Umbrales de deriva, stop y toma de utilidad; avisos por Telegram y en el escritorio.</summary>
+
+![Alertas](docs/capturas/alertas.png)
+
+</details>
+
+<details><summary><b>Perfil</b> · Perfil de inversión, horizonte y límites que usan las propuestas.</summary>
+
+![Perfil](docs/capturas/perfil.png)
+
+</details>
+
+### Decidir
+
+<details><summary><b>Propuestas</b> · «Solo acciones» y «Acciones + ETF + fondos», con puntuación explicada y validación frente a 1/N.</summary>
+
+![Propuestas](docs/capturas/propuestas.png)
+
+</details>
+
+<details><summary><b>Mis portafolios</b> · Generador con Markowitz (máximo Sharpe, Solver), Black-Litterman, prueba fuera de muestra y portafolio principal; aquí están el portafolio idóneo y el de Gemini.</summary>
+
+![Mis portafolios](docs/capturas/portafolios.png)
+
+</details>
+
+<details><summary><b>Ranking</b> · Universo ordenado por rendimiento ajustado, estabilidad, liquidez y capitalización.</summary>
+
+![Ranking](docs/capturas/ranking.png)
+
+</details>
+
+<details><summary><b>Robustez</b> · Qué tan estables son las propuestas ante cambios en los datos y los supuestos.</summary>
+
+![Robustez](docs/capturas/robustez.png)
+
+</details>
+
+<details><summary><b>Backtesting</b> · Pruebas históricas reproducibles con comisiones y rebalanceo.</summary>
+
+![Backtesting](docs/capturas/backtesting.png)
+
+</details>
+
+<details><summary><b>Modelos</b> · Comparación walk-forward de modelos de pronóstico; ninguno se presenta con ventaja que no esté demostrada.</summary>
+
+![Modelos](docs/capturas/modelos.png)
+
+</details>
+
+<details><summary><b>Plan intradía</b> · Plan intradía: niveles, escenarios y reglas para operar dentro del día (solo informa).</summary>
+
+![Plan intradía](docs/capturas/intradia.png)
+
+</details>
+
+### Mercado y flujo
+
+<details><summary><b>Mercado</b> · Estación de Mercado: monitor ordenable, gráfico con proyección 10–90 %, inspector y atajos de teclado.</summary>
+
+![Mercado](docs/capturas/mercado.png)
+
+</details>
+
+<details><summary><b>Ficha técnica</b> · Ficha técnica del instrumento: velas, medias móviles, RSI, MACD y Bollinger.</summary>
+
+![Ficha técnica](docs/capturas/ficha.png)
+
+</details>
+
+<details><summary><b>Seguimiento</b> · Lista de seguimiento con precio, variación y vigencia de cada dato.</summary>
+
+![Seguimiento](docs/capturas/seguimiento.png)
+
+</details>
+
+<details><summary><b>Movimientos públicos</b> · Movimientos públicos: reportes de la SEC (Formulario 4) y otros avisos de las emisoras.</summary>
+
+![Movimientos públicos](docs/capturas/movimientos.png)
+
+</details>
+
+### Investigar
+
+<details><summary><b>Investigación</b> · Centro de investigación: noticias, reportes y notas por instrumento.</summary>
+
+![Investigación](docs/capturas/investigacion.png)
+
+</details>
+
+<details><summary><b>Asistente</b> · Preguntas en lenguaje natural sobre la cartera y la documentación.</summary>
+
+![Asistente](docs/capturas/asistente.png)
+
+</details>
+
+### Datos y ayuda
+
+<details><summary><b>Datos y fuentes</b> · Datos y fuentes: proveedor, moneda, retraso y vigencia de cada dato; un precio vencido nunca se muestra como vigente.</summary>
+
+![Datos y fuentes](docs/capturas/universo.png)
+
+</details>
+
+<details><summary><b>Ayuda</b> · Guía de uso, glosario y referencias.</summary>
+
+![Ayuda](docs/capturas/ayuda.png)
+
+</details>
+
+<details><summary><b>Apariencia</b> · Modo oscuro o claro, tamaño de letra y densidad.</summary>
+
+![Apariencia](docs/capturas/apariencia.png)
+
+</details>
+
+### Legal
+
+<details><summary><b>Aviso legal</b> · Aviso legal: proyecto escolar independiente, sin órdenes reales y sin asesoría de inversión.</summary>
+
+![Aviso legal](docs/capturas/legal.png)
+
+</details>
+
+### Otras áreas
+
+<details><summary><b>Oficina de inversión</b> · Oficina de inversión: roles que revisan un instrumento y arman un informe.</summary>
+
+![Oficina de inversión](docs/capturas/oficina-inversion.png)
+
+</details>
+
+<details><summary><b>Cuaderno financiero</b> · Cuaderno financiero: prácticas de evaluación de proyectos (VPN, TIR, DCF).</summary>
+
+![Cuaderno financiero](docs/capturas/practica-proyectos-financieros.png)
+
+</details>
+
+<details><summary><b>Mesa de investigación</b> · Mesa de investigación: tablero armable con gráficas, contexto y herramientas del mismo instrumento.</summary>
+
+![Mesa de investigación](docs/capturas/mesa.png)
+
+</details>
+
+<details><summary><b>Laboratorio de secuencias</b> · Laboratorio de secuencias: pruebas estadísticas con preregistro y holdout.</summary>
+
+![Laboratorio de secuencias](docs/capturas/lab-secuencias.png)
+
+</details>
+
+### En celular
+
+<details><summary><b>Mercado en celular (390 px)</b> · La misma estación de Mercado en un celular de 390 px.</summary>
+
+![Mercado en celular (390 px)](docs/capturas/mercado-movil.png)
+
+</details>
 
 ## Cómo correr
 

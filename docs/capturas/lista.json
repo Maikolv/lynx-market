@@ -1,0 +1,142 @@
+[
+ {
+  "titulo": "Plan de acción",
+  "archivo": "resumen.png",
+  "url": "/?vista=tab-resumen"
+ },
+ {
+  "titulo": "Mi portafolio",
+  "archivo": "cartera.png",
+  "url": "/?vista=tab-cartera"
+ },
+ {
+  "titulo": "Riesgo",
+  "archivo": "riesgo.png",
+  "url": "/?vista=tab-riesgo"
+ },
+ {
+  "titulo": "Boletas e historial",
+  "archivo": "tiempo.png",
+  "url": "/?vista=tab-tiempo"
+ },
+ {
+  "titulo": "Alertas",
+  "archivo": "alertas.png",
+  "url": "/?vista=tab-alertas"
+ },
+ {
+  "titulo": "Perfil",
+  "archivo": "perfil.png",
+  "url": "/?vista=tab-perfil"
+ },
+ {
+  "titulo": "Propuestas",
+  "archivo": "propuestas.png",
+  "url": "/?vista=tab-propuestas"
+ },
+ {
+  "titulo": "Mis portafolios",
+  "archivo": "portafolios.png",
+  "url": "/?vista=tab-portafolios"
+ },
+ {
+  "titulo": "Ranking",
+  "archivo": "ranking.png",
+  "url": "/?vista=tab-ranking"
+ },
+ {
+  "titulo": "Robustez",
+  "archivo": "robustez.png",
+  "url": "/?vista=tab-robustez"
+ },
+ {
+  "titulo": "Backtesting",
+  "archivo": "backtesting.png",
+  "url": "/?vista=tab-backtesting"
+ },
+ {
+  "titulo": "Modelos",
+  "archivo": "modelos.png",
+  "url": "/?vista=tab-modelos"
+ },
+ {
+  "titulo": "Plan intradía",
+  "archivo": "intradia.png",
+  "url": "/?vista=tab-intradia"
+ },
+ {
+  "titulo": "Mercado",
+  "archivo": "mercado.png",
+  "url": "/?vista=tab-mercado"
+ },
+ {
+  "titulo": "Ficha técnica",
+  "archivo": "ficha.png",
+  "url": "/?vista=tab-ficha"
+ },
+ {
+  "titulo": "Seguimiento",
+  "archivo": "seguimiento.png",
+  "url": "/?vista=tab-seguimiento"
+ },
+ {
+  "titulo": "Movimientos públicos",
+  "archivo": "movimientos.png",
+  "url": "/?vista=tab-movimientos"
+ },
+ {
+  "titulo": "Investigación",
+  "archivo": "investigacion.png",
+  "url": "/?vista=tab-investigacion"
+ },
+ {
+  "titulo": "Asistente",
+  "archivo": "asistente.png",
+  "url": "/?vista=tab-asistente"
+ },
+ {
+  "titulo": "Datos y fuentes",
+  "archivo": "universo.png",
+  "url": "/?vista=tab-universo"
+ },
+ {
+  "titulo": "Ayuda",
+  "archivo": "ayuda.png",
+  "url": "/?vista=tab-ayuda"
+ },
+ {
+  "titulo": "Apariencia",
+  "archivo": "apariencia.png",
+  "url": "/?vista=tab-apariencia"
+ },
+ {
+  "titulo": "Aviso legal",
+  "archivo": "legal.png",
+  "url": "/?vista=tab-legal"
+ },
+ {
+  "titulo": "Oficina de inversión",
+  "archivo": "oficina-inversion.png",
+  "url": "/static/recursos/oficina-inversion.html"
+ },
+ {
+  "titulo": "Cuaderno financiero",
+  "archivo": "practica-proyectos-financieros.png",
+  "url": "/static/recursos/practica-proyectos-financieros.html"
+ },
+ {
+  "titulo": "Mesa de investigación",
+  "archivo": "mesa.png",
+  "url": "/static/mesa.html"
+ },
+ {
+  "titulo": "Laboratorio de secuencias",
+  "archivo": "lab-secuencias.png",
+  "url": "/static/recursos/lab-secuencias.html"
+ },
+ {
+  "titulo": "Mercado en celular (390 px)",
+  "archivo": "mercado-movil.png",
+  "url": "/?vista=tab-mercado"
+ }
+]
