@@ -106,9 +106,10 @@ def lynx_diario(claves: list[str], desde: str, hasta: str) -> pd.DataFrame:
     con = sqlite3.connect(RAIZ / "data" / "terminal.db")
     cols = {}
     for k in claves:
-        iid, prov = (f"BMV:{k}", "eodhd") if k in BMV else (f"SIC:{k}", "tiingo")
+        iid, prov, tipo = (("FONDO:ACTDUAL", "actinver_pdf", "nav") if k == "ACTDUAL" else
+                           (f"BMV:{k}", "eodhd", "cierre") if k in BMV else (f"SIC:{k}", "tiingo", "cierre"))
         filas = con.execute("SELECT fecha, cierre FROM precios WHERE instrumento_id=? AND proveedor=? AND fecha BETWEEN ? AND ?"
-                            " AND tipo_dato='cierre'", (iid, prov, desde, hasta)).fetchall()
+                            " AND tipo_dato=?", (iid, prov, desde, hasta, tipo)).fetchall()
         cols[k] = pd.Series({pd.Timestamp(f): c for f, c in filas}, dtype=float)
     return pd.DataFrame(cols).sort_index()
 
@@ -124,7 +125,9 @@ def optimiza(mu, cov, objetivo: str, tope: float = 1.0, meta: float | None = Non
     for s in range(120):  # varios puntos de inicio: el Solver de Excel se atoró justo por arrancar de un solo punto
         x0 = np.random.default_rng(s).dirichlet(np.ones(n))
         r = minimize(f, x0, bounds=[(0, tope)] * n, constraints=restr, method="SLSQP", options={"ftol": 1e-15, "maxiter": 3000})
-        if r.success and (mejor is None or r.fun < mejor.fun):
+        # SLSQP a veces termina con «Positive directional derivative» en un óptimo válido: basta que cumpla las restricciones.
+        factible = all(abs(c["fun"](r.x)) < 1e-8 for c in restr) and r.x.min() > -1e-9 and r.x.max() < tope + 1e-9
+        if factible and (mejor is None or r.fun < mejor.fun):
             mejor = r
     x = np.where(mejor.x < 1e-7, 0, mejor.x)
     return x / x.sum()
@@ -285,12 +288,12 @@ def libro_gemini(mu, cov_m, verificado: dict) -> Path:
     nota(ws, "B28", "CORREGIDO: la matriz ahora es dinámica y muestral: COVARIANZA.M fuera de la diagonal y VAR.S en la "
                     "diagonal. Los valores fijos anteriores eran correctos pero poblacionales (N = 11) y no se actualizaban.")
     # Pesos corregidos (mínimo riesgo con Re = 3 %) y Solver precargado
-    for j, w in enumerate(GEMINI_MIN_RIESGO):
-        ws.cell(22, 14 + j, w)
+    for j, w in enumerate(verificado["w"]):  # pesos exactos (suman 1); la tabla de Gemini los redondea a 4 decimales
+        ws.cell(22, 14 + j, float(w))
     nota(ws, "N22", "CORREGIDO: las proporciones anteriores (TGT 0.5081, NVAX 0.4919) daban Re(P) = 3 % pero RI(P) = 9.0597 %. "
                     "El mínimo riesgo para Re(P) = 3 % es: FEMSA 0.4290, KOF 0.0529, TGT 0.2589, CVX 0.0255, XOM 0.1173, "
-                    "NVAX 0.0984, ABBV 0.0179 → RI(P) = 2.1064 % (poblacional) o 2.2092 % (muestral). Solver ya está "
-                    "cargado: Datos › Solver › Resolver.")
+                    "NVAX 0.0984, ABBV 0.0179 → RI(P) = 2.1064 % (poblacional) o 2.2092 % (muestral). Esos pesos "
+                    "redondeados suman 0.9999; aquí van sin redondear (suman 1). Solver ya está cargado: Datos › Solver › Resolver.")
     nota(ws, "N27", f"Con los pesos corregidos Re(P) = {verificado['re']:.4%}. Verificado por Lynx Market con SciPy.", AUTOR_L)
     # Tasa libre de riesgo y Sharpe
     ws["M30"], ws["N30"], ws["O30"] = "Rf (mensual)", f"={RF_ANUAL}/12", "CETES 28 de 6.19 % anual / 12"
@@ -455,7 +458,7 @@ def libro_definitivo(df: pd.DataFrame, meta: dict) -> tuple[Path, dict]:
     # Hojas de datos diarios del Reto y comparación de fuentes
     reto = df[(df.index >= "2026-09-30") & (df.index <= "2026-12-01")]
     claves = [k for k in df.columns if k != "USDMXN"]
-    lx = lynx_diario(claves, "2026-09-30", "2026-12-01")
+    lx = lynx_diario(claves + ["ACTDUAL"], "2026-09-30", "2026-12-01")  # ACTDUAL no cotiza en Investing
     fechas = sorted(set(reto.index) | set(lx.index))
     filas_inv = [[f.date()] + [None if pd.isna(reto[k].get(f)) else float(reto[k].get(f)) for k in df.columns]
                  for f in fechas if f in reto.index]
@@ -464,11 +467,14 @@ def libro_definitivo(df: pd.DataFrame, meta: dict) -> tuple[Path, dict]:
                        ["Fecha"] + [f"{k}\n{moneda(k)}" for k in df.columns], filas_inv, [11] + [10] * len(df.columns),
                        {1: "dd/mm/yyyy"} | {j: NUM for j in range(2, len(df.columns) + 2)})
     w_inv.row_dimensions[4].height = 32
-    filas_lx = [[f.date()] + [None if pd.isna(lx[k].get(f)) else float(lx[k].get(f)) for k in claves] for f in lx.index]
+    cl_lx = claves + ["ACTDUAL"]
+    filas_lx = [[f.date()] + [None if pd.isna(lx[k].get(f)) else float(lx[k].get(f)) for k in cl_lx] for f in lx.index]
     w_lx = hoja_tabla(wb, "Lynx Market diario (Reto)", "Cierres diarios que ya tenía Lynx Market",
-                      "Tiingo para EE. UU. (USD) y EODHD para la BMV (MXN), guardados por la terminal; llegan hasta el 27-nov.",
-                      ["Fecha"] + [f"{k}\n{moneda(k)}" for k in claves], filas_lx, [11] + [10] * len(claves),
-                      {1: "dd/mm/yyyy"} | {j: NUM for j in range(2, len(claves) + 2)})
+                      "Tiingo para EE. UU. (USD), EODHD para la BMV (MXN) y precio del fondo ACTDUAL B de los estados de "
+                      "cuenta de Actinver (MXN), guardados por la terminal; llegan hasta el 27-nov.",
+                      ["Fecha"] + [f"{k}\n{'MXN' if k == 'ACTDUAL' else moneda(k)}" for k in cl_lx], filas_lx,
+                      [11] + [10] * len(cl_lx),
+                      {1: "dd/mm/yyyy"} | {j: NUM for j in range(2, len(cl_lx) + 1)} | {len(cl_lx) + 1: "0.000000"})
     w_lx.row_dimensions[4].height = 32
 
     comp = []
@@ -494,8 +500,8 @@ def libro_definitivo(df: pd.DataFrame, meta: dict) -> tuple[Path, dict]:
 
     # Ponderación de todas las emisoras: datos diarios 2026 en pesos
     acc = [k for k in claves if k != "NAFTRAC"]
-    rd = np.log(mxn[acc][mxn.index >= "2025-12-31"]).diff().dropna(how="all")
-    rd = rd.dropna()
+    # Quitar primero los días con algún mercado cerrado: así el rendimiento tras un festivo no se pierde.
+    rd = np.log(mxn[acc][mxn.index >= "2025-12-31"].dropna()).diff().dropna()
     mu_a, cov_a = rd.mean().values * 252, rd.cov().values * 252
     w_all = optimiza(mu_a, cov_a, "sharpe", tope=0.10, rf=RF_ANUAL)
     sharpe_ind = (mu_a - RF_ANUAL) / np.sqrt(np.diag(cov_a))
@@ -535,7 +541,8 @@ def libro_definitivo(df: pd.DataFrame, meta: dict) -> tuple[Path, dict]:
                      "ETF de la cronología del Reto, más WMT, COST, PG y DIS como candidatas), el NAFTRAC y el USD/MXN. "
                      "Se leyeron de las tablas públicas «Historical Data» de cada emisora; la URL está en «Comparación de fuentes».",
                      "Lynx Market: cierres que la terminal ya tenía (Tiingo para EE. UU. y EODHD para la BMV), hasta el 27-nov.",
-                     "El fondo ACTDUAL B no cotiza en Investing.com: queda fuera de la comparación."]),
+                     "El fondo ACTDUAL B no cotiza en Investing.com: su precio diario viene de los estados de cuenta de Actinver "
+                     "(hoja Lynx Market diario) y no entra en la comparación de fuentes."]),
         ("Hojas", ["Portafolio: la plantilla oficial con los cálculos definitivos. Celdas con borde rojo punteado: entradas "
                    "(proporciones y tope). Gris con doble línea: resultados (Re, Var, RI, Sharpe).",
                    "Mensual 2026: cierres de fin de mes (moneda local) que alimentan la hoja Portafolio.",
@@ -571,8 +578,9 @@ def main() -> None:
     P = np.array([[plant.cell(r, c).value for c in range(2, 12)] for r in range(5, 17)], float)
     R = (P[:-1] - P[1:]) / P[1:]
     mu, cp, cm = R.mean(0), np.cov(R.T, ddof=0), np.cov(R.T, ddof=1)
-    g = np.array(GEMINI_MIN_RIESGO)
-    ver = {"re": float(g @ mu), "ri_p": float(np.sqrt(g @ cp @ g)), "ri_m": float(np.sqrt(g @ cm @ g))}
+    g = optimiza(mu, cp, "riesgo", meta=0.03)  # mismo problema que resolvió Gemini, sin redondeo
+    assert np.allclose(g, GEMINI_MIN_RIESGO, atol=6e-4) and abs(g.sum() - 1) < 1e-12, g
+    ver = {"w": g, "re": float(g @ mu), "ri_p": float(np.sqrt(g @ cp @ g)), "ri_m": float(np.sqrt(g @ cm @ g))}
     # La plantilla sigue siendo la de Investing: si un cierre cambia, avisar antes de construir nada.
     me = df.resample("ME").last()
     for i in range(12):
@@ -585,7 +593,7 @@ def main() -> None:
     rutas.append(ruta)
     for r in rutas:
         print(r)
-    print("Gemini verificado:", {k: round(v, 6) for k, v in ver.items()})
+    print("Gemini verificado:", {k: round(v, 6) for k, v in ver.items() if k != "w"})
     for k, v in res.items():
         if k != "universo":
             print(k, "Re", round(v[1], 5), "RI", round(v[2], 5), "Sharpe", round(v[3], 3),
