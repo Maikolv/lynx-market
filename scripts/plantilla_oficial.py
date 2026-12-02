@@ -266,6 +266,7 @@ def libro_gemini(mu, cov_m, verificado: dict) -> Path:
     estilo_plantilla(ws, "Revisión de Gemini · plantilla oficial",
                      "Confirmación y corrección de la plantilla oficial hechas por Gemini (2-dic-2026). Cada celda corregida "
                      "o confirmada lleva un comentario. Verificado aparte por Lynx Market.")
+    ws["O27"] = "Rendimiento del Portafolio"  # errata de la plantilla («Prtafolio»)
     # Confirmaciones
     nota(ws, "B5", "CONFIRMADO: los 12 cierres mensuales coinciden con Investing.com (cierre del último día de cada mes; "
                    "dic-2026 = cierre del 1-dic).")
@@ -413,6 +414,8 @@ def libro_definitivo(df: pd.DataFrame, meta: dict) -> tuple[Path, dict]:
     estilo_plantilla(ws, "Portafolio definitivo",
                      "Estructura de la plantilla oficial, en pesos (USD × USD/MXN), estadísticos muestrales con los 10 meses "
                      "completos, covarianza con fórmulas y Solver precargado (máximo Sharpe con tope por emisora).")
+    if ws["O27"].value == "Rendimiento del Prtafolio":
+        ws["O27"] = "Rendimiento del Portafolio"  # errata de la plantilla
     rango(ws, "A5:K5", relleno=PARCIAL)
     rango(ws, "N5:W5", fmt=PCT, relleno=PARCIAL)
     cabeceras(ws, "M30:M32")

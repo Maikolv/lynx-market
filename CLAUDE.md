@@ -51,6 +51,16 @@ Antes de leer archivos completos, busca el fragmento mínimo con
 `uv run python scripts/indice_contexto.py buscar "<tema>"` (ver `docs/token-budget.md`).
 El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, puerto 8765).
 
+## Estado comprobado: plantilla oficial del portafolio (2-dic-2026)
+
+- Plantilla oficial del equipo (`Downloads/PORTAFOLIO DE INVERSIÓN FINAL.xlsx`, copia en `entregables/plantilla_oficial/`)
+  → `uv run python scripts/plantilla_oficial.py` genera: plantilla con diseño Lynx, revisión de Gemini con comentarios y
+  portafolio definitivo (MXN, tope 25 %: Re 4.08 % mensual, RI 2.54 %, Sharpe 1.40). Cierres de Investing.com en
+  `data/investing/` (35 series, 31-dic-2025 a 1-dic-2026); ACTDUAL sale de los estados de cuenta de Actinver.
+- Gemini (chat «Auditoría de Portafolio Markowitz») corrigió los pesos: Re 3 %, RI 9.06 % → 2.21 %. Codex revisó el script.
+- Drive: carpeta «Plantilla oficial del portafolio» y el ZIP de entrega. Excel 2013 local con error de activación:
+  verificar con LibreOffice (`soffice --headless --convert-to xlsx`).
+
 ## Estado comprobado: retroalimentación de la maestra (28-nov-2026)
 
 - Presentación en tiempo real el 8-dic. Programa renombrado a **Lynx Market** (repo `Maikolv/lynx-market`, demo

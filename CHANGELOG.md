@@ -2,7 +2,17 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
-## 29-nov-2026 — Voces regrabadas con el nombre Lynx Market
+## 2-dic-2026 — Plantilla oficial del portafolio, revisión de Gemini y versión definitiva
+
+- **Plantilla oficial:** la del equipo (10 emisoras, cierres mensuales de Investing.com) con el diseño rojo, blanco y gris;
+  contenido sin cambios. Precios verificados contra Investing.com (`scripts/plantilla_oficial.py`).
+- **Revisión de Gemini:** confirmó rendimientos, promedios y covarianza; corrigió las proporciones (Re 3 %: riesgo de
+  9.06 % a 2.21 % muestral), STDEVA → DESVEST.M y matriz dinámica; agregó Rf (CETES 28) y Sharpe. Comentarios en cada celda.
+- **Portafolio definitivo:** en MXN, sin el diciembre parcial; máximo Sharpe con tope de 25 %: Re 4.08 % mensual, riesgo
+  2.54 %, Sharpe 1.40. Incluye cierres diarios del Reto de Investing.com y de Lynx Market (ACTDUAL de los estados de cuenta
+  de Actinver), comparación de fuentes y ponderación de 33 emisoras.
+- **Codex** revisó el generador: corregida la ponderación que perdía el día posterior a cada festivo (223 días).
+- Verificado con LibreOffice (0 errores); el Excel 2013 de este equipo tiene error de activación. Libros en Drive y en el ZIP.## 29-nov-2026 — Voces regrabadas con el nombre Lynx Market
 
 - **Voces:** Miguel regrabó la apertura, el cierre y la parte que decía Daniela (ahora menciona a Gemini); se quitaron los
   recortes de audio (`RECORTES` vacío). Los audios anteriores quedan archivados en `data/medios/video/voces/_retirados_20261129/`.
