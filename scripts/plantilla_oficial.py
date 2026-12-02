@@ -602,6 +602,19 @@ def main() -> None:
             print(k, "Re", round(v[1], 5), "RI", round(v[2], 5), "Sharpe", round(v[3], 3),
                   {n: round(float(w), 4) for n, w in zip(PLANTILLA, v[0]) if w > 1e-4})
     u = res["universo"]
+    # Resumen para el informe y el guion (data/ es privado, fuera del repositorio).
+    w0 = np.array([plant.cell(22, c).value or 0 for c in range(14, 24)], float)
+    resumen = {"plantilla": {"pesos": dict(zip(PLANTILLA, w0.round(4).tolist())), "re": float(w0 @ mu), "ri": float(np.sqrt(w0 @ cp @ w0))},
+               "gemini": {"pesos": dict(zip(PLANTILLA, g.round(4).tolist())), "re": ver["re"], "ri_p": ver["ri_p"], "ri_m": ver["ri_m"],
+                          "max_sharpe": GEMINI_MAX_SHARPE, "chat": CHAT_GEMINI},
+               "definitivo": {k: {"pesos": {n: round(float(w), 4) for n, w in zip(PLANTILLA, v[0]) if w > 1e-4},
+                                  "re": float(v[1]), "ri": float(v[2]), "sharpe": float(v[3])} for k, v in res.items() if k != "universo"},
+               "universo": {"n": u["n"], "dias": u["dias"], "e": float(u["e"]), "s": float(u["s"]),
+                            "pesos": {k: round(float(w), 4) for k, w in u["pesos"].items() if w > 1e-3}},
+               "rf_anual": RF_ANUAL, "investing_series": len(df.columns), "desde": str(df.index[0].date()), "hasta": str(df.index[-1].date())}
+    destino = RAIZ / "data" / "medios" / "propuesta" / "plantilla_oficial.json"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(resumen, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print("universo", u["n"], "emisoras,", u["dias"], "días; E", round(u["e"], 4), "σ", round(u["s"], 4),
           {k: round(float(w), 3) for k, w in u["pesos"].items() if w > 1e-3})
 

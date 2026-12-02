@@ -168,6 +168,30 @@ function propuesta() {
     p("Seguimiento: en Lynx Market este portafolio está en «Mis portafolios» y puede marcarse como principal. Así, el plan de acción y los avisos de Telegram indican si hay un movimiento significativo o algo que cambiar. Los avisos solo informan: las decisiones y las órdenes son del equipo. No es asesoría de inversión.")];
 }
 
+// 4.7 Plantilla oficial del portafolio (2-dic-2026): scripts/plantilla_oficial.py → data/medios/propuesta/plantilla_oficial.json.
+const RUTA_PO = path.join(RAIZ, "data", "medios", "propuesta", "plantilla_oficial.json");
+const po = fs.existsSync(RUTA_PO) ? JSON.parse(fs.readFileSync(RUTA_PO, "utf8")) : null;
+const fcorta = (iso) => { const [a, m, dd] = iso.split("-"); return `${Number(dd)}-${["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][m - 1]}-${a}`; };
+const pesosTxt = (o) => Object.entries(o).filter(([, w]) => w > 0.0005).sort((a, b) => b[1] - a[1]).map(([n, w]) => `${n} ${pct(w, 1)}`).join(", ");
+function plantillaOficial() {
+  if (!po) return [];
+  const def = po.definitivo.max_sharpe_25, mr = po.definitivo.min_riesgo, g = po.gemini, pl = po.plantilla;
+  return [h2("4.7 Plantilla oficial del portafolio y revisión de Gemini"),
+    p("Después del Reto el equipo armó la plantilla oficial del portafolio en Excel: 10 emisoras (FEMSA, KOF, Target, Merck, Arca Continental, Chevron, Eli Lilly, Exxon, Novavax y AbbVie) con los cierres mensuales de enero a diciembre de 2026 de Investing.com, la matriz de rendimientos, la matriz de varianza y covarianza y las proporciones calculadas con Solver para un rendimiento meta de 3 % mensual. Comprobamos que los 120 precios coinciden con Investing.com."),
+    p(`Le pedimos a Gemini que confirmara o corrigiera la plantilla sin cambiar su estructura. Confirmó los rendimientos, los promedios y la matriz de covarianza. Corrigió las proporciones: las de la plantilla (${pesosTxt(pl.pesos)}) sí dan ${pct(pl.re)} mensual, pero con un riesgo de ${pct(pl.ri)}; el mínimo riesgo para ese mismo rendimiento reparte ${pesosTxt(g.pesos)} y baja el riesgo a ${pct(g.ri_p)} (${pct(g.ri_m)} con la fórmula muestral). Además señaló cuatro puntos de método: diciembre tiene un solo día, se mezclan pesos y dólares, la desviación usa STDEVA (muestral) y la covarianza es poblacional y fija. Sus correcciones van como comentarios dentro del Excel y las verificamos con Python.`),
+    tabla(["Versión", "Proporciones", "Re mensual", "Riesgo mensual", "Sharpe"], [
+      ["Plantilla original (Re 3 %)", pesosTxt(pl.pesos), pct(pl.re), pct(pl.ri), "—"],
+      ["Corrección de Gemini (Re 3 %)", pesosTxt(g.pesos), pct(g.re), pct(g.ri_m), "—"],
+      ["Definitivo, mínimo riesgo sin tope (MXN)", pesosTxt(mr.pesos), pct(mr.re), pct(mr.ri), mr.sharpe.toFixed(2)],
+      ["Definitivo, máximo Sharpe con tope de 25 % (MXN)", pesosTxt(def.pesos), pct(def.re), pct(def.ri), def.sharpe.toFixed(2)]],
+      [2000, 3638, 1000, 1200, 1000]),
+    fuente(`Investing.com (cierres de fin de mes); cálculos de la plantilla y de Lynx Market; Sharpe con CETES 28 de ${pct(po.rf_anual)} anual. Riesgo de la plantilla original con la fórmula poblacional, como en el Excel.`),
+    p(`La versión definitiva aplica esas correcciones: convierte las emisoras de EE. UU. a pesos con el tipo de cambio de cada mes, usa los 10 meses completos (sin el diciembre parcial), calcula la covarianza con fórmulas muestrales y agrega la tasa libre de riesgo y el Sharpe. Con un tope de 25 % por emisora, el Solver reparte ${pesosTxt(def.pesos)}: rendimiento esperado de ${pct(def.re)} mensual, riesgo de ${pct(def.ri)} y Sharpe de ${def.sharpe.toFixed(2)}.`),
+    p(`Para ponderar mejor, el libro trae también los cierres diarios de Investing.com del ${fcorta(po.desde)} al ${fcorta(po.hasta)} de ${po.universo.n} emisoras de la cronología del Reto y de algunas candidatas (Walmart, Costco, Procter & Gamble y Disney), comparados contra los datos que ya tenía Lynx Market. Con ${po.universo.dias} días y un tope de 10 %, el portafolio de máximo Sharpe de todo ese universo tiene un rendimiento esperado anual de ${pct(po.universo.e, 1)} y un riesgo de ${pct(po.universo.s, 1)}. Son cifras del pasado: un año muy bueno para estas emisoras no se repite por sí solo.`),
+    vineta([b("Archivos: "), "Plantilla_Oficial_Lynx_Market.xlsx (la plantilla del equipo con el diseño de Lynx Market), Revision_Gemini_Plantilla_Oficial.xlsx (confirmaciones y correcciones de Gemini en comentarios) y Portafolio_Definitivo_Lynx_Market.xlsx (versión definitiva con Solver precargado). Ver el anexo G."]),
+    vineta([b("Quién hizo qué: "), "la plantilla la armó el equipo; Gemini la revisó; los libros con el diseño y los cierres diarios los generó Lynx Market, programado con Claude y Codex. Codex revisó además el cálculo de la ponderación."])];
+}
+
 const portada = [
   new Paragraph({ spacing: { before: 1400, after: 300 }, alignment: AlignmentType.CENTER,
     children: [new TextRun({ text: "Finanzas en la Era de la IA — Reto Actinver 2026", bold: true, size: 40, color: ROJO })] }),
@@ -289,12 +313,14 @@ const final = [h1("4. Informe final (Entregable 3)"),
   p("La inteligencia artificial fue una herramienta de apoyo, no la autora del trabajo. El equipo definió el perfil de inversión, eligió las emisoras, decidió cada compra y venta, y la capturó a mano en el simulador del Reto; ninguna operación la ejecutó una IA. Para el concurso usamos Gemini: con los cierres de los 16 instrumentos generó el código de optimización en Python (SciPy, 500 puntos de inicio) y el Excel con Solver del portafolio óptimo de Markowitz, y comprobó que es el máximo global. Ese portafolio lo ingresamos en Lynx Market sin modificar el programa. Lynx Market se programó antes con los asistentes Claude y Codex; ahí calculamos indicadores y ordenamos los datos del Reto."),
   p("Todas las cifras de este informe se comprobaron contra las capturas del portal y fuentes oficiales (SEC EDGAR, Banxico y la ficha de Actinver), y las interpretaciones, conclusiones y errores son responsabilidad del equipo. Usamos la IA para trabajar más rápido y con más orden, no para sustituir nuestro criterio."),
   ...propuesta(),
+  ...plantillaOficial(),
   new Paragraph({ children: [new PageBreak()] })];
 
 // APA 7: orden alfabético, sangría francesa y cursivas marcadas con *…*.
 const refs = [h1("5. Referencias"),
   ...["Actinver. (2026). *Reto Actinver 2026: bases y mecánica*. https://www.retoactinver.com/web/reto-actinver/bases-y-mecanica",
     "DeMiguel, V., Garlappi, L., & Uppal, R. (2009). Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? *The Review of Financial Studies, 22*(5), 1915–1953. https://doi.org/10.1093/rfs/hhm075",
+    "Investing.com. (2026). *Datos históricos de acciones, ETF y USD/MXN* [Base de datos]. https://www.investing.com/equities/",
     "Ledoit, O., & Wolf, M. (2004). Honey, I shrunk the sample covariance matrix. *The Journal of Portfolio Management, 30*(4), 110–119. https://doi.org/10.3905/jpm.2004.110",
     "Markowitz, H. (1952). Portfolio selection. *The Journal of Finance, 7*(1), 77–91. https://doi.org/10.2307/2975974",
     "Micron Technology, Inc. (2026). *Form 10-K for the fiscal year ended September 3, 2026*. U.S. Securities and Exchange Commission. https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000723125",
@@ -330,7 +356,15 @@ const anexos = [h1("Anexos"),
   ...(VIDEOS.length ? [h2("F. Videos del proyecto"),
   p(`El video presenta el proyecto con la estética de la terminal: grabaciones de Lynx Market en la computadora del equipo (solo lectura) y las gráficas del informe (datos reales del Reto). ${VERSION ? "El video lleva las voces de los cuatro integrantes y se entrega en formato horizontal (presentación y YouTube) y vertical (TikTok)." : "Hay dos versiones de voz, cada una en formato horizontal para YouTube y vertical para TikTok."} Escanea el código QR o abre el enlace.`),
   tablaVideos(),
-  fuente("Google Drive y YouTube «no listado»: los ve cualquier persona con el enlace; los mismos archivos MP4 van en el ZIP de la entrega.")] : [])];
+  fuente("Google Drive y YouTube «no listado»: los ve cualquier persona con el enlace; los mismos archivos MP4 van en el ZIP de la entrega.")] : []),
+  ...(po ? [h2("G. Plantilla oficial del portafolio (Excel)"),
+    p("Tres libros con el diseño de Lynx Market, en la carpeta «Plantilla oficial del portafolio» de Drive y en la carpeta plantilla_oficial del ZIP:"),
+    tabla(["Archivo", "Contenido"], [
+      ["Plantilla_Oficial_Lynx_Market.xlsx", "La plantilla del equipo tal como se entregó: precios de Investing.com, rendimientos, covarianza, proporciones y Re, Var y RI del portafolio."],
+      ["Revision_Gemini_Plantilla_Oficial.xlsx", "Revisión de Gemini: cada celda confirmada o corregida tiene un comentario; proporciones de mínimo riesgo para Re 3 %, Rf y Sharpe; Solver precargado. Incluye la hoja «Revisión de Gemini» con la tabla de hallazgos."],
+      ["Portafolio_Definitivo_Lynx_Market.xlsx", "Versión definitiva en pesos: guía, portafolio con Solver (máximo Sharpe con tope), cierres mensuales, cierres diarios del Reto de Investing.com y de Lynx Market, comparación de fuentes y ponderación de todas las emisoras."]],
+      [3200, 5638]),
+    fuente(`Investing.com, tablas públicas «Historical Data» (${po.investing_series} series); el fondo ACTDUAL B no cotiza ahí y su precio viene de los estados de cuenta de Actinver.`)] : [])];
 
 const doc = new Document({
   creator: "Equipo Reto Actinver 2026", title: "Informe escrito — Finanzas en la Era de la IA",

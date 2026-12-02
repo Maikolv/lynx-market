@@ -11,6 +11,8 @@ const MED = path.join(RAIZ, "data", "medios");
 const leer = (...p) => JSON.parse(fs.readFileSync(path.join(MED, ...p), "utf8"));
 const d = leer("informe", "datos.json"), fm = leer("informe", "fundamentales_mu.json"), id = leer("propuesta", "idoneo.json");
 const eq = fs.existsSync(path.join(MED, "equipo.json")) ? leer("equipo.json") : {};
+// Plantilla oficial del portafolio (2-dic-2026): scripts/plantilla_oficial.py.
+const po = leer("propuesta", "plantilla_oficial.json"), poDef = po.definitivo.max_sharpe_25;
 const [MIGUEL, DANIELA, VALERIA, CAMILA] = ["Miguel", "Daniela", "Valeria", "Camila"];
 const EQUIPO = eq.equipo || "Lynx Market";
 const SALIDA = path.join(RAIZ, "entregables", "Guion_Exposicion_Lynx_Market.docx");
@@ -88,11 +90,12 @@ const BLOQUES = [
     notas: [`Peor día: ${pct(r.peor_dia, 2)}. Diferencia contra el mercado: ${((fin.rend - bm.rendimiento) * 100).toFixed(2)} puntos.`,
       "El VaR usa solo 25 rendimientos diarios: es aproximado y así lo decimos."] },
   { tit: "7. Portafolio idóneo con la plantilla de Markowitz", min: "7:30–9:00", quien: MIGUEL,
-    dice: `Con el último registro hicimos lo que habríamos hecho desde el inicio: el generador de la terminal tomó nuestros 12 instrumentos, los completó con los mejores del Ranking que no se mueven igual y el Solver de Markowitz buscó el máximo Sharpe con un tope de ${pct(id.especificacion.peso_max, 0)} por emisora. Después le pedimos a Gemini el mismo modelo en Excel: llegó a los mismos pesos y lo capturamos en Lynx Market. El riesgo anual baja a ${pct(m.riesgo)} frente a ${pct(n1.riesgo)} de repartir en partes iguales.`,
-    muestra: "Mis portafolios → «Portafolio óptimo de Gemini» (id 8) y «Portafolio idóneo» (id 7): Solver, frontera eficiente y prueba fuera de muestra; Excel de Gemini con Solver.",
+    dice: `Con el último registro hicimos lo que habríamos hecho desde el inicio: el generador de la terminal tomó nuestros 12 instrumentos, los completó con los mejores del Ranking que no se mueven igual y el Solver de Markowitz buscó el máximo Sharpe con un tope de ${pct(id.especificacion.peso_max, 0)} por emisora. Después le pedimos a Gemini el mismo modelo en Excel: llegó a los mismos pesos y lo capturamos en Lynx Market. El riesgo anual baja a ${pct(m.riesgo)} frente a ${pct(n1.riesgo)} de repartir en partes iguales. Además, Gemini revisó nuestra plantilla oficial con 10 emisoras y precios de Investing.com: confirmó los cálculos y corrigió las proporciones; para el mismo 3 % mensual, el riesgo bajó de ${pct(po.plantilla.ri, 2)} a ${pct(po.gemini.ri_m, 2)}. La versión definitiva, en pesos y con tope de 25 %, rinde ${pct(poDef.re, 2)} al mes con ${pct(poDef.ri, 2)} de riesgo.`,
+    muestra: "Mis portafolios → «Portafolio óptimo de Gemini» (id 8) y «Portafolio idóneo» (id 7): Solver, frontera eficiente y prueba fuera de muestra; Excel de Gemini con Solver; Revision_Gemini_Plantilla_Oficial.xlsx (comentarios en las celdas) y Portafolio_Definitivo_Lynx_Market.xlsx (hoja Portafolio).",
     notas: [`Pesos: ${pesosId.map((a) => `${sym(a.id)} ${pct(a.peso)}`).join(", ")}.`,
       `Fuera de muestra (${oos.inicio} a ${oos.fin}): rindió ${pct(oos.propuesta.rend_total)} contra ${pct(oos["1/N"].rend_total)} de 1/N, pero con Sharpe ${oos.propuesta.sharpe.toFixed(2)} contra ${oos["1/N"].sharpe.toFixed(2)}. Decirlo con honestidad: la ventaja no está demostrada.`,
-      "Se probaron 36 configuraciones; por eso el resultado elegido es algo optimista (sesgo de selección)."] },
+      "Se probaron 36 configuraciones; por eso el resultado elegido es algo optimista (sesgo de selección).",
+      `Plantilla oficial: Gemini señaló diciembre con un solo día, mezcla de pesos y dólares, STDEVA frente a covarianza poblacional y covarianza fija. Definitivo: ${Object.entries(poDef.pesos).sort((a, c) => c[1] - a[1]).map(([n, w]) => `${n} ${pct(w)}`).join(", ")}; Sharpe ${poDef.sharpe.toFixed(2)}.`] },
   { tit: "8. Seguimiento con Telegram", min: "9:00–9:45", quien: MIGUEL,
     dice: "No tenemos que vigilar la pantalla todo el día: la terminal nos avisa por Telegram cuando hay un movimiento significativo, como una caída fuerte de una posición, o cuando el plan indica que algo debe cambiar. Solo avisa; la decisión siempre es nuestra.",
     muestra: "Alertas: umbrales (deriva ≥ 5 pp, stop −8 %, toma de utilidad +15 %, caída desde máximo −10 %), canal de Telegram configurado y monitor en la nube activo.",
@@ -129,6 +132,7 @@ const RECUERDA = [
     pasa: "«Miguel presenta el portafolio idóneo con Markowitz.»" },
   { clave: [`Tope de ${pct(id.especificacion.peso_max, 0)} por emisora; 16 instrumentos; máximo Sharpe ${m.sharpe.toFixed(2)}.`,
       "Gemini llegó a los mismos pesos; está en Mis portafolios como «Portafolio óptimo de Gemini».",
+      `Plantilla oficial: Gemini corrigió las proporciones y el riesgo bajó de ${pct(po.plantilla.ri, 2)} a ${pct(po.gemini.ri_m, 2)} con el mismo 3 % mensual.`,
       `Honestidad: fuera de muestra el Sharpe fue ${oos.propuesta.sharpe.toFixed(2)} contra ${oos["1/N"].sharpe.toFixed(2)} de 1/N; la ventaja no está demostrada.`],
     pasa: "(Miguel sigue con Telegram.)" },
   { clave: ["Telegram avisa movimientos significativos y cambios del plan.", "Solo informa: la decisión y la orden siempre son del equipo."],
@@ -140,7 +144,7 @@ const RECUERDA = [
 if (RECUERDA.length !== BLOQUES.length) throw new Error("RECUERDA debe tener una entrada por bloque");
 
 // Preguntas que conviene que conteste cada quien (índices de PREGUNTAS, definida abajo).
-const SUYAS = { [MIGUEL]: [1, 3, 7, 5], [DANIELA]: [4], [VALERIA]: [6], [CAMILA]: [2, 0] };
+const SUYAS = { [MIGUEL]: [1, 3, 7, 8, 5], [DANIELA]: [4], [VALERIA]: [6], [CAMILA]: [2, 0] };
 
 const PREGUNTAS = [
   ["¿Por qué perdieron si usaron IA?", "Porque la decisión de concentrar casi 50 % en Micron fue nuestra y el sector cayó. La IA midió ese riesgo; no lo evitamos a tiempo. Por eso la propuesta final limita cada emisora a 10 %."],
@@ -150,6 +154,7 @@ const PREGUNTAS = [
   ["¿Qué es la prueba fuera de muestra?", "Calcular los pesos solo con datos previos y medir el resultado en meses que el modelo no vio, rebalanceando cada mes con comisiones."],
   ["¿Qué hace la terminal con Telegram?", "Envía avisos (pérdida del día, deriva de pesos, stop, toma de utilidad, cambios del plan). No ejecuta operaciones."],
   ["¿Las cifras son reales?", "Sí: salen de 34 capturas del portal del Reto, de la SEC (10-K de Micron), de Banxico (FIX y CETES) y de cierres de mercado guardados por la terminal."],
+  ["¿Qué corrigió Gemini en la plantilla oficial?", `Las proporciones: daban 3 % mensual con ${pct(po.plantilla.ri, 2)} de riesgo y el mínimo para ese rendimiento es ${pct(po.gemini.ri_m, 2)}. También señaló el diciembre de un solo día, la mezcla de monedas y el uso de fórmulas distintas (muestral y poblacional). Lo verificamos con Python y lo aplicamos en la versión definitiva.`],
   ["¿Por qué Ledoit-Wolf no es la elegida?", "La plantilla de Excel usa covarianza muestral; elegimos el mismo cálculo para que el Solver del Excel y la terminal coincidan. Ledoit-Wolf queda como comparación."],
 ];
 
