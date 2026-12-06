@@ -437,6 +437,7 @@ def libro_definitivo(df: pd.DataFrame, meta: dict) -> tuple[Path, dict]:
     for j, t in enumerate(cab, start=1):
         ws.cell(fila + 1, j, t)
     cabeceras(ws, f"A{fila + 1}:{L(len(cab))}{fila + 1}")
+    ws.column_dimensions["L"].width = 11  # Re(P) cae en la columna separadora: con 3 de ancho salía «###»
     orig = np.array([0, 0, 0.5080517765181313, 0, 0, 0, 0, 0, 0.49194822348186873, 0])
     filas = [("Plantilla oficial (Solver original)", orig, *m(orig)),
              ("Mínimo riesgo", *res["min_riesgo"]),

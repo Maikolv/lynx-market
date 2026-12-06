@@ -178,6 +178,14 @@ ${r.request().postData() || ""}`, r.status() === 200 ? t : JSON.stringify({ __es
   };
   fs.mkdirSync(path.join(SALIDA, "static"), { recursive: true });
   copiar(path.join(RAIZ, "web", "static"), path.join(SALIDA, "static"));
+  // Accesos directos de la demo en ROJO (la terminal local usa el azul): íconos de sitio/iconos y manifest propio.
+  fs.cpSync(path.join(RAIZ, "sitio", "iconos"), path.join(SALIDA, "static", "iconos"), { recursive: true });
+  const manifest = JSON.parse(fs.readFileSync(path.join(RAIZ, "web", "static", "manifest.json"), "utf8"));
+  Object.assign(manifest, { name: "Lynx Market", short_name: "Lynx Market", theme_color: "#d94848" });
+  manifest.icons.push({ src: "favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" });
+  fs.writeFileSync(path.join(SALIDA, "static", "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
+  // Sin conexión: el service worker vive en la raíz de la demo para cubrir todo /terminal/.
+  fs.copyFileSync(path.join(RAIZ, "web", "static", "sw-demo.js"), path.join(SALIDA, "sw.js"));
   fs.writeFileSync(path.join(SALIDA, "static", "mesa.html"), conShim(await (await fetch(`${ORIGEN}/static/mesa.html`)).text()));
   fs.mkdirSync(path.join(SALIDA, "widget"), { recursive: true });
   for (const w of ["cinta-macro", "mapa"]) {

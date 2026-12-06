@@ -378,7 +378,7 @@ function tarjetaReto(r, c) {
       h("div", {}, h("span", { clase: "suave", texto: `Pendientes (${pend.length})` }),
         h("ul", { clase: "tareas" }, pend.slice(0, 3).map((t) => h("li", { texto: t.texto }))),
         h("button", { type: "button", clase: "boton boton--texto", onclick: () => irA("tab-perfil") }, "Ver todas"))),
-    h("p", { clase: "suave", texto: "La calificación del Reto también cuenta el avance en Acelera Academy (track semanal y quiz diario); esta terminal solo cubre el portafolio." }));
+    h("p", { clase: "suave", texto: "El Reto Actinver 2026 terminó el 13-nov-2026: los pendientes corresponden a la cartera real y al portafolio principal." }));
 }
 const DECISION = { comprar: ["vigente", "Comprar"], vender: ["vencido", "Vender"], mantener: ["calculada", "Mantener"],
   pendiente: ["retrasado", "Decisión pendiente"] };
@@ -542,7 +542,7 @@ function resumenCambios(p) {
   return h("div", {}, h("p", {}, `${ops.length} operaciones sobre ${mxn(c.base_mxn)}. Costo estimado ${mxn(c.costo_total)} + impuestos ${mxn(c.impuesto_estimado)}.`),
     h("ul", {}, ops.slice(0, 6).map((f) => h("li", {}, `${f.accion === "comprar" ? "Comprar" : "Vender"} ${f.clave_operable}: `, h("span", { clase: "cifra", texto: mxn(Math.abs(f.monto_mxn)) }), ` (${f.delta_pp > 0 ? "+" : ""}${f.delta_pp.toFixed(1)} pp)`))),
     h("button", { type: "button", clase: "boton boton--secundario", onclick: () => simular(opsDeCambios(p), `Simular: ${p.nombre}`) }, "Simular estos cambios"),
-    h("p", { clase: "suave", texto: "Simulación informativa: las órdenes se capturan en el simulador del Reto." }));
+    h("p", { clase: "suave", texto: "Simulación informativa: la terminal no envía órdenes; cualquier operación se hace en su casa de bolsa." }));
 }
 
 /* ---------- detalle de propuesta ---------- */
@@ -735,7 +735,7 @@ async function cargarCartera() {
 function pintarPortal(cp, c) {
   const k = cp.captura;
   if (!k) {
-    limpiar("portal-resumen", h("div", { clase: "aviso-caja", texto: "Sin saldo confirmado: aún no ha capturado su cuenta del Reto. El plan de acción deja todo como «decisión pendiente» hasta que pegue su portafolio abajo. El registro local de la terminal (sección avanzada) no es su saldo del portal." }));
+    limpiar("portal-resumen", h("div", { clase: "aviso-caja", texto: "Sin saldo confirmado: aún no ha capturado su cuenta. El plan de acción deja todo como «decisión pendiente» hasta que pegue su portafolio abajo. El registro local de la terminal (sección avanzada) no es su saldo del portal." }));
     return;
   }
   const horas = (Date.now() - new Date(k.hora_portal).getTime()) / 3600000;
@@ -746,7 +746,7 @@ function pintarPortal(cp, c) {
     kpi("Valuación total (portal)", mxn(k.valor_portafolio)), kpi("Poder de compra (portal)", mxn(k.efectivo)),
     kpi("Por liquidar (portal)", mxn(k.por_liquidar || 0)), kpi("Posiciones (portal)", String(k.n_posiciones))),
   h("p", { clase: "suave", texto: `Fuente: ${k.fuente}. Hora del portal: ${fechaLocal(k.hora_portal)}; capturado en la terminal: ${fechaLocal(k.capturado_en)}.` })];
-  if (!cp.vigente) out.push(h("div", { clase: "aviso-caja", texto: "Esta captura ya no alimenta las propuestas: pudo cambiar la etapa del Reto o registrarse una operación local después. La terminal usa el registro local hasta recibir una captura nueva." }));
+  if (!cp.vigente) out.push(h("div", { clase: "aviso-caja", texto: "Esta captura ya no alimenta las propuestas: pudo registrarse una operación local después. La terminal usa el registro local hasta recibir una captura nueva." }));
   if (cp.cambios.length) out.push(h("p", {}, h("strong", { texto: "Cambios frente a la captura anterior: " }), cp.cambios.join(" ")));
   out.push(tabla([{ t: "Emisora", f: (f) => f.texto || f.instrumento_id }, { t: "Instrumento", f: (f) => f.instrumento_id },
     { t: "Títulos", f: (f) => num(f.titulos), num: true }, { t: "Costo prom.", f: (f) => mxn(f.costo_promedio, true), num: true },
@@ -835,8 +835,8 @@ const COLORES = ["var(--serie-1)", "var(--serie-2)", "var(--sin-datos)", "var(--
 function pintarCartera(c, txs) {
   const out = [];
   out.push(c.fuente === "portal"
-    ? h("div", { clase: "info-caja", texto: `Propuestas y alertas usan su cuenta del Reto (captura del ${fechaLocal(c.captura.hora_portal)}) valuada con los precios de la terminal.` + (c.registro_local ? ` El registro local de la terminal (${mxn(c.registro_local.valor_total)}) se conserva aparte.` : "") })
-    : h("div", { clase: "aviso-caja", texto: "Registro LOCAL de la terminal: aportaciones y operaciones capturadas a mano. No es el saldo confirmado del portal del Reto." }));
+    ? h("div", { clase: "info-caja", texto: `Propuestas y alertas usan su cuenta (captura del ${fechaLocal(c.captura.hora_portal)}) valuada con los precios de la terminal.` + (c.registro_local ? ` El registro local de la terminal (${mxn(c.registro_local.valor_total)}) se conserva aparte.` : "") })
+    : h("div", { clase: "aviso-caja", texto: "Registro LOCAL de la terminal: aportaciones y operaciones capturadas a mano. No es el saldo confirmado del portal de su casa de bolsa." }));
   if (!c.n_operaciones) {
     out.push(h("div", { clase: "info-caja", texto: "Sin operaciones. Registre su aportación de 1,000,000 actipesos y sus compras, o importe un archivo. La terminal no deduce posiciones del PDF." }));
   } else {
@@ -2858,7 +2858,7 @@ async function cargarBacktesting() {
             try { pintarBacktest(await api("/api/backtests", { method: "POST", json: B })); cargarHistorialBt(); }
             catch (e) { document.getElementById("backtest-resultado").replaceChildren(errorCaja(e)); } finally { ocupado([b], false); }
           }))),
-      h("p", { clase: "ayuda", texto: "Simulación con cierres diarios: la señal usa datos hasta el cierre de un día y se opera al cierre del siguiente; comisión del Reto + deslizamiento; banda de 1 punto. Sin fecha inicial se usan 2 años. Nunca envía órdenes." }),
+      h("p", { clase: "ayuda", texto: "Simulación con cierres diarios: la señal usa datos hasta el cierre de un día y se opera al cierre del siguiente; comisión configurada + deslizamiento; banda de 1 punto. Sin fecha inicial se usan 2 años. Nunca envía órdenes." }),
       h("div", { id: "backtest-resultado", "aria-live": "polite" }),
       h("h2", { texto: "Historial de corridas" }), h("div", { id: "backtest-historial" }));
     pintarHistorialBt(meta.historial);
@@ -2997,7 +2997,7 @@ async function cargarIntradia() {
           { t: "% del volumen diario", f: (x) => (x.pct_del_volumen == null ? "—" : `${num(x.pct_del_volumen)} %`), num: true },
           { t: "Estado", f: (x) => chip(x.estado === "ok" ? "vigente" : x.estado === "alerta" ? "vencido" : "sin_datos", x.estado === "sin_datos" ? "Sin datos" : x.estado === "ok" ? "Dentro del límite" : "Supera el límite") },
           { t: "Nota", f: (x) => x.nota }], d.liquidez, { vacio: "Sin posiciones." })),
-      h("div", { clase: "tarjeta" }, h("h2", { texto: "Costos del Reto" }),
+      h("div", { clase: "tarjeta" }, h("h2", { texto: "Costos de operación" }),
         h("div", { clase: "kpis" }, kpi("Por operación (comisión + IVA)", d.costos.por_operacion_pct == null ? "—" : pct(d.costos.por_operacion_pct)),
           kpi("Ida y vuelta", d.costos.ida_y_vuelta_pct == null ? "—" : pct(d.costos.ida_y_vuelta_pct))), h("p", { clase: "ayuda", texto: d.costos.nota })),
       h("div", { clase: "tarjeta" }, h("h2", { texto: "Datos intradía por posición" }),
@@ -3656,7 +3656,20 @@ function pintarFichaTecnica(f, velas) {
         ["info", "tecnico"].includes(w.tipo))),
     f.widgets.length > disponibles.length ? h("p", { clase: "suave", texto: `Sin widget gratuito para la BMV: ${f.widgets.filter((w) => !w.disponible).map((w) => w.nombre.toLowerCase()).join(", ")}.` }) : null)
     : h("p", { clase: "suave", texto: "Sin widgets de TradingView para fondos." });
+  const sec = f.fundamentales_sec;
+  const millones = (v) => (vacio(v) ? "—" : `${num(Math.round(v / 1e6))} M`);
+  const bloqueSec = !sec ? null : !sec.disponible ? h("p", { clase: "vacio", texto: sec.motivo }) : h("div", {},
+    h("h3", { texto: "Estados anuales (SEC XBRL, USD)" }),
+    tabla([{ t: "Cierre del ejercicio", f: (x) => x.fin }, { t: "Ingresos", f: (x) => millones(x.ingresos), num: true },
+      { t: "Margen bruto", f: (x) => pct(x.margen_bruto), num: true }, { t: "Margen operativo", f: (x) => pct(x.margen_operativo), num: true },
+      { t: "Margen neto", f: (x) => pct(x.margen_neto), num: true }, { t: "ROE", f: (x) => pct(x.roe), num: true },
+      { t: "Pasivo / capital", f: (x) => (vacio(x.pasivo_capital) ? "—" : x.pasivo_capital.toFixed(2)), num: true },
+      { t: "BPA diluido", f: (x) => (vacio(x.bpa_diluido) ? "—" : `${num(x.bpa_diluido)} USD`), num: true },
+      { t: "Flujo operativo", f: (x) => millones(x.flujo_operativo), num: true }],
+    sec.ejercicios, { caption: `Crecimiento de ingresos del último ejercicio: ${pct(sec.crecimiento_ingresos)} · P/U: ${vacio(sec.pu) ? "—" : sec.pu.toFixed(1)}` }),
+    h("p", { clase: "suave", texto: sec.nota }));
   const fund = h("section", { clase: "tarjeta" }, h("h2", { texto: "Fundamentales y noticias" }),
+    bloqueSec,
     f.fundamentales.length ? tabla([{ t: "Periodo", f: (x) => x.periodo }, { t: "Dato", f: (x) => x.titulo || x.serie },
       { t: "Valor", f: (x) => (vacio(x.valor) ? x.texto || "—" : `${num(x.valor)} ${x.unidad || ""}`), num: true }, { t: "Fuente", f: (x) => x.fuente }],
     f.fundamentales, { caption: "Centro de investigación (SEC, Alpha Vantage o importados)" }) : h("p", { clase: "vacio", texto: "Sin estados financieros guardados para esta emisora." }),

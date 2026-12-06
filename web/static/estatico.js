@@ -13,6 +13,8 @@
   const original = window.fetch.bind(window);
   let indice = null;  // respuestas grabadas (hashes), para no pedir archivos que no existen
   window.HQT_ESTATICA = true;
+  // Modo sin conexión de la demo: red primero y copia de lo visitado (terminal/sw.js).
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register(BASE + "sw.js").catch(() => {});
 
   // Lo que el visitante guarda (portafolios, principal, bitácora, listas de seguimiento) vive en su navegador, como
   // la base local de la terminal: se superpone a las respuestas grabadas. Nunca sale del navegador.

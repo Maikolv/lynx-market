@@ -86,7 +86,7 @@ def tecnico(s: pd.Series) -> dict:
 def ficha(con, ajustes, iid: str, cartera: dict | None = None, flujo: bool = True) -> dict:
     """Ficha completa. Con `flujo=False` omite el resumen de Order Flow y Option Flow (los más pesados): la interfaz muestra
     esos paneles completos dentro de la ficha."""
-    from . import capitalizacion, seguimiento
+    from . import capitalizacion, fundamentales_sec, seguimiento
     from .flujo import servicio
     ins = mercado.instrumentos(con).get(iid)
     if not ins:
@@ -126,6 +126,9 @@ def ficha(con, ajustes, iid: str, cartera: dict | None = None, flujo: bool = Tru
                                                           "se usan los cierres diarios." if not sic else "sin velas guardadas")},
         **(resumen_flujo(con, ajustes, iid, cot) if flujo else {}),
         "fundamentales": seguimiento.financieros(con, iid)[:16],
+        "fundamentales_sec": (fundamentales_sec.resumen(
+            con, (ins.get("listado_referencia") or iid).split(":")[-1],
+            float(cot["precio"]) if cot.get("moneda") == "USD" and cot.get("precio") else None) if sic else None),
         "noticias": seguimiento.noticias(con, iid, 8),
         "posicion": ({"titulos": pos.get("cantidad"), "costo_promedio": pos.get("costo_promedio"), "valor": pos.get("valor_mxn"),
                       "peso": pos.get("peso"), "plusvalia": pos.get("no_realizado"), "plusvalia_pct": pos.get("no_realizado_pct")}

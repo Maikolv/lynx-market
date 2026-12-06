@@ -2,6 +2,17 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 6-dic-2026 (tarde) — Auditoría de pendientes: macro de México, fundamentales de la SEC y demo sin conexión
+
+- **Macro de México (B3)**: conector Banxico SIE activado; tasa objetivo, bono M a 10 años e INPC en Mesa › Macro.
+- **Fundamentales (B9)**: `terminal/fundamentales_sec.py` (SEC XBRL `companyfacts`, gratis) en la Ficha: ingresos,
+  márgenes, ROE, pasivo/capital, BPA diluido, flujo operativo y P/U, con fecha de cierre y nota de origen.
+- **Textos del Reto (B4)**: ocho textos fijos de la interfaz pasan a la cartera real (local y demo).
+- **Demo (B6, B7)**: service worker «red primero» para abrir sin conexión; el exportador conserva los íconos rojos y el
+  manifest de la demo.
+- **Excel**: Gemini con prefijo `_xlfn.` en 257 fórmulas (ya no sale #¿NOMBRE?) y columna Re(P) del portafolio
+  definitivo ensanchada; ambos reemplazados en Drive con el mismo enlace.
+- Pruebas: 2 nuevas (`tests/test_fundamentales_sec.py`); Node 56/56; demo sin faltantes ni errores.
 ## 6-dic-2026 — Accesos directos de la terminal local en azul y paquete de impresión
 
 - **Accesos directos**: `scripts/iconos_pwa.cjs` genera dos colores del mismo logo: azul para la terminal local (manifest

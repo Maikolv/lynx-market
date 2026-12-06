@@ -133,3 +133,23 @@ Pendiente del usuario:
 - **NQ Academy**: no se encontró un sitio oficial con ese nombre (solo cursos de NQ con nombres parecidos). El diseño
   siguió patrones de sitios profesionales de datos y trading (planes, niveles de API, documentación con código, tema
   oscuro). Con el enlace exacto se puede ajustar.
+
+## 6. Tercera pasada (6-dic-2026): auditoría de pendientes y cambios aplicados
+
+| ID | Estado | Qué se hizo / por qué sigue abierto |
+|---|---|---|
+| B3 | **Cerrado** | Conector Banxico SIE activado (gratuito, 20 consultas/día, `[centro_investigacion.banxico_sie]` en `config/local.toml`). Mesa › Macro: tasa objetivo 6.25 % (5-dic), bono M 10 años 9.28 % (promedio de nov) e INPC 147.026 (oct). Se refresca cada 24 h con el motor. |
+| B4 | **Cerrado** | Ocho textos fijos de la interfaz que seguían hablando del Reto (simulador, cuenta, portal, etapa, comisión, «Costos del Reto», Acelera Academy) pasan a la cartera real; mismo cambio en la demo. Los textos condicionados a `reto_activo` y los datos archivados se conservan. |
+| B6 | **Cerrado** | El exportador ya no deja la demo sin íconos al vaciar la carpeta: copia los rojos de `sitio/iconos`, escribe un manifest propio y publica `terminal/sw.js`. |
+| B7 | **Cerrado** | Service worker de la demo (red primero, copia de lo visitado). Comprobado: con el servidor apagado la demo vuelve a abrir (47 bloques, controlada por el SW). La terminal local no lo registra. |
+| B9 | **Cerrado** | `terminal/fundamentales_sec.py`: SEC XBRL `companyfacts` (gratis) → ingresos, márgenes, ROE, pasivo/capital, BPA diluido, flujo operativo y P/U en la Ficha. 17 emisoras descargadas; XOM (nuevo holding) y TSM (20-F) quedan SIN DATO con el motivo. 2 pruebas nuevas. |
+| Excel | **Cerrado** | El Excel de Gemini usaba `COVARIANCE.S` sin el prefijo interno `_xlfn.` (#¿NOMBRE? en LibreOffice y Excel). Se corrigieron 257 fórmulas en el XML sin tocar valores ni la gráfica (original en `*_original.xlsx`); Sharpe 3.1257, volatilidad 14.57 %. Reemplazado en Drive con el mismo enlace. |
+| Excel | **Cerrado** | Portafolio definitivo: la columna Re(P) de la comparación medía 3 y salía «###»; ahora 11. Mismos números (Re 4.08 %, RI 2.54 %, Sharpe 1.40). Reemplazado en Drive (versión 2, mismo enlace). |
+| B1 | Abierto | Cierres BMV completos: EODHD gratis da 20/día y Twelve Data BMV exige plan Pro (excluido por la regla de gratuidad). Decisión del usuario. |
+| B2 | Abierto | Calendario de resultados con hora antes/después de la apertura: no hay fuente gratuita que la confirme; sigue SIN DATO por diseño. |
+| B8 | Abierto | GEX y vela en vivo requieren mercado abierto (lunes 8-dic, 8:30 CDMX). |
+| B10 | Abierto | Tiempo real verdadero: solo de pago. |
+| ZIP | Abierto | El ZIP de Drive (95 MB) conserva las versiones anteriores de los dos Excel corregidos; los archivos sueltos ya están actualizados. |
+| Social preview | Usuario | Subir `docs/social-preview.png` en GitHub › Settings › General (ajuste de la cuenta). |
+
+Pruebas: Python 971 aprobadas antes de los cambios + 5 de Ficha y fundamentales; Node 56/56; demo estática sin faltantes ni errores.

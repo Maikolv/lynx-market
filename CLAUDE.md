@@ -51,6 +51,13 @@ Antes de leer archivos completos, busca el fragmento mínimo con
 `uv run python scripts/indice_contexto.py buscar "<tema>"` (ver `docs/token-budget.md`).
 El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, puerto 8765).
 
+## Estado comprobado: auditoría de pendientes (6-dic-2026, tarde)
+
+- Cerrados B3 (Banxico SIE activo: tasa objetivo, bono M 10 años, INPC), B4 (textos del Reto en la interfaz), B6/B7 (demo con
+  service worker y sus íconos rojos) y B9 (`terminal/fundamentales_sec.py`: SEC XBRL en la Ficha). Abiertos B1, B2, B8, B10.
+- Excel de Gemini con `_xlfn.` corregido y Re(P) del portafolio definitivo ensanchada; ambos reemplazados en Drive (mismo
+  enlace). El ZIP de Drive aún trae las versiones anteriores. Detalle: `docs/auditoria-20261205.md` §6.
+
 ## Estado comprobado: accesos locales en azul, red privada e impresión (6-dic-2026)
 
 - Accesos directos de la terminal local en **azul** (`web/static/iconos`, manifest «Lynx Local», `launcher/lynx-market-local.ico`);

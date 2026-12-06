@@ -4,6 +4,7 @@ Generado por `scripts/versiones.py` desde `docs/versiones.json`; no lo edite a m
 
 | Versión | Fecha | Commit | Cambios | Cifras de referencia |
 |---|---|---|---|---|
+| 115 | 6-dic-2026 | — | Auditoría de pendientes: macro de México, fundamentales de la SEC y demo sin conexión | — |
 | 114 | 6-dic-2026 | — | Accesos directos locales en azul y paquete de impresión | — |
 | 113 | 5-dic-2026 | — | Página de producto, banner del repositorio y Aprender y recursos en Ayuda | — |
 | 112 | 5-dic-2026 | — | Portada nueva de GitHub Pages, logo en accesos directos y auditoría general | — |
