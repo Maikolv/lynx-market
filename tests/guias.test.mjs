@@ -53,3 +53,14 @@ test('los recursos de backtesting viven en Datos y fuentes', () => {
   const panel = leer('web/index.html').match(/id="panel-universo"[\s\S]*?<\/section>/)[0];
   for (const f of ['laboratorio-reel-bots.zip', 'reel-bots-guia.md', 'reel-bots-demo.json']) assert.match(panel, new RegExp(f.replace('.', '\.')));
 });
+
+test('las fichas de Aprender y recursos se filtran por área, costo y texto', async () => {
+  const {filtrarFichas, COSTOS} = await import('../web/static/guias.mjs');
+  const fichas = JSON.parse(leer('config/aprendizaje.json')).certificaciones;
+  assert.equal(filtrarFichas(fichas).length, fichas.length);
+  const gratis = filtrarFichas(fichas, {costo: 'gratuita'});
+  assert.ok(gratis.length > 0 && gratis.every((f) => f.costo_categoria === 'gratuita'));
+  assert.ok(fichas.every((f) => COSTOS[f.costo_categoria]), 'cada categoría de costo tiene etiqueta');
+  const q = filtrarFichas(fichas, {area: 'Finanzas e inversión', texto: 'FINANC'});
+  assert.ok(q.every((f) => f.area === 'Finanzas e inversión'));
+});

@@ -304,4 +304,53 @@ export async function montarReferencias(doc) {
   } catch { cont.textContent = 'No se pudieron cargar las referencias.'; }
 }
 
-if (typeof document !== 'undefined') { montarGuias(document); montarReferencias(document); }
+// «Aprender y recursos» dentro de Ayuda (la pestaña se retiró el 28-oct): fichas de /api/aprendizaje.
+export const COSTOS = { gratuita: 'Gratuita', condicional: 'Gratis con condiciones', contenido_gratis_certificado_pago: 'Contenido gratis, certificado de pago', paga: 'De pago', pendiente: 'Costo por confirmar' };
+export function filtrarFichas(fichas, { area = '', costo = '', texto = '' } = {}) {
+  const q = texto.trim().toLowerCase();
+  return fichas.filter((f) => (!area || f.area === area) && (!costo || f.costo_categoria === costo)
+    && (!q || `${f.nombre} ${f.tipo} ${f.condiciones || ''}`.toLowerCase().includes(q)));
+}
+
+export async function montarAprendizaje(doc) {
+  const cont = doc.getElementById('aprender-lista');
+  if (!cont) return;
+  // Rutas internas relativas a esta carpeta: sirven igual en la terminal local y en la demo de GitHub Pages.
+  const ruta = (u) => /^\/static\//.test(u) ? new URL(u.replace(/^\/static\//, ''), import.meta.url).href
+    : /^\/\?/.test(u) ? new URL(`../${u.slice(1)}`, import.meta.url).href : u;
+  const el = (tag, props = {}, ...hijos) => { const n = doc.createElement(tag); Object.assign(n, props); n.append(...hijos); return n; };
+  const enlace = (u, t) => el('a', { href: ruta(u), rel: 'noopener noreferrer', target: u.startsWith('/') ? '_self' : '_blank' }, t);
+  try {
+    const d = await (await fetch('/api/aprendizaje', { cache: 'no-store' })).json();
+    const fichas = d.certificaciones || [];
+    const opciones = (xs, todas) => [el('option', { value: '' }, todas), ...xs.map(([v, t]) => el('option', { value: v }, t))];
+    const area = el('select', { 'aria-label': 'Área' }, ...opciones([...new Set(fichas.map((f) => f.area))].sort().map((a) => [a, a]), 'Todas las áreas'));
+    const costo = el('select', { 'aria-label': 'Costo' }, ...opciones(Object.entries(COSTOS), 'Cualquier costo'));
+    const texto = el('input', { type: 'search', placeholder: 'Buscar curso o certificación', 'aria-label': 'Buscar fichas' });
+    const cuenta = el('p', { className: 'suave' });
+    const lista = el('ul', { className: 'referencias__lista' });
+    const pintar = () => {
+      const xs = filtrarFichas(fichas, { area: area.value, costo: costo.value, texto: texto.value });
+      cuenta.textContent = `${xs.length} de ${fichas.length} fichas`;
+      lista.replaceChildren(...xs.map((f) => el('li', {}, f.url ? enlace(f.url, f.nombre) : el('strong', {}, f.nombre),
+        ` — ${f.area} · ${f.tipo} · ${COSTOS[f.costo_categoria] || f.costo_categoria}`,
+        el('span', { className: 'suave' }, ` ${f.precio_texto || ''}${f.condiciones ? `. ${f.condiciones}` : ''}`))));
+    };
+    [area, costo].forEach((x) => x.addEventListener('change', pintar));
+    texto.addEventListener('input', pintar);
+    pintar();
+    cont.replaceChildren(
+      el('p', { className: 'ayuda' }, d.aviso || ''),
+      el('details', { className: 'referencias__grupo', open: true }, el('summary', {}, `Cursos y certificaciones (${fichas.length})`),
+        el('div', { className: 'aprender__filtros' }, area, costo, texto), cuenta, lista),
+      el('details', { className: 'referencias__grupo' }, el('summary', {}, `Documentos y prácticas (${(d.documentos || []).length})`),
+        el('ul', { className: 'referencias__lista' }, ...(d.documentos || []).map((x) => el('li', {}, enlace(x.url, x.titulo), el('span', { className: 'suave' }, ` ${x.detalle || ''}`))))),
+      el('details', { className: 'referencias__grupo' }, el('summary', {}, `Indicadores explicados (${(d.indicadores || []).length})`),
+        el('dl', { className: 'glosario' }, ...(d.indicadores || []).flatMap((x) => [el('dt', {}, x.titulo), el('dd', {}, `${x.formula} ${x.interpretacion || ''}`)]))),
+      el('details', { className: 'referencias__grupo' }, el('summary', {}, `Cursos de microestructura y flujo de órdenes (${(d.cursos || []).length})`),
+        el('ul', { className: 'referencias__lista' }, ...(d.cursos || []).map((x) => el('li', {}, x.url ? enlace(x.url, x.titulo) : el('strong', {}, x.titulo),
+          ` — ${x.autor || ''}`, el('span', { className: 'suave' }, (x.conceptos || []).length ? ` ${x.conceptos.join(', ')}` : ''))))));
+  } catch { cont.textContent = 'No se pudieron cargar las fichas de aprendizaje.'; }
+}
+
+if (typeof document !== 'undefined') { montarGuias(document); montarReferencias(document); montarAprendizaje(document); }

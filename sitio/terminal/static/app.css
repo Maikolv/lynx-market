@@ -598,3 +598,6 @@ tbody tr:hover td { background: var(--superficie-2); }
 }
 .apariencia-pregunta input { flex: 1; }
 label.casilla[hidden] { display: none; }
+
+.aprender__filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.aprender__filtros input { flex: 1 1 220px; }
