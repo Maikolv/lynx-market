@@ -2,6 +2,19 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 6-dic-2026 — Accesos directos de la terminal local en azul y paquete de impresión
+
+- **Accesos directos**: `scripts/iconos_pwa.cjs` genera dos colores del mismo logo: azul para la terminal local (manifest
+  «Lynx Market (local)» / «Lynx Local», `web/static/iconos`, `launcher/lynx-market-local.ico`, acceso del Escritorio y
+  arranque automático) y rojo para GitHub Pages (portada y demo). El exportador ya no copia `iconos` ni `manifest.json  a la demo, para que conserve el rojo.
+- **Red privada**: Tailscale Serve publica la terminal solo en la tailnet del usuario
+  (`https://<equipo>.<tailnet>.ts.net`); el servidor sigue escuchando en 127.0.0.1 y `	erminal/seguridad.py` exige el
+  host autorizado y la identidad de Tailscale. Comprobado: página 200 y `/api/estado` 200.
+- **Impresión**: `entregables/impresion/` (local, no versionado) con guion, informe, portafolio definitivo, revisión de
+  Gemini, portafolio óptimo de Gemini, hoja de accesos con QR y constancias; juego combinado para la maestra (29 págs.).
+- **Hallazgo**: el Excel de Gemini usa COVARIANCE.S sin el prefijo interno `_xlfn.`; LibreOffice muestra #¿NOMBRE?. La
+  copia de impresión lo corrige (Sharpe 3.1257, volatilidad 14.57 %); el archivo de Gemini en Drive no se tocó.
+- Pruebas: Node 56/56.
 ## 5-dic-2026 (tarde) — Página de producto, banner del repositorio y Aprender y recursos en Ayuda
 
 - **Pages**: portada rediseñada como producto (vidrio, ventana 3D, animaciones al desplazar, bento, planes, niveles de

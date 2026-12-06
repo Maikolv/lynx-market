@@ -167,6 +167,8 @@ ${r.request().postData() || ""}`, r.status() === 200 ? t : JSON.stringify({ __es
   const copiar = (origen, destino) => {
     for (const e of fs.readdirSync(origen, { withFileTypes: true })) {
       const o = path.join(origen, e.name), d = path.join(destino, e.name);
+      // Accesos directos: la demo conserva su logo rojo (sitio/terminal/static); la terminal local usa el azul.
+      if (origen === path.join(RAIZ, "web", "static") && (e.name === "iconos" || e.name === "manifest.json")) continue;
       if (e.isDirectory()) { fs.mkdirSync(d, { recursive: true }); copiar(o, d); continue; }
       if (/\.(js|mjs|css|json|html)$/.test(e.name)) {
         const t = fs.readFileSync(o, "utf8");

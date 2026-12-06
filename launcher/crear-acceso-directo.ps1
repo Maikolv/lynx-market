@@ -3,7 +3,7 @@
 # lo compila. El iniciador enciende la terminal si no responde y abre http://127.0.0.1:8765 en el navegador.
 $repo = Split-Path -Parent $PSScriptRoot
 $exe = Join-Path $PSScriptRoot 'LynxMarket.exe'
-$icono = Join-Path $PSScriptRoot 'lynx-market.ico'
+$icono = Join-Path $PSScriptRoot 'lynx-market-local.ico'
 if (-not (Test-Path -LiteralPath $exe)) { & (Join-Path $PSScriptRoot 'compilar.ps1') | Out-Null }
 $desktop = [Environment]::GetFolderPath('Desktop')
 $shortcutPath = Join-Path $desktop 'Lynx Market.lnk'
@@ -15,3 +15,4 @@ $shortcut.Description = 'Abre Lynx Market e inicia el servicio local si hace fal
 $shortcut.IconLocation = "$icono,0"
 $shortcut.Save()
 Write-Output $shortcutPath
+

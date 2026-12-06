@@ -2,6 +2,14 @@
   "preambulo": "# Changelog\r\n\r\nFormato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.\r\n\r\n",
   "versiones": [
     {
+      "version": "114",
+      "fecha": "6-dic-2026",
+      "titulo": "Accesos directos locales en azul y paquete de impresión",
+      "commit": null,
+      "cifras": {},
+      "texto": "## 6-dic-2026 — Accesos directos de la terminal local en azul y paquete de impresión\n\n- **Accesos directos**: `scripts/iconos_pwa.cjs` genera dos colores del mismo logo: azul para la terminal local (manifest\n  «Lynx Market (local)» / «Lynx Local», `web/static/iconos`, `launcher/lynx-market-local.ico`, acceso del Escritorio y\n  arranque automático) y rojo para GitHub Pages (portada y demo). El exportador ya no copia `iconos` ni `manifest.json  a la demo, para que conserve el rojo.\n- **Red privada**: Tailscale Serve publica la terminal solo en la tailnet del usuario\n  (`https://<equipo>.<tailnet>.ts.net`); el servidor sigue escuchando en 127.0.0.1 y `\terminal/seguridad.py` exige el\n  host autorizado y la identidad de Tailscale. Comprobado: página 200 y `/api/estado` 200.\n- **Impresión**: `entregables/impresion/` (local, no versionado) con guion, informe, portafolio definitivo, revisión de\n  Gemini, portafolio óptimo de Gemini, hoja de accesos con QR y constancias; juego combinado para la maestra (29 págs.).\n- **Hallazgo**: el Excel de Gemini usa COVARIANCE.S sin el prefijo interno `_xlfn.`; LibreOffice muestra #¿NOMBRE?. La\n  copia de impresión lo corrige (Sharpe 3.1257, volatilidad 14.57 %); el archivo de Gemini en Drive no se tocó.\n- Pruebas: Node 56/56.\n"
+    },
+    {
       "version": "113",
       "fecha": "5-dic-2026",
       "titulo": "Página de producto, banner del repositorio y Aprender y recursos en Ayuda",

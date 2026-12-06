@@ -1,44 +1,38 @@
 {
- "name": "Lynx Market",
- "short_name": "Lynx Market",
- "description": "Terminal de análisis de portafolios: Markowitz, riesgo y estación de mercado. Solo informa y simula.",
- "lang": "es-MX",
- "dir": "ltr",
- "start_url": "../",
- "scope": "../",
- "display": "standalone",
- "background_color": "#0e1014",
- "theme_color": "#d94848",
- "icons": [
-  {
-   "src": "iconos/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "iconos/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "iconos/icon-maskable-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "maskable"
-  },
-  {
-   "src": "iconos/icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  },
-  {
-   "src": "favicon.svg",
-   "sizes": "any",
-   "type": "image/svg+xml",
-   "purpose": "any"
-  }
- ]
+    "name":  "Lynx Market (local)",
+    "short_name":  "Lynx Local",
+    "description":  "Terminal de análisis de portafolios: Markowitz, riesgo y estación de mercado. Solo informa y simula.",
+    "lang":  "es-MX",
+    "dir":  "ltr",
+    "start_url":  "../",
+    "scope":  "../",
+    "display":  "standalone",
+    "background_color":  "#0e1014",
+    "theme_color":  "#2f6fe0",
+    "icons":  [
+                  {
+                      "src":  "iconos/icon-192.png",
+                      "sizes":  "192x192",
+                      "type":  "image/png",
+                      "purpose":  "any"
+                  },
+                  {
+                      "src":  "iconos/icon-512.png",
+                      "sizes":  "512x512",
+                      "type":  "image/png",
+                      "purpose":  "any"
+                  },
+                  {
+                      "src":  "iconos/icon-maskable-192.png",
+                      "sizes":  "192x192",
+                      "type":  "image/png",
+                      "purpose":  "maskable"
+                  },
+                  {
+                      "src":  "iconos/icon-maskable-512.png",
+                      "sizes":  "512x512",
+                      "type":  "image/png",
+                      "purpose":  "maskable"
+                  }
+              ]
 }

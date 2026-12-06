@@ -1,4 +1,4 @@
-param([switch]$Quitar)
+﻿param([switch]$Quitar)
 $ErrorActionPreference = 'Stop'
 # Registra (o con -Quitar, elimina) el acceso «Lynx Market (arranque)» en la carpeta Inicio del usuario, que
 # Windows ejecuta al iniciar sesión. Sin permisos de administrador. Ver scripts\arranque-automatico.ps1.
@@ -17,7 +17,8 @@ $acceso.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\
 $acceso.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$script`""
 $acceso.WorkingDirectory = $repo
 $acceso.WindowStyle = 7  # minimizada
-$acceso.IconLocation = (Join-Path $repo 'launcher\lynx-market.ico') + ',0'
+$acceso.IconLocation = (Join-Path $repo 'launcher\lynx-market-local.ico') + ',0'
 $acceso.Description = 'Enciende Lynx Market (solo en esta PC) al iniciar sesion.'
 $acceso.Save()
 Write-Output "Arranque automatico registrado: $lnk"
+

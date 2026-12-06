@@ -51,6 +51,14 @@ Antes de leer archivos completos, busca el fragmento mínimo con
 `uv run python scripts/indice_contexto.py buscar "<tema>"` (ver `docs/token-budget.md`).
 El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, puerto 8765).
 
+## Estado comprobado: accesos locales en azul, red privada e impresión (6-dic-2026)
+
+- Accesos directos de la terminal local en **azul** (`web/static/iconos`, manifest «Lynx Local», `launcher/lynx-market-local.ico`);
+  GitHub Pages queda en **rojo**. `exportar_estatico.cjs` no copia `iconos` ni `manifest.json` a la demo.
+- Tailscale Serve: `https://bq1vk73.tail8f1744.ts.net` (solo la tailnet del usuario) → 127.0.0.1:8765; el servidor sigue en loopback.
+- Paquete de impresión en `entregables/impresion/` (no versionado). El Excel de Gemini trae COVARIANCE.S sin `_xlfn.`
+  (#¿NOMBRE? en LibreOffice); solo la copia de impresión se corrigió.
+
 ## Estado comprobado: portada de Pages y logo en accesos directos (5-dic-2026)
 
 - Portada nueva en `sitio/index.html` (galería de 28 capturas con filtros). Íconos: `node scripts/iconos_pwa.cjs`
