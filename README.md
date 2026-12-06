@@ -1,4 +1,21 @@
-# Lynx Market
+<p align="center"><a href="https://maikolv.github.io/lynx-market/"><img src="docs/banner.png" alt="Lynx Market: terminal de análisis de portafolios" width="100%"></a></p>
+
+<h1 align="center">Lynx Market</h1>
+
+<p align="center">
+  <a href="https://maikolv.github.io/lynx-market/"><b>Página del proyecto</b></a> ·
+  <a href="https://maikolv.github.io/lynx-market/terminal/"><b>Demo en línea</b></a> ·
+  <a href="docs/ruta-de-inicio.md">Guía de inicio</a> ·
+  <a href="https://codespaces.new/Maikolv/lynx-market?quickstart=1">Codespaces</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Maikolv/lynx-market/actions/workflows/pruebas.yml"><img src="https://github.com/Maikolv/lynx-market/actions/workflows/pruebas.yml/badge.svg" alt="Pruebas"></a>
+  <a href="https://github.com/Maikolv/lynx-market/actions/workflows/pages.yml"><img src="https://github.com/Maikolv/lynx-market/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages"></a>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/FastAPI-SQLite-009688?logo=fastapi&logoColor=white" alt="FastAPI y SQLite">
+  <img src="https://img.shields.io/badge/datos-solo%20gratuitos-d94848" alt="Solo proveedores gratuitos">
+</p>
 
 Terminal local de análisis de portafolios: compara propuestas de inversión contra la cartera real, mide el riesgo, optimiza con Markowitz y muestra una estación de mercado. Nació para el **Reto Actinver 2026** y sigue como herramienta de largo plazo e intradía. Declara su incertidumbre en lugar de prometer certeza.
 

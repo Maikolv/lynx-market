@@ -2,6 +2,14 @@
   "preambulo": "# Changelog\r\n\r\nFormato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.\r\n\r\n",
   "versiones": [
     {
+      "version": "113",
+      "fecha": "5-dic-2026",
+      "titulo": "Página de producto, banner del repositorio y Aprender y recursos en Ayuda",
+      "commit": null,
+      "cifras": {},
+      "texto": "## 5-dic-2026 (tarde) — Página de producto, banner del repositorio y Aprender y recursos en Ayuda\n\n- **Pages**: portada rediseñada como producto (vidrio, ventana 3D, animaciones al desplazar, bento, planes, niveles de\n  proveedores con código, preguntas frecuentes); respeta «reducir movimiento» y funciona sin JavaScript.\n- **Banner**: `scripts/banner.cjs` genera `docs/banner.png` (README) y `docs/social-preview.png` (Open Graph).\n- **Ayuda**: «Aprender y recursos» vuelve con 92 fichas filtrables, documentos, indicadores y cursos (local y demo).\n- Auditoría actualizada en `docs/auditoria-20261205.md` (sección 5)."
+    },
+    {
       "version": "112",
       "fecha": "5-dic-2026",
       "titulo": "Portada nueva de GitHub Pages, logo en accesos directos y auditoría general",

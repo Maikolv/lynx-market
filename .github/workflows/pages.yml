@@ -31,7 +31,7 @@ jobs:
           cp -r sitio/iconos _sitio/iconos
           cp -r sitio/terminal _sitio/terminal
           mkdir -p _sitio/docs && cp -r docs/reporte-ejecutivo docs/video docs/capturas _sitio/docs/
-          cp web/static/favicon.svg _sitio/
+          cp web/static/favicon.svg docs/social-preview.png docs/banner.png _sitio/
           cp docs/capturas/*.png _sitio/capturas/
           touch _sitio/.nojekyll
       - uses: actions/configure-pages@v5

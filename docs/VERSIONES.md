@@ -4,6 +4,7 @@ Generado por `scripts/versiones.py` desde `docs/versiones.json`; no lo edite a m
 
 | Versión | Fecha | Commit | Cambios | Cifras de referencia |
 |---|---|---|---|---|
+| 113 | 5-dic-2026 | — | Página de producto, banner del repositorio y Aprender y recursos en Ayuda | — |
 | 112 | 5-dic-2026 | — | Portada nueva de GitHub Pages, logo en accesos directos y auditoría general | — |
 | 111 | 2-dic-2026 | — | Plantilla oficial del portafolio, revisión de Gemini y versión definitiva | — |
 | 110 | 29-nov-2026 | — | Voces regrabadas con el nombre Lynx Market | — |

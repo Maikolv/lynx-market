@@ -110,3 +110,26 @@ EODHD All World.
 Fuentes de precios y planes: [Finnhub](https://finnhub.io/pricing), [FMP](https://site.financialmodelingprep.com/api/pricing-md),
 [Massive (apicostcalc)](https://apicostcalc.com/blog/polygon-massive-rebrand-api-pricing.html),
 [EODHD](https://eodhd.com/pricing), [EODHD planes](https://eodhd.com/help/plans), y `docs/prompt-codex-proveedores-20261101.md`.
+
+## 5. Segunda pasada (5-dic-2026, tarde)
+
+Aplicado:
+- **«Aprender y recursos» en Ayuda** (B5 cerrado): 92 fichas con filtros por área, costo y búsqueda, 11 documentos,
+  4 indicadores y 35 cursos; en la terminal local y en la demo (respuesta grabada de `/api/aprendizaje`). Prueba Node nueva.
+- **Página de GitHub Pages como producto**: barra de vidrio que se oculta al bajar, héroe con ventana 3D, línea que se
+  dibuja, tarjetas flotantes, cinta de capacidades, cifras que cuentan, cuadrícula *bento* con brillo que sigue al cursor,
+  pasos, galería con filtros y visor, planes (Demo, Local, Codespaces; todos $0), niveles de proveedores (S/A/B/C) con
+  ejemplos de código en pestañas (iniciar, `.env` con nombres de variables, API local) y botón Copiar, instalación como
+  app, preguntas frecuentes y cierre. Transición de tema con *View Transitions*; animaciones apagadas con
+  «reducir movimiento»; el contenido se ve aunque no haya JavaScript.
+- **Banner del repositorio**: `node scripts/banner.cjs` → `docs/banner.png` (README) y `docs/social-preview.png`
+  (vista previa al compartir la página). README con banner, enlaces y distintivos de pruebas y Pages.
+
+Comprobado: enlaces internos 200, 375 px sin desplazamiento horizontal, modo claro y oscuro, pestañas de código y
+visor de capturas. Demo: 0 faltantes y 0 errores.
+
+Pendiente del usuario:
+- **Vista previa en GitHub**: subir `docs/social-preview.png` en Settings › General › Social preview (no hay API para hacerlo).
+- **NQ Academy**: no se encontró un sitio oficial con ese nombre (solo cursos de NQ con nombres parecidos). El diseño
+  siguió patrones de sitios profesionales de datos y trading (planes, niveles de API, documentación con código, tema
+  oscuro). Con el enlace exacto se puede ajustar.

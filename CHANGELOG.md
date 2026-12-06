@@ -2,7 +2,13 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
-## 5-dic-2026 — Portada nueva de GitHub Pages, logo en accesos directos y auditoría general
+## 5-dic-2026 (tarde) — Página de producto, banner del repositorio y Aprender y recursos en Ayuda
+
+- **Pages**: portada rediseñada como producto (vidrio, ventana 3D, animaciones al desplazar, bento, planes, niveles de
+  proveedores con código, preguntas frecuentes); respeta «reducir movimiento» y funciona sin JavaScript.
+- **Banner**: `scripts/banner.cjs` genera `docs/banner.png` (README) y `docs/social-preview.png` (Open Graph).
+- **Ayuda**: «Aprender y recursos» vuelve con 92 fichas filtrables, documentos, indicadores y cursos (local y demo).
+- Auditoría actualizada en `docs/auditoria-20261205.md` (sección 5).## 5-dic-2026 — Portada nueva de GitHub Pages, logo en accesos directos y auditoría general
 
 - **Portada** (`sitio/index.html`): rediseño completo con barra fija, héroe, cifras, funciones, galería de las 28
   capturas con filtros y visor, «Llévala como app», formas de correrla, Open Graph y modo claro/oscuro. 0 enlaces
