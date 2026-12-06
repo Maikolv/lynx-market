@@ -55,7 +55,7 @@ El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, pue
 
 - Accesos directos de la terminal local en **azul** (`web/static/iconos`, manifest «Lynx Local», `launcher/lynx-market-local.ico`);
   GitHub Pages queda en **rojo**. `exportar_estatico.cjs` no copia `iconos` ni `manifest.json` a la demo.
-- Tailscale Serve: `https://bq1vk73.tail8f1744.ts.net` (solo la tailnet del usuario) → 127.0.0.1:8765; el servidor sigue en loopback.
+- Tailscale Serve: `https://<equipo>.<tailnet>.ts.net` (solo la tailnet del usuario; nombre exacto con `tailscale serve status`) → 127.0.0.1:8765; el servidor sigue en loopback.
 - Paquete de impresión en `entregables/impresion/` (no versionado). El Excel de Gemini trae COVARIANCE.S sin `_xlfn.`
   (#¿NOMBRE? en LibreOffice); solo la copia de impresión se corrigió.
 
