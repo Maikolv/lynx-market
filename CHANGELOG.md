@@ -2,6 +2,11 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 6-dic-2026 (noche) — Auditoría de cierre y entregables de Drive sincronizados
+
+- ZIP de entrega reconstruido con los cuatro Excel corregidos y reemplazado en Drive (mismo enlace, SHA-256 verificado en el navegador).
+- Revisión de Gemini y plantilla oficial regeneradas reemplazadas en Drive; todos los entregables coinciden en tamaño con la copia local.
+- Auditoría de cierre en `docs/auditoria-20261205.md` §7: enlaces públicos 200, API local 200, sin secretos versionados; pruebas: Python 974 sin fallas (pytest código 0).
 ## 6-dic-2026 (tarde) — Auditoría de pendientes: macro de México, fundamentales de la SEC y demo sin conexión
 
 - **Macro de México (B3)**: conector Banxico SIE activado; tasa objetivo, bono M a 10 años e INPC en Mesa › Macro.

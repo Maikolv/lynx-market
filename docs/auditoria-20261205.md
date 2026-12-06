@@ -153,3 +153,29 @@ Pendiente del usuario:
 | Social preview | Usuario | Subir `docs/social-preview.png` en GitHub › Settings › General (ajuste de la cuenta). |
 
 Pruebas: Python 971 aprobadas antes de los cambios + 5 de Ficha y fundamentales; Node 56/56; demo estática sin faltantes ni errores.
+
+## 7. Auditoría de cierre (6-dic-2026, noche)
+
+**Entregables en Drive** (tamaño comparado con la copia local; mismo enlace de siempre):
+
+| Archivo | Drive | Local | Estado |
+|---|---|---|---|
+| ZIP de entrega | 99,535,154 | 99,535,154 (SHA-256 2ba5706a…) | Reconstruido con los 4 Excel corregidos; 25 entradas, `testzip` sin errores |
+| Excel de Gemini | 78,683 | 78,683 | `_xlfn.` en 257 fórmulas; sin #¿NOMBRE? |
+| Portafolio definitivo | 65,668 | 65,668 | Re(P) visible |
+| Revisión de Gemini | 19,541 | 19,541 | Versión 2 |
+| Plantilla oficial | 13,578 | 13,578 | Versión 2 |
+| Informe PDF / Guion PDF | 1,567,042 / 181,602 | iguales | Sin cambios |
+| Propuesta Markowitz, código y CSV de Gemini | 193,768 / 56,429 / 41,712 | iguales al ZIP | Sin cambios |
+| Videos horizontal y TikTok | 48,316,264 / 45,661,860 | iguales al ZIP | Sin cambios |
+
+**Público**: página, demo, `sw.js`, banner, vista previa social, repositorio y YouTube responden 200. Demo estática: 0 faltantes, 0 errores.
+**Terminal local**: estado, cartera, propuestas, plan de acción, riesgo, universo, aprendizaje, portafolios, macro, ficha y backtests responden 200.
+**Seguridad**: ningún `.env`, `local.toml` ni `equipo.json` versionado; patrones de claves solo en el escáner y sus pruebas.
+**Pruebas**: Python 974 sin fallas (pytest código 0); Node 56/56.
+
+**Hallazgo que decide el usuario**: la carpeta de Drive y el ZIP están compartidos como «cualquier persona con el enlace puede
+**editar**». Durante la presentación cualquiera con el enlace podría modificar o borrar archivos. Recomendado: «lector».
+
+**Fuera de alcance sin decisión o sin mercado**: B1 (BMV completa, de pago), B2 (hora de resultados sin fuente gratuita),
+B8 (requiere mercado abierto), B10 (tiempo real, de pago) y la vista previa social (ajuste de la cuenta de GitHub).

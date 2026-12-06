@@ -2,6 +2,14 @@
   "preambulo": "# Changelog\r\n\r\nFormato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.\r\n\r\n",
   "versiones": [
     {
+      "version": "116",
+      "fecha": "6-dic-2026",
+      "titulo": "Auditoría de cierre y entregables de Drive sincronizados",
+      "commit": null,
+      "cifras": {},
+      "texto": "## 6-dic-2026 (noche) — Auditoría de cierre y entregables de Drive sincronizados\n\n- ZIP de entrega reconstruido con los cuatro Excel corregidos y reemplazado en Drive (mismo enlace, SHA-256 verificado en el navegador).\n- Revisión de Gemini y plantilla oficial regeneradas reemplazadas en Drive; todos los entregables coinciden en tamaño con la copia local.\n- Auditoría de cierre en `docs/auditoria-20261205.md` §7: enlaces públicos 200, API local 200, sin secretos versionados; pruebas: Python 974 sin fallas (pytest código 0).\n"
+    },
+    {
       "version": "115",
       "fecha": "6-dic-2026",
       "titulo": "Auditoría de pendientes: macro de México, fundamentales de la SEC y demo sin conexión",
