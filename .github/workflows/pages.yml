@@ -27,7 +27,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p _sitio/capturas
-          cp sitio/*.html _sitio/
+          cp sitio/*.html sitio/manifest.json _sitio/
+          cp -r sitio/iconos _sitio/iconos
           cp -r sitio/terminal _sitio/terminal
           mkdir -p _sitio/docs && cp -r docs/reporte-ejecutivo docs/video docs/capturas _sitio/docs/
           cp web/static/favicon.svg _sitio/

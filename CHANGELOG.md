@@ -2,7 +2,17 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
-## 2-dic-2026 — Plantilla oficial del portafolio, revisión de Gemini y versión definitiva
+## 5-dic-2026 — Portada nueva de GitHub Pages, logo en accesos directos y auditoría general
+
+- **Portada** (`sitio/index.html`): rediseño completo con barra fija, héroe, cifras, funciones, galería de las 28
+  capturas con filtros y visor, «Llévala como app», formas de correrla, Open Graph y modo claro/oscuro. 0 enlaces
+  internos rotos y sin desplazamiento horizontal a 375 px.
+- **Logo en accesos directos**: `scripts/iconos_pwa.cjs` genera PNG 32/180/192/512, versiones *maskable* y
+  `favicon.ico`; `manifest.json` y `apple-touch-icon` en portada, estación, demo y terminal local. `pages.yml` los publica.
+- **Demo**: `auditar_estatico.cjs` sin faltantes ni errores en las 23 secciones, Mesa y Oficina.
+- **Textos**: el plan y el bot ya no dicen «al cierre del Reto» con el Reto apagado (el horizonte es el del perfil).
+- **Auditoría** (`docs/auditoria-20261205.md`): estado de Pages, cambios a conservar, mejoras y tier list de proveedores.
+- `.claude/launch.json`: `pages-local` (copia de Pages en el puerto 8770) para revisar antes de publicar.## 2-dic-2026 — Plantilla oficial del portafolio, revisión de Gemini y versión definitiva
 
 - **Plantilla oficial:** la del equipo (10 emisoras, cierres mensuales de Investing.com) con el diseño rojo, blanco y gris;
   contenido sin cambios. Precios verificados contra Investing.com (`scripts/plantilla_oficial.py`).

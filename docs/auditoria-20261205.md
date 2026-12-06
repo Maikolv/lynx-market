@@ -1,0 +1,112 @@
+# Auditoría general — 5-dic-2026
+
+Alcance: página de GitHub Pages (portada y demo), accesos directos con el logo, lo que conviene conservar de versiones
+anteriores, mejoras para la terminal y proveedores de API para cerrar las brechas. Nada de esto cambia los límites
+duros del mandato: sin órdenes ni dinero real, solo `127.0.0.1`, datos por vía legal y solo proveedores gratuitos
+mientras el usuario no apruebe un pago.
+
+## 1. GitHub Pages: estado comprobado
+
+| Prueba | Resultado |
+|---|---|
+| `node scripts/auditar_estatico.cjs` sobre las 23 secciones, Mesa y Oficina | 0 consultas sin respuesta, 0 errores de consola, 0 cajas de error |
+| Enlaces internos de la portada nueva (copia local idéntica a Pages) | todos 200 |
+| Ancho a 375 px (celular) | sin desplazamiento horizontal |
+| Modo claro y oscuro | ambos correctos; botón para cambiar y respeta el del sistema |
+| Manifiesto e íconos en portada, demo y terminal local | 200; `start_url` correcto en las tres (`./`, `/lynx-market/terminal/`, `/`) |
+| Pruebas Node | 55/55 |
+
+Lo que la demo **no puede** hacer, por diseño (requiere servidor y claves, y así lo dice la portada): descargar datos
+reales, importar archivos, bajar el Excel, Telegram y calcular con especificaciones distintas de las precalculadas.
+No es un faltante: publicarlo exigiría exponer claves o la terminal fuera de la PC.
+
+### Cambios aplicados
+
+- **Portada rediseñada** (`sitio/index.html`): barra fija con logo, héroe con llamada a la demo, cifras, ocho funciones,
+  galería de las 28 capturas con filtros por grupo, visor ampliado y enlace directo a cada sección de la demo,
+  sección «Llévala como app», tres formas de correrla, metadatos Open Graph para compartir el enlace y aviso legal.
+- **Logo en accesos directos** (`scripts/iconos_pwa.cjs`): PNG 32/180/192/512, versión *maskable* (Android recorta sin
+  cortar el trazo), `favicon.ico`, `apple-touch-icon` y `manifest.json` en la portada, la estación, la demo y la terminal
+  local (index, 404, Mesa, Oficina, Cuaderno y Laboratorio). Celular: «Agregar a pantalla principal»; PC: «Instalar
+  Lynx Market» en Chrome o Edge; Windows local: `launcher\crear-acceso-directo.ps1` (ya usaba `lynx-market.ico`).
+- `pages.yml` publica ahora `manifest.json` e `iconos/`. `.claude/launch.json` suma `pages-local` (copia de Pages en
+  `data/_pages_local`, puerto 8770) para revisar antes de publicar.
+
+## 2. Auditoría A — cambios de versiones anteriores que conviene conservar
+
+Solo lo que ayuda al proyecto; lo retirado a propósito y sin valor se queda fuera.
+
+| # | Qué | Desde | Estado | Recomendación |
+|---|---|---|---|---|
+| A1 | Regla «ningún modelo con ventaja no demostrada» (1/N, Holm, holdout) | oct | vigente | **Conservar siempre**: es la base de credibilidad de la terminal y del informe |
+| A2 | «Datos y fuentes»: proveedor, retraso y vigencia; nunca precio vencido como vigente | 29-oct | vigente | Conservar; es límite duro |
+| A3 | Costos: `terminal/costos.py` exige aprobación de cualquier cobro | 1-nov | vigente | Conservar; protege la regla de solo gratuitos |
+| A4 | Motor en proceso aparte de prioridad baja (plan 79 s → 3–4 s) | 10-nov | vigente | Conservar |
+| A5 | Portafolio principal y escenario real sin reglas del Reto | 14-nov | vigente | Conservar; los datos del Reto siguen archivados (`data/archivo/`) |
+| A6 | Demo que guarda en el navegador (portafolios, principal, bitácora, listas) | 27-nov | vigente | Conservar; pasó la auditoría de hoy |
+| A7 | Identidad negro/gris/rojo con contraste medido (`DESIGN.md`) y un solo logo | 1-nov | vigente | Conservar; la portada nueva usa el mismo rojo |
+| A8 | Respaldo de 5 copias y archivo íntegro del Reto | 10/17-nov | vigente | Conservar |
+| A9 | «Aprender y recursos» (92 fichas, `/api/aprendizaje`) | retirada 28-oct | datos conservados | **Recuperar como enlace dentro de Ayuda** (no como pestaña): material útil para la exposición y para usuarios nuevos, sin volver a cargar la navegación |
+| A10 | Cripto (Bitso por ccxt) | retirada 1-nov | conector apagado | Mantener apagado; no aporta al objetivo de largo plazo ni al concurso |
+| A11 | Laboratorio de alfa, Quantower, futuros-lab, documentos de trabajo | retirados 1-nov | fuera de la interfaz | No recuperar: eran ruido o dependían de software externo |
+| A12 | Textos «al cierre del Reto» en pronóstico y etapas | pendiente 14-nov | sin cambiar | **Actualizar**: el Reto terminó; deben decir «horizonte elegido» |
+| A13 | Aviso de terminal apagada (worker de Cloudflare) | 10-nov | sin desplegar | Desplegar cuando el usuario haga `npx wrangler login` (gratis) |
+| A14 | Excel de Markowitz rediseñado | 1-nov | revisión visual pendiente | Revisar en un Excel activado (el de esta PC tiene error de activación) |
+
+## 3. Auditoría B — mejoras para la terminal (mayor impacto primero)
+
+| # | Mejora | Impacto | Esfuerzo | Costo |
+|---|---|---|---|---|
+| B1 | **Cierres BMV completos**: hoy EODHD gratis da 20 consultas/día y ~27 emisoras quedan sin el cierre del día | Alto (plan y riesgo usan cierres viejos) | Bajo | Gratis con Twelve Data si incluye BMV (verificar); si no, EODHD de pago |
+| B2 | **Calendario de resultados** (fecha, hora, BPA estimado y reportado): Mesa › Calendario sigue bloqueado | Alto | Medio | Gratis: SEC 8-K Item 2.02 + Alpha Vantage o FMP |
+| B3 | **Macro de México**: tasa objetivo Banxico, INPC y bono M 10 años | Medio | Bajo | Gratis: Banxico SIE e INEGI (confirmar códigos de serie) |
+| B4 | Textos del Reto en módulos internos (A12) | Medio (coherencia) | Bajo | — |
+| B5 | Recuperar «Aprender y recursos» como enlace en Ayuda (A9) | Medio | Bajo | — |
+| B6 | Demo: regenerar con `npm run estatico` cuando cambie la interfaz, para que la exportación incluya los íconos sin parche manual | Medio | Bajo | — |
+| B7 | Service worker para abrir la demo sin conexión (caché de la interfaz) | Bajo-medio | Medio | — |
+| B8 | GEX y vela en vivo comprobados con mercado abierto | Medio | Bajo (una sesión) | Gratis (Alpaca) |
+| B9 | Fundamentales estructurados (balances, márgenes, múltiplos) para la Ficha | Medio | Medio | Gratis: SEC XBRL `companyfacts`; o FMP |
+| B10 | Tiempo real verdadero (brecha D-16) | Alto para intradía | Medio | **Solo de pago**: requiere decisión del usuario |
+
+## 4. Tier list de proveedores de API
+
+Criterio: qué brecha cierra, calidad del dato, costo y si encaja con la regla de solo gratuitos. Precios de páginas
+de terceros a dic-2026: **verificar en la página oficial antes de contratar** (decisión del usuario).
+
+**S — usar ya (gratis, oficial, cierra brechas):**
+- **SEC EDGAR** (sin clave): 8-K Item 2.02 para fechas de resultados y XBRL `companyfacts` para fundamentales (B2, B9).
+- **Banxico SIE** (token ya configurado): tasa objetivo, CETES, bono M (B3).
+- **FRED** (clave ya configurada): curva de EE. UU., DGS30 y macro.
+- **INEGI API de indicadores** (token gratuito nuevo): INPC (B3).
+
+**A — gratis con límites, muy útiles:**
+- **Twelve Data Basic** (clave ya configurada): 800 créditos/día; si incluye BMV, cierra B1 sin pagar.
+- **Financial Modeling Prep Basic**: 250 consultas/día sin tarjeta; calendario de resultados, fundamentales y múltiplos (B2, B9).
+- **Alpha Vantage** (clave ya configurada): 25/día; calendario de resultados en CSV (B2).
+- **Alpaca** (ya configurado): SIP con 15 min de retraso, IEX en vivo y opciones indicativas (B8).
+- **Tiingo** (ya configurado): cierres de EE. UU. de buena calidad.
+
+**B — gratis pero limitado o con condiciones:**
+- **Finnhub Free**: 60/min, uso personal; el calendario económico es premium y la profundidad del de resultados no está confirmada.
+- **Massive (antes Polygon.io) Basic**: 5/min, fin de día, 2 años de historia; solo EE. UU.
+- **EODHD Free** (en uso): 20/día; es el cuello de botella de B1.
+
+**C — de pago con mejor relación calidad/precio (requiere aprobación):**
+- **EODHD All World**: ≈ USD 19.99/mes; quita el tope de la BMV y del SIC (B1 completo).
+- **FMP Starter**: ≈ USD 22–29/mes; fundamentales y calendario sin tope estricto.
+- **Massive Starter**: ≈ USD 29/mes; EE. UU. con 15 min de retraso e historia amplia.
+
+**D — de pago caro o solo para casos avanzados:**
+- **Massive Advanced** ≈ USD 199/mes (tiempo real de EE. UU., B10); **Twelve Data Grow** ≈ USD 79/mes;
+  **Databento** (libro de órdenes y futuros, por uso); **Finnhub** de pago (≈ USD 50–3,500/mes).
+
+**Descartados:** scraping de Yahoo, Investing.com, Nasdaq o la BMV (términos o robots lo prohíben), y cualquier
+fuente sin licencia de uso.
+
+**Orden sugerido sin gastar:** INEGI → códigos SIE de Banxico → SEC 8-K/XBRL → prueba única de BMV en Twelve Data →
+FMP Basic para el calendario. Si la prueba de Twelve Data falla, la única compra con impacto alto y bajo costo es
+EODHD All World.
+
+Fuentes de precios y planes: [Finnhub](https://finnhub.io/pricing), [FMP](https://site.financialmodelingprep.com/api/pricing-md),
+[Massive (apicostcalc)](https://apicostcalc.com/blog/polygon-massive-rebrand-api-pricing.html),
+[EODHD](https://eodhd.com/pricing), [EODHD planes](https://eodhd.com/help/plans), y `docs/prompt-codex-proveedores-20261101.md`.

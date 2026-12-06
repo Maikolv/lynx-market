@@ -22,14 +22,14 @@ ZONA = "America/Mexico_City"
 DIAS = ("lun", "mar", "mié", "jue", "vie", "sáb", "dom")
 
 
-CRITERIOS_PLAN = {"puntuacion": "mayor puntuación", "plusvalia": "mayor plusvalía esperada al cierre del Reto",
-                  "ganancia": "mayor ganancia media esperada al cierre del Reto",
+CRITERIOS_PLAN = {"puntuacion": "mayor puntuación", "plusvalia": "mayor plusvalía esperada en el horizonte",
+                  "ganancia": "mayor ganancia media esperada en el horizonte",
                   "markowitz": "máximo Sharpe (teoría de portafolios de Markowitz)"}
 MARGEN_SHARPE = 0.10  # con Markowitz, la propuesta debe superar el Sharpe de mantener por al menos 0.10 tras comisiones
 
 
 def ganancia_esperada(p: dict) -> float | None:
-    """Ganancia media esperada al cierre del Reto: media anual usada × años que faltan (sin el castigo por volatilidad
+    """Ganancia media esperada en el horizonte: media anual usada × años que faltan (sin el castigo por volatilidad
     de la mediana «central_p50»). Decisión del usuario del 5-oct-2026: prioridad, la mayor ganancia."""
     e = (p or {}).get("escenarios") or {}
     if e.get("media_anual_usada") is None or e.get("horizonte_anios") is None:
@@ -37,7 +37,7 @@ def ganancia_esperada(p: dict) -> float | None:
     return float(e["media_anual_usada"]) * float(e["horizonte_anios"])
 
 
-MARGEN_MANTENER = 0.01  # 1 punto de ganancia al cierre del Reto, además de las comisiones
+MARGEN_MANTENER = 0.01  # 1 punto de ganancia en el horizonte, además de las comisiones
 
 
 def mantener_es_mejor(p: dict | None, criterio: str, margen: float = MARGEN_MANTENER) -> dict | None:
@@ -80,7 +80,7 @@ def texto_mantener(mm: dict) -> str:
         return (f"Con Markowitz (rendimiento extra sobre CETES por unidad de riesgo), tu cartera actual tiene Sharpe "
                 f"{mm['mantener']:.2f} y la propuesta {mm['propuesta']:.2f} después de comisiones: cambiar no mejora la "
                 "relación rendimiento/riesgo.")
-    return (f"Medidas igual, tu cartera actual espera {mm['mantener']:+.1%} al cierre del Reto y la propuesta "
+    return (f"Medidas igual, tu cartera actual espera {mm['mantener']:+.1%} en el horizonte y la propuesta "
             f"{mm['propuesta']:+.1%}: cambiar no mejora la ganancia esperada y cuesta comisiones.")
 
 
@@ -249,11 +249,11 @@ def bloque_propuestas(props: dict | None, ref: dict, detalle: bool = False) -> l
     elif crit == "ganancia":
         er = ref.get("escenarios") or {}
         out.append(f"Por qué esta: usted eligió el criterio MAYOR GANANCIA; «{ref['nombre']}» tiene la mayor ganancia media "
-                   f"esperada al cierre del Reto ({ganancia_esperada(ref) or 0:+.1%}), con escenario adverso "
+                   f"esperada en el horizonte ({ganancia_esperada(ref) or 0:+.1%}), con escenario adverso "
                    f"{er.get('adverso_p10', 0):+.1%}: más ganancia posible a cambio de más riesgo. No es una promesa.")
     elif plusvalia:
         er = ref.get("escenarios") or {}
-        out.append(f"Por qué esta: usted eligió el criterio MAYOR PLUSVALÍA ESPERADA al cierre del Reto; «{ref['nombre']}» espera "
+        out.append(f"Por qué esta: usted eligió el criterio MAYOR PLUSVALÍA ESPERADA en el horizonte; «{ref['nombre']}» espera "
                    f"{er.get('central_p50', 0):+.1%}, pero su escenario adverso es {er.get('adverso_p10', 0):+.1%}: busca más "
                    "ganancia a cambio de más riesgo. No es una promesa.")
     else:

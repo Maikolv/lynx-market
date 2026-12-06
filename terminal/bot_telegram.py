@@ -40,7 +40,7 @@ AYUDA = ("Comandos:\n"
          "/alertas — alertas nuevas\n"
          "/cartera — saldo y posiciones (cuenta del Reto o registro local)\n"
          "/movimientos — compras y ventas públicas de insiders (Form 4) y fondos (13F) en sus emisoras (contexto)\n"
-         "/pronostico — pronóstico al cierre del Reto: potencial, riesgos, cambios y calidad del modelo (estimación)\n"
+         "/pronostico — pronóstico a 1 y 5 sesiones (y al cierre del Reto si está activo): potencial, riesgos, cambios y calidad del modelo (estimación)\n"
          "/ayuda — esta ayuda\n\n"
          "También puede escribir una pregunta, p. ej. «¿por qué ALPEK?» o «¿qué noticias hay de MRNA?».\n"
          "Nada de esto envía órdenes: cada orden se captura a mano en el simulador del Reto.")

@@ -1,78 +1,279 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lynx Market</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lynx Market · Terminal de análisis de portafolios</title>
+<meta name="description" content="Lynx Market: terminal de análisis de portafolios con Markowitz, riesgo (VaR/CVaR), backtesting y estación de mercado. Demo en línea con datos simulados. Solo informa y simula: no envía órdenes.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="Terminal local de análisis de portafolios: propuestas, riesgo, Markowitz y estación de mercado. Solo informa y simula.">
+<link rel="icon" href="iconos/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d94848">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lynx Market">
+<meta name="application-name" content="Lynx Market">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lynx Market · Terminal de análisis de portafolios">
+<meta property="og:description" content="Markowitz, riesgo, backtesting y estación de mercado. Demo en línea con datos simulados.">
+<meta property="og:image" content="https://maikolv.github.io/lynx-market/capturas/mercado.png">
+<meta property="og:url" content="https://maikolv.github.io/lynx-market/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root { --fondo:#f6f5f2; --panel:#fff; --texto:#15171c; --tenue:#4a505a; --borde:#d9d7d1; --marca:#b3261e; --enlace:#0b5cad; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fondo:#0e1014; --panel:#16191f; --texto:#eceef2; --tenue:#a9b0bb; --borde:#2a2e36; --marca:#f2777a; --enlace:#8ab8ff; } }
-:root[data-theme="dark"] { --fondo:#0e1014; --panel:#16191f; --texto:#eceef2; --tenue:#a9b0bb; --borde:#2a2e36; --marca:#f2777a; --enlace:#8ab8ff; }
-* { box-sizing:border-box }
-body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif }
-main { max-width:1040px; margin:0 auto; padding:32px 16px 64px }
-header { border-top:4px solid var(--marca); padding-top:20px }
-h1 { font-size:2rem; margin:0 0 6px } h2 { margin:40px 0 12px; font-size:1.3rem }
-.sub { color:var(--tenue); margin:0 0 20px; max-width:70ch }
-.acciones { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 }
-.btn { display:inline-block; padding:10px 16px; border:1px solid var(--borde); border-radius:6px; background:var(--panel); color:var(--texto); text-decoration:none; font-weight:600 }
-.btn.prim { background:var(--marca); border-color:var(--marca); color:#fff }
-a { color:var(--enlace) }
-img { width:100%; height:auto; border:1px solid var(--borde); border-radius:6px; display:block }
-figure { margin:0 0 20px } figcaption { color:var(--tenue); font-size:.9rem; margin-top:6px }
-.rejilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px }
-table { width:100%; border-collapse:collapse; background:var(--panel); font-size:.95rem }
-th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--borde); vertical-align:top }
-.aviso { background:var(--panel); border-left:4px solid var(--marca); padding:12px 16px; color:var(--tenue) }
-code { font-family:ui-monospace,Consolas,monospace; font-size:.9em }
+:root{--fondo:#f5f4f1;--fondo2:#ebe9e4;--panel:#fff;--texto:#14161a;--tenue:#4a505a;--borde:#d9d7d1;--marca:#c0392f;--marca-suave:#c0392f1a;--enlace:#0b5cad;--sombra:0 1px 2px #0000000f,0 8px 24px #0000000d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fondo:#0c0e12;--fondo2:#12151b;--panel:#161a21;--texto:#eceef2;--tenue:#a6aebb;--borde:#262b34;--marca:#f0706a;--marca-suave:#f0706a1f;--enlace:#8ab8ff;--sombra:0 1px 2px #0006,0 10px 30px #0005}}
+:root[data-theme="dark"]{--fondo:#0c0e12;--fondo2:#12151b;--panel:#161a21;--texto:#eceef2;--tenue:#a6aebb;--borde:#262b34;--marca:#f0706a;--marca-suave:#f0706a1f;--enlace:#8ab8ff;--sombra:0 1px 2px #0006,0 10px 30px #0005}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--enlace)}
+.envoltura{max-width:1160px;margin:0 auto;padding:0 16px}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:16px;top:8px;z-index:20;background:var(--panel);padding:8px 12px;border-radius:8px}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+/* barra */
+.barra{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--fondo) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
+.barra .envoltura{display:flex;align-items:center;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--texto);text-decoration:none;font-weight:800;letter-spacing:-.01em}
+.logo img{width:30px;height:30px;border-radius:7px}
+.barra nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.barra nav a{color:var(--tenue);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:.95rem}
+.barra nav a:hover{color:var(--texto);background:var(--fondo2)}
+.tema{border:1px solid var(--borde);background:var(--panel);color:var(--texto);border-radius:8px;width:38px;height:38px;cursor:pointer;display:grid;place-items:center}
+@media (max-width:760px){.barra nav a.opc{display:none}}
+/* héroe */
+.heroe{padding:64px 0 40px;background:radial-gradient(1200px 400px at 80% -10%,var(--marca-suave),transparent 70%)}
+.heroe .envoltura{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+@media (max-width:900px){.heroe .envoltura{grid-template-columns:1fr}.heroe{padding-top:36px}}
+.sello{display:inline-flex;gap:8px;align-items:center;font-size:.82rem;font-weight:600;color:var(--marca);background:var(--marca-suave);border:1px solid color-mix(in srgb,var(--marca) 30%,transparent);padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.03em;margin:16px 0 14px}
+h1 em{font-style:normal;color:var(--marca)}
+.lema{color:var(--tenue);font-size:1.12rem;max-width:56ch;margin:0 0 24px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid var(--borde);background:var(--panel);color:var(--texto);text-decoration:none;font-weight:650;box-shadow:var(--sombra);transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn.prim{background:var(--marca);border-color:var(--marca);color:#fff}
+.nota{font-size:.88rem;color:var(--tenue);margin-top:14px}
+.marco{border:1px solid var(--borde);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:var(--sombra)}
+.marco .puntos{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--borde)}
+.marco .puntos i{width:10px;height:10px;border-radius:50%;background:var(--borde)}
+.marco img{display:block;width:100%;height:340px;object-fit:cover;object-position:top}
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 0}
+@media (max-width:700px){.cifras{grid-template-columns:repeat(2,1fr)}}
+.cifra{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:16px}
+.cifra b{display:block;font-size:1.7rem;letter-spacing:-.02em}
+.cifra span{color:var(--tenue);font-size:.9rem}
+/* secciones */
+section{padding:56px 0}
+section.alt{background:var(--fondo2);border-block:1px solid var(--borde)}
+h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
+.intro{color:var(--tenue);max-width:70ch;margin:0 0 28px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.funcion{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:18px}
+.funcion svg{width:28px;height:28px;color:var(--marca)}
+.funcion h3{margin:10px 0 6px;font-size:1.05rem}
+.funcion p{margin:0;color:var(--tenue);font-size:.94rem}
+/* galería */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filtros button{border:1px solid var(--borde);background:var(--panel);color:var(--texto);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+.filtros button[aria-pressed="true"]{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tarjeta{margin:0;background:var(--panel);border:1px solid var(--borde);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tarjeta[hidden]{display:none}
+.miniatura{all:unset;cursor:zoom-in;display:block;border-bottom:1px solid var(--borde)}
+.miniatura img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--fondo2)}
+.tarjeta figcaption{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tarjeta figcaption span:not(.etq){color:var(--tenue);font-size:.88rem;flex:1}
+.etq{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--marca)}
+.tarjeta a{font-weight:600;font-size:.9rem;text-decoration:none;margin-top:6px}
+dialog{border:0;padding:0;border-radius:12px;max-width:min(1100px,94vw);max-height:92vh;background:var(--panel);color:var(--texto)}
+dialog::backdrop{background:#000b}
+dialog header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--borde);position:sticky;top:0;background:var(--panel)}
+dialog img{display:block;width:100%}
+dialog button{border:1px solid var(--borde);background:var(--panel);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer}
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.paso{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:20px}
+.paso h3{margin:0 0 8px}
+.paso p{color:var(--tenue);margin:0 0 12px}
+pre{margin:0;background:var(--fondo2);border:1px solid var(--borde);border-radius:8px;padding:10px 12px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+.app{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.app img{width:120px;height:120px;border-radius:26px;box-shadow:var(--sombra)}
+@media (max-width:600px){.app{grid-template-columns:1fr}}
+.app ul{margin:0;padding-left:20px;color:var(--tenue)}
+.aviso{background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--marca);border-radius:10px;padding:14px 16px;color:var(--tenue)}
+footer{padding:32px 0 48px;border-top:1px solid var(--borde);color:var(--tenue);font-size:.9rem}
+footer .envoltura{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1>Lynx Market</h1>
-  <p class="sub">Terminal local de análisis de portafolios (FastAPI + SQLite, sin build). Compara propuestas contra la cartera real, mide riesgo, optimiza con Markowitz y muestra una estación de mercado. <strong>Solo informa y simula: no envía órdenes.</strong></p>
-  <div class="acciones">
-    <a class="btn prim" href="terminal/">Abrir la terminal completa (demo, sin instalar)</a>
-    <a class="btn" href="estacion.html">Solo la estación</a>
-    <a class="btn" href="https://codespaces.new/Maikolv/lynx-market?quickstart=1">Correr la terminal completa en Codespaces</a>
-    <a class="btn" href="https://github.com/Maikolv/lynx-market/blob/main/docs/ruta-de-inicio.md">Guía paso a paso</a>
-    <a class="btn" href="https://github.com/Maikolv/lynx-market">Código en GitHub</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra"><div class="envoltura">
+  <a class="logo" href="./"><img src="iconos/icon-192.png" alt="" width="30" height="30">Lynx Market</a>
+  <nav aria-label="Secciones de la página">
+    <a class="opc" href="#funciones">Funciones</a>
+    <a class="opc" href="#capturas">Capturas</a>
+    <a class="opc" href="#correr">Cómo correrla</a>
+    <a href="https://github.com/Maikolv/lynx-market">GitHub</a>
+    <button class="tema" type="button" id="tema" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">◐</button>
+  </nav>
+</div></div>
+
+<main id="contenido">
+<div class="heroe"><div class="envoltura">
+  <div>
+    <span class="sello">● Demo en línea · datos simulados</span>
+    <h1>Analiza tu portafolio como en una <em>terminal profesional</em>.</h1>
+    <p class="lema">Lynx Market compara propuestas contra tu cartera real, optimiza con Markowitz, mide el riesgo y te muestra el mercado en una sola terminal. <strong>Solo informa y simula: no envía órdenes.</strong></p>
+    <div class="acciones">
+      <a class="btn prim" href="terminal/">Abrir la terminal completa →</a>
+      <a class="btn" href="estacion.html">Estación de mercado</a>
+      <a class="btn" href="https://codespaces.new/Maikolv/lynx-market?quickstart=1">Correr en Codespaces</a>
+    </div>
+    <p class="nota">Sin instalar ni crear cuentas. Lo que guardes en la demo se queda en tu navegador.</p>
   </div>
-  <p class="aviso"><strong>DATOS SIMULADOS.</strong> Los datos reales se descargan con sus propias claves gratuitas, en su PC o en su Codespace privado.</p>
-  <p class="sub">La demo tiene las 23 secciones de la terminal local y además trae precalculados sus cálculos interactivos: el generador de Mis portafolios con cada perfil y clase, las simulaciones de cambios de cada propuesta, el backtest de cada estrategia y diez preguntas de ejemplo al Asistente. Los portafolios que guarde, el portafolio principal, la bitácora y las listas de seguimiento se quedan en su navegador, como en la terminal local. Descargar datos, importar archivos, bajar el Excel, Telegram y calcular con otras especificaciones requieren la terminal local o un Codespace.</p>
-</header>
-
-<h2>Capturas (modo demostración)</h2>
-<figure><img src="capturas/mercado.png" alt="Estación de Mercado: monitor, gráfico con proyección 10–90 % e inspector" loading="lazy"><figcaption>Estación de Mercado: monitor, gráfico con proyección 10–90 % e inspector.</figcaption></figure>
-<div class="rejilla">
-  <figure><img src="capturas/resumen.png" alt="Plan de acción" loading="lazy"><figcaption>Plan de acción: vende, compra, mantén.</figcaption></figure>
-  <figure><img src="capturas/propuestas.png" alt="Propuestas" loading="lazy"><figcaption>Propuestas con puntuación explicada.</figcaption></figure>
-  <figure><img src="capturas/portafolios.png" alt="Mis portafolios" loading="lazy"><figcaption>Mis portafolios: Markowitz, Solver y Black-Litterman.</figcaption></figure>
-  <figure><img src="capturas/riesgo.png" alt="Riesgo" loading="lazy"><figcaption>Riesgo: VaR/CVaR y reglas validadas fuera de muestra.</figcaption></figure>
-  <figure><img src="capturas/mercado-movil.png" alt="Estación en celular" loading="lazy" style="max-width:320px"><figcaption>Estación en celular (375 px): monitor, gráfico y detalle en pestañas.</figcaption></figure>
-  <figure><img src="capturas/ranking.png" alt="Ranking" loading="lazy"><figcaption>Ranking con capitalización bursátil.</figcaption></figure>
+  <a class="marco" href="terminal/?vista=tab-mercado" aria-label="Abrir la estación de Mercado en la demo">
+    <div class="puntos" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img src="capturas/mercado.png" alt="Estación de Mercado: monitor, gráfico con proyección 10–90 % e inspector" fetchpriority="high">
+  </a>
 </div>
+<div class="envoltura" style="margin-top:36px">
+  <div class="cifras">
+    <div class="cifra"><b>23</b><span>secciones de la terminal</span></div>
+    <div class="cifra"><b>4</b><span>áreas extra: Oficina, Cuaderno, Mesa y Laboratorio</span></div>
+    <div class="cifra"><b>174</b><span>instrumentos simulados en la demo</span></div>
+    <div class="cifra"><b>$0</b><span>sin pagos: solo proveedores gratuitos</span></div>
+  </div>
+</div></div>
 
-<h2>Qué hace</h2>
-<table>
-<tr><th>Bloque</th><th>Resultado</th></tr>
-<tr><td>Plan del día</td><td>Vende / compra / mantén con cantidad, precio límite y motivo; el mismo texto por Telegram</td></tr>
-<tr><td>Propuestas</td><td>Solo acciones y acciones + ETF + fondos, con validación fuera de muestra frente a 1/N</td></tr>
-<tr><td>Mis portafolios</td><td>Markowitz con Ledoit-Wolf, máximo Sharpe, topes por sector, Black-Litterman y Excel con Solver</td></tr>
-<tr><td>Riesgo</td><td>VaR/CVaR, contribución, dos modos de venta y validación en 1,600 carteras</td></tr>
-<tr><td>Estación de Mercado</td><td>Monitor ordenable, gráfico con banda 10–90 %, inspector y teclado</td></tr>
-<tr><td>Flujo</td><td>Velas, Order Flow (footprint, TPO) y Option Flow (Heston, GEX)</td></tr>
-<tr><td>Laboratorio</td><td>Permutación, Holm, preregistro y holdout único</td></tr>
-</table>
+<section id="funciones"><div class="envoltura">
+  <h2>Qué puedes hacer</h2>
+  <p class="intro">Todo lo de la terminal local funciona en la demo con datos simulados: el generador de portafolios con cada perfil, las simulaciones de cada propuesta, el backtest de cada estrategia y el Asistente con diez preguntas de ejemplo.</p>
+  <div class="rejilla">
+    <article class="funcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><h3>Plan de acción</h3><p>Vende, compra o mantén cada posición con cantidad, precio límite, motivo y la condición que lo invalida.</p></article>
+    <article class="funcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg><h3>Mis portafolios</h3><p>Markowitz con máximo Sharpe, Solver, Ledoit-Wolf, Black-Litterman y topes por emisora y sector. Exporta a Excel.</p></article>
+    <article class="funcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6z"/></svg><h3>Riesgo</h3><p>VaR y CVaR, contribución de cada emisora y reglas de venta validadas fuera de muestra en 1,600 carteras.</p></article>
+    <article class="funcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg><h3>Estación de mercado</h3><p>Monitor ordenable, gráfico con banda de proyección 10–90 %, inspector y atajos de teclado.</p></article>
+    <article class="funcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15V9M10 15V5M14 15v-4M18 15V7"/></svg><h3>Propuestas y ranking</h3><p>Dos propuestas (solo acciones y acciones + ETF + fondos) comparadas siempre contra repartir en partes iguales.</p></article>
+    <article class="funcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg><h3>Flujo de órdenes</h3><p>Velas, Order Flow (footprint, TPO, POC) y Option Flow (Heston, GEX) para entender quién mueve el precio.</p></article>
+    <article class="funcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg><h3>Laboratorio honesto</h3><p>Backtesting reproducible, permutación, corrección de Holm y holdout único: ningún modelo se presenta con ventaja que no esté demostrada.</p></article>
+    <article class="funcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><h3>Asistente y alertas</h3><p>Preguntas en lenguaje natural sobre tu cartera y avisos por Telegram cuando algo cambia. Solo avisa: la decisión es tuya.</p></article>
+  </div>
+</div></section>
 
-<h2>Cómo correr</h2>
-<p><strong>En su PC (Windows):</strong> instale <a href="https://docs.astral.sh/uv/">uv</a> y ejecute <code>.\start.bat demo</code> en PowerShell. Se abre en <code>http://127.0.0.1:8765</code>.</p>
-<p><strong>Desde GitHub:</strong> el botón de Codespaces crea un contenedor con todo instalado; ahí corra <code>uv run terminal demo --sin-navegador</code> o, con su <code>.env</code>, <code>uv run terminal iniciar --sin-navegador</code>. El puerto queda privado a su cuenta.</p>
+<section id="capturas" class="alt"><div class="envoltura">
+  <h2>Recorre cada sección</h2>
+  <p class="intro">Capturas de la versión actual, tomadas de la demo pública. Toca una para ampliarla o ábrela directamente en la demo.</p>
+  <div class="filtros" role="group" aria-label="Filtrar capturas por grupo">
+    <button type="button" aria-pressed="true" data-filtro="">Todas</button>
+    <button type="button" aria-pressed="false" data-filtro="Mi cuenta">Mi cuenta</button>
+    <button type="button" aria-pressed="false" data-filtro="Decidir">Decidir</button>
+    <button type="button" aria-pressed="false" data-filtro="Mercado y flujo">Mercado y flujo</button>
+    <button type="button" aria-pressed="false" data-filtro="Investigar">Investigar</button>
+    <button type="button" aria-pressed="false" data-filtro="Datos y ayuda">Datos y ayuda</button>
+    <button type="button" aria-pressed="false" data-filtro="Otras áreas">Otras áreas</button>
+    <button type="button" aria-pressed="false" data-filtro="En celular">En celular</button>
+  </div>
+  <div class="galeria">
+<figure class="tarjeta" data-grupo="Mi cuenta"><button class="miniatura" type="button" data-img="capturas/resumen.png" data-titulo="Plan de acción" aria-label="Ampliar captura: Plan de acción"><img src="capturas/resumen.png" alt="Plan de acción" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mi cuenta</span><strong>Plan de acción</strong><span>Qué hacer hoy: vende, compra o mantén cada posición, con cantidad, precio límite, motivo y la condición que lo invalida.</span><a href="terminal/?vista=tab-resumen">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mi cuenta"><button class="miniatura" type="button" data-img="capturas/cartera.png" data-titulo="Mi portafolio" aria-label="Ampliar captura: Mi portafolio"><img src="capturas/cartera.png" alt="Mi portafolio" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mi cuenta</span><strong>Mi portafolio</strong><span>La cartera registrada: títulos, costo, valor, peso y rendimiento de cada posición.</span><a href="terminal/?vista=tab-cartera">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mi cuenta"><button class="miniatura" type="button" data-img="capturas/riesgo.png" data-titulo="Riesgo" aria-label="Ampliar captura: Riesgo"><img src="capturas/riesgo.png" alt="Riesgo" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mi cuenta</span><strong>Riesgo</strong><span>VaR y CVaR, contribución de cada emisora al riesgo, escenarios y reglas validadas fuera de muestra.</span><a href="terminal/?vista=tab-riesgo">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mi cuenta"><button class="miniatura" type="button" data-img="capturas/tiempo.png" data-titulo="Boletas e historial" aria-label="Ampliar captura: Boletas e historial"><img src="capturas/tiempo.png" alt="Boletas e historial" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mi cuenta</span><strong>Boletas e historial</strong><span>Boletas e historial: cada captura del portal y los movimientos deducidos entre capturas.</span><a href="terminal/?vista=tab-tiempo">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mi cuenta"><button class="miniatura" type="button" data-img="capturas/alertas.png" data-titulo="Alertas" aria-label="Ampliar captura: Alertas"><img src="capturas/alertas.png" alt="Alertas" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mi cuenta</span><strong>Alertas</strong><span>Umbrales de deriva, stop y toma de utilidad; avisos por Telegram y en el escritorio.</span><a href="terminal/?vista=tab-alertas">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mi cuenta"><button class="miniatura" type="button" data-img="capturas/perfil.png" data-titulo="Perfil" aria-label="Ampliar captura: Perfil"><img src="capturas/perfil.png" alt="Perfil" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mi cuenta</span><strong>Perfil</strong><span>Perfil de inversión, horizonte y límites que usan las propuestas.</span><a href="terminal/?vista=tab-perfil">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Decidir"><button class="miniatura" type="button" data-img="capturas/propuestas.png" data-titulo="Propuestas" aria-label="Ampliar captura: Propuestas"><img src="capturas/propuestas.png" alt="Propuestas" loading="lazy" decoding="async"></button><figcaption><span class="etq">Decidir</span><strong>Propuestas</strong><span>«Solo acciones» y «Acciones + ETF + fondos», con puntuación explicada y validación frente a 1/N.</span><a href="terminal/?vista=tab-propuestas">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Decidir"><button class="miniatura" type="button" data-img="capturas/portafolios.png" data-titulo="Mis portafolios" aria-label="Ampliar captura: Mis portafolios"><img src="capturas/portafolios.png" alt="Mis portafolios" loading="lazy" decoding="async"></button><figcaption><span class="etq">Decidir</span><strong>Mis portafolios</strong><span>Generador con Markowitz (máximo Sharpe, Solver), Black-Litterman, prueba fuera de muestra y portafolio principal; aquí están el portafolio idóneo y el de Gemini.</span><a href="terminal/?vista=tab-portafolios">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Decidir"><button class="miniatura" type="button" data-img="capturas/ranking.png" data-titulo="Ranking" aria-label="Ampliar captura: Ranking"><img src="capturas/ranking.png" alt="Ranking" loading="lazy" decoding="async"></button><figcaption><span class="etq">Decidir</span><strong>Ranking</strong><span>Universo ordenado por rendimiento ajustado, estabilidad, liquidez y capitalización.</span><a href="terminal/?vista=tab-ranking">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Decidir"><button class="miniatura" type="button" data-img="capturas/robustez.png" data-titulo="Robustez" aria-label="Ampliar captura: Robustez"><img src="capturas/robustez.png" alt="Robustez" loading="lazy" decoding="async"></button><figcaption><span class="etq">Decidir</span><strong>Robustez</strong><span>Qué tan estables son las propuestas ante cambios en los datos y los supuestos.</span><a href="terminal/?vista=tab-robustez">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Decidir"><button class="miniatura" type="button" data-img="capturas/backtesting.png" data-titulo="Backtesting" aria-label="Ampliar captura: Backtesting"><img src="capturas/backtesting.png" alt="Backtesting" loading="lazy" decoding="async"></button><figcaption><span class="etq">Decidir</span><strong>Backtesting</strong><span>Pruebas históricas reproducibles con comisiones y rebalanceo.</span><a href="terminal/?vista=tab-backtesting">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Decidir"><button class="miniatura" type="button" data-img="capturas/modelos.png" data-titulo="Modelos" aria-label="Ampliar captura: Modelos"><img src="capturas/modelos.png" alt="Modelos" loading="lazy" decoding="async"></button><figcaption><span class="etq">Decidir</span><strong>Modelos</strong><span>Comparación walk-forward de modelos de pronóstico; ninguno se presenta con ventaja que no esté demostrada.</span><a href="terminal/?vista=tab-modelos">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Decidir"><button class="miniatura" type="button" data-img="capturas/intradia.png" data-titulo="Plan intradía" aria-label="Ampliar captura: Plan intradía"><img src="capturas/intradia.png" alt="Plan intradía" loading="lazy" decoding="async"></button><figcaption><span class="etq">Decidir</span><strong>Plan intradía</strong><span>Plan intradía: niveles, escenarios y reglas para operar dentro del día (solo informa).</span><a href="terminal/?vista=tab-intradia">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mercado y flujo"><button class="miniatura" type="button" data-img="capturas/mercado.png" data-titulo="Mercado" aria-label="Ampliar captura: Mercado"><img src="capturas/mercado.png" alt="Mercado" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mercado y flujo</span><strong>Mercado</strong><span>Estación de Mercado: monitor ordenable, gráfico con proyección 10–90 %, inspector y atajos de teclado.</span><a href="terminal/?vista=tab-mercado">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mercado y flujo"><button class="miniatura" type="button" data-img="capturas/ficha.png" data-titulo="Ficha técnica" aria-label="Ampliar captura: Ficha técnica"><img src="capturas/ficha.png" alt="Ficha técnica" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mercado y flujo</span><strong>Ficha técnica</strong><span>Ficha técnica del instrumento: velas, medias móviles, RSI, MACD y Bollinger.</span><a href="terminal/?vista=tab-ficha">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mercado y flujo"><button class="miniatura" type="button" data-img="capturas/seguimiento.png" data-titulo="Seguimiento" aria-label="Ampliar captura: Seguimiento"><img src="capturas/seguimiento.png" alt="Seguimiento" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mercado y flujo</span><strong>Seguimiento</strong><span>Lista de seguimiento con precio, variación y vigencia de cada dato.</span><a href="terminal/?vista=tab-seguimiento">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Mercado y flujo"><button class="miniatura" type="button" data-img="capturas/movimientos.png" data-titulo="Movimientos públicos" aria-label="Ampliar captura: Movimientos públicos"><img src="capturas/movimientos.png" alt="Movimientos públicos" loading="lazy" decoding="async"></button><figcaption><span class="etq">Mercado y flujo</span><strong>Movimientos públicos</strong><span>Movimientos públicos: reportes de la SEC (Formulario 4) y otros avisos de las emisoras.</span><a href="terminal/?vista=tab-movimientos">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Investigar"><button class="miniatura" type="button" data-img="capturas/investigacion.png" data-titulo="Investigación" aria-label="Ampliar captura: Investigación"><img src="capturas/investigacion.png" alt="Investigación" loading="lazy" decoding="async"></button><figcaption><span class="etq">Investigar</span><strong>Investigación</strong><span>Centro de investigación: noticias, reportes y notas por instrumento.</span><a href="terminal/?vista=tab-investigacion">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Investigar"><button class="miniatura" type="button" data-img="capturas/asistente.png" data-titulo="Asistente" aria-label="Ampliar captura: Asistente"><img src="capturas/asistente.png" alt="Asistente" loading="lazy" decoding="async"></button><figcaption><span class="etq">Investigar</span><strong>Asistente</strong><span>Preguntas en lenguaje natural sobre la cartera y la documentación.</span><a href="terminal/?vista=tab-asistente">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Datos y ayuda"><button class="miniatura" type="button" data-img="capturas/universo.png" data-titulo="Datos y fuentes" aria-label="Ampliar captura: Datos y fuentes"><img src="capturas/universo.png" alt="Datos y fuentes" loading="lazy" decoding="async"></button><figcaption><span class="etq">Datos y ayuda</span><strong>Datos y fuentes</strong><span>Datos y fuentes: proveedor, moneda, retraso y vigencia de cada dato; un precio vencido nunca se muestra como vigente.</span><a href="terminal/?vista=tab-universo">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Datos y ayuda"><button class="miniatura" type="button" data-img="capturas/ayuda.png" data-titulo="Ayuda" aria-label="Ampliar captura: Ayuda"><img src="capturas/ayuda.png" alt="Ayuda" loading="lazy" decoding="async"></button><figcaption><span class="etq">Datos y ayuda</span><strong>Ayuda</strong><span>Guía de uso, glosario y referencias.</span><a href="terminal/?vista=tab-ayuda">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Datos y ayuda"><button class="miniatura" type="button" data-img="capturas/apariencia.png" data-titulo="Apariencia" aria-label="Ampliar captura: Apariencia"><img src="capturas/apariencia.png" alt="Apariencia" loading="lazy" decoding="async"></button><figcaption><span class="etq">Datos y ayuda</span><strong>Apariencia</strong><span>Modo oscuro o claro, tamaño de letra y densidad.</span><a href="terminal/?vista=tab-apariencia">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Legal"><button class="miniatura" type="button" data-img="capturas/legal.png" data-titulo="Aviso legal" aria-label="Ampliar captura: Aviso legal"><img src="capturas/legal.png" alt="Aviso legal" loading="lazy" decoding="async"></button><figcaption><span class="etq">Legal</span><strong>Aviso legal</strong><span>Aviso legal: proyecto escolar independiente, sin órdenes reales y sin asesoría de inversión.</span><a href="terminal/?vista=tab-legal">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Otras áreas"><button class="miniatura" type="button" data-img="capturas/oficina-inversion.png" data-titulo="Oficina de inversión" aria-label="Ampliar captura: Oficina de inversión"><img src="capturas/oficina-inversion.png" alt="Oficina de inversión" loading="lazy" decoding="async"></button><figcaption><span class="etq">Otras áreas</span><strong>Oficina de inversión</strong><span>Oficina de inversión: roles que revisan un instrumento y arman un informe.</span><a href="terminal/static/recursos/oficina-inversion.html">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Otras áreas"><button class="miniatura" type="button" data-img="capturas/practica-proyectos-financieros.png" data-titulo="Cuaderno financiero" aria-label="Ampliar captura: Cuaderno financiero"><img src="capturas/practica-proyectos-financieros.png" alt="Cuaderno financiero" loading="lazy" decoding="async"></button><figcaption><span class="etq">Otras áreas</span><strong>Cuaderno financiero</strong><span>Cuaderno financiero: prácticas de evaluación de proyectos (VPN, TIR, DCF).</span><a href="terminal/static/recursos/practica-proyectos-financieros.html">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Otras áreas"><button class="miniatura" type="button" data-img="capturas/mesa.png" data-titulo="Mesa de investigación" aria-label="Ampliar captura: Mesa de investigación"><img src="capturas/mesa.png" alt="Mesa de investigación" loading="lazy" decoding="async"></button><figcaption><span class="etq">Otras áreas</span><strong>Mesa de investigación</strong><span>Mesa de investigación: tablero armable con gráficas, contexto y herramientas del mismo instrumento.</span><a href="terminal/static/mesa.html">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="Otras áreas"><button class="miniatura" type="button" data-img="capturas/lab-secuencias.png" data-titulo="Laboratorio de secuencias" aria-label="Ampliar captura: Laboratorio de secuencias"><img src="capturas/lab-secuencias.png" alt="Laboratorio de secuencias" loading="lazy" decoding="async"></button><figcaption><span class="etq">Otras áreas</span><strong>Laboratorio de secuencias</strong><span>Laboratorio de secuencias: pruebas estadísticas con preregistro y holdout.</span><a href="terminal/static/recursos/lab-secuencias.html">Abrir en la demo →</a></figcaption></figure>
+<figure class="tarjeta" data-grupo="En celular"><button class="miniatura" type="button" data-img="capturas/mercado-movil.png" data-titulo="Mercado en celular (390 px)" aria-label="Ampliar captura: Mercado en celular (390 px)"><img src="capturas/mercado-movil.png" alt="Mercado en celular (390 px)" loading="lazy" decoding="async"></button><figcaption><span class="etq">En celular</span><strong>Mercado en celular (390 px)</strong><span>La misma estación de Mercado en un celular de 390 px.</span><a href="terminal/?vista=tab-mercado">Abrir en la demo →</a></figcaption></figure>
+  </div>
+</div></section>
 
-<p class="aviso">Herramienta de análisis personal. No es asesoría de inversión; los rendimientos esperados son estimaciones inciertas y ningún modelo tiene ventaja demostrada.</p>
+<section id="app"><div class="envoltura">
+  <div class="app">
+    <img src="iconos/icon-512.png" alt="Logotipo de Lynx Market" width="120" height="120">
+    <div>
+      <h2>Llévala como app, con su logotipo</h2>
+      <p class="intro" style="margin-bottom:12px">La terminal y esta página traen su ícono para accesos directos:</p>
+      <ul>
+        <li><strong>Android (Chrome):</strong> menú ⋮ → «Agregar a la pantalla principal» o «Instalar app».</li>
+        <li><strong>iPhone (Safari):</strong> botón Compartir → «Agregar a inicio».</li>
+        <li><strong>PC (Chrome o Edge):</strong> ícono de instalar en la barra de direcciones o menú → «Instalar Lynx Market».</li>
+        <li><strong>Terminal local en Windows:</strong> <code>launcher\crear-acceso-directo.ps1</code> crea el acceso «Lynx Market» en el Escritorio.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="correr" class="alt"><div class="envoltura">
+  <h2>Cómo correrla con tus datos</h2>
+  <p class="intro">La demo usa datos simulados. Los datos reales se descargan con tus propias claves gratuitas, en tu PC o en tu Codespace privado; nunca salen de ahí.</p>
+  <div class="pasos">
+    <div class="paso"><h3>1 · En el navegador</h3><p>Sin instalar nada: todas las secciones con datos simulados.</p><a class="btn prim" href="terminal/">Abrir la demo →</a></div>
+    <div class="paso"><h3>2 · En tu PC (Windows)</h3><p>Instala <a href="https://docs.astral.sh/uv/">uv</a> y ejecuta en PowerShell; abre <code>http://127.0.0.1:8765</code>.</p><pre>.\start.bat demo</pre></div>
+    <div class="paso"><h3>3 · En GitHub Codespaces</h3><p>Un contenedor con todo instalado; el puerto queda privado a tu cuenta.</p><pre>uv run terminal demo --sin-navegador</pre></div>
+  </div>
+  <p style="margin-top:20px"><a href="https://github.com/Maikolv/lynx-market/blob/main/docs/ruta-de-inicio.md">Guía paso a paso</a> · <a href="docs/reporte-ejecutivo/reporte-ejecutivo.html">Reporte ejecutivo</a> · <a href="https://github.com/Maikolv/lynx-market">Código en GitHub</a></p>
+</div></section>
+
+<section><div class="envoltura">
+  <p class="aviso"><strong>Aviso.</strong> Herramienta de análisis personal y proyecto escolar del equipo Lynx Market para el concurso «Finanzas en la Era de la IA». No es asesoría de inversión, no tiene afiliación con ninguna casa de bolsa y no envía órdenes. Los rendimientos esperados son estimaciones inciertas y ningún modelo tiene ventaja demostrada.</p>
+</div></section>
 </main>
+
+<footer><div class="envoltura">
+  <span>© 2026 Lynx Market · Programado con los asistentes Claude y Codex</span>
+  <span><a href="terminal/">Demo</a> · <a href="estacion.html">Estación</a> · <a href="https://github.com/Maikolv/lynx-market">GitHub</a></span>
+</div></footer>
+
+<dialog id="visor" aria-label="Captura ampliada">
+  <header><strong id="visor-titulo"></strong><button type="button" id="visor-cerrar">Cerrar</button></header>
+  <img id="visor-img" alt="">
+</dialog>
+
+<script>
+(() => {
+  const raiz = document.documentElement;
+  try { const t = localStorage.getItem("lynx-tema"); if (t) raiz.dataset.theme = t; } catch {}
+  document.getElementById("tema").addEventListener("click", () => {
+    const oscuro = raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    raiz.dataset.theme = oscuro ? "light" : "dark";
+    try { localStorage.setItem("lynx-tema", raiz.dataset.theme); } catch {}
+  });
+  const botones = document.querySelectorAll(".filtros button");
+  botones.forEach((b) => b.addEventListener("click", () => {
+    botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll(".tarjeta").forEach((t) => { t.hidden = !!b.dataset.filtro && t.dataset.grupo !== b.dataset.filtro; });
+  }));
+  const visor = document.getElementById("visor");
+  document.querySelectorAll(".miniatura").forEach((m) => m.addEventListener("click", () => {
+    document.getElementById("visor-img").src = m.dataset.img;
+    document.getElementById("visor-img").alt = m.dataset.titulo;
+    document.getElementById("visor-titulo").textContent = m.dataset.titulo;
+    visor.showModal();
+  }));
+  document.getElementById("visor-cerrar").addEventListener("click", () => visor.close());
+  visor.addEventListener("click", (e) => { if (e.target === visor) visor.close(); });
+})();
+</script>
 </body>
 </html>

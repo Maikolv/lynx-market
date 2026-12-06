@@ -1155,7 +1155,7 @@ function pintarPasado(p) {
 }
 const signoPct = (x) => (vacio(x) ? "—" : `${x > 0 ? "+" : ""}${pct(x)}`);
 function pintarReto(r) {
-  if (!r || !r.emision) return h("p", { clase: "suave", texto: "Aún no hay pronóstico al cierre del Reto: pulse «Calcular investigación y pronósticos» (2–3 min)." });
+  if (!r || !r.emision) return h("p", { clase: "suave", texto: "Aún no hay pronóstico: pulse «Calcular investigación y pronósticos» (2–3 min)." });
   const e = r.emision, b = r.barrera, c = r.cartera, q = r.calidad, hz = r.horizonte, pr = r.propuestas;
   const tit = r.etiqueta === "reto" ? `Al cierre del Reto (${hz.hasta}, ${hz.H} sesiones de la BMV)` : `A ${hz.H} sesiones`;
   return h("div", {},

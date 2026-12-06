@@ -2,6 +2,14 @@
   "preambulo": "# Changelog\r\n\r\nFormato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.\r\n\r\n",
   "versiones": [
     {
+      "version": "112",
+      "fecha": "5-dic-2026",
+      "titulo": "Portada nueva de GitHub Pages, logo en accesos directos y auditoría general",
+      "commit": null,
+      "cifras": {},
+      "texto": "## 5-dic-2026 — Portada nueva de GitHub Pages, logo en accesos directos y auditoría general\n\n- **Portada** (`sitio/index.html`): rediseño completo con barra fija, héroe, cifras, funciones, galería de las 28\n  capturas con filtros y visor, «Llévala como app», formas de correrla, Open Graph y modo claro/oscuro. 0 enlaces\n  internos rotos y sin desplazamiento horizontal a 375 px.\n- **Logo en accesos directos**: `scripts/iconos_pwa.cjs` genera PNG 32/180/192/512, versiones *maskable* y\n  `favicon.ico`; `manifest.json` y `apple-touch-icon` en portada, estación, demo y terminal local. `pages.yml` los publica.\n- **Demo**: `auditar_estatico.cjs` sin faltantes ni errores en las 23 secciones, Mesa y Oficina.\n- **Textos**: el plan y el bot ya no dicen «al cierre del Reto» con el Reto apagado (el horizonte es el del perfil).\n- **Auditoría** (`docs/auditoria-20261205.md`): estado de Pages, cambios a conservar, mejoras y tier list de proveedores.\n- `.claude/launch.json`: `pages-local` (copia de Pages en el puerto 8770) para revisar antes de publicar."
+    },
+    {
       "version": "111",
       "fecha": "2-dic-2026",
       "titulo": "Plantilla oficial del portafolio, revisión de Gemini y versión definitiva",

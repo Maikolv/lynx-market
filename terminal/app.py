@@ -1783,7 +1783,7 @@ def _pagina_tv(titulo: str, tema: str, cuerpo: str, cabecera: str = "", esperand
              if cabecera else "")
     return f"""<!doctype html><html lang="es-MX"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>{html.escape(titulo)} · Lynx Market</title><link rel="icon" href="/static/favicon.svg">
+<title>{html.escape(titulo)} · Lynx Market</title><link rel="icon" href="/static/favicon.svg"><link rel="apple-touch-icon" href="/static/iconos/apple-touch-icon.png">
 <link rel="stylesheet" href="/static/grafica.css"></head><body class="{clase}">
 {barra}
 {'<div class="estado-marco" role="status">SIN DATO · Esperando el marco de TradingView.</div>' if esperando else ''}

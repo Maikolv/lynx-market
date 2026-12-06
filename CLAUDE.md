@@ -51,6 +51,14 @@ Antes de leer archivos completos, busca el fragmento mínimo con
 `uv run python scripts/indice_contexto.py buscar "<tema>"` (ver `docs/token-budget.md`).
 El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, puerto 8765).
 
+## Estado comprobado: portada de Pages y logo en accesos directos (5-dic-2026)
+
+- Portada nueva en `sitio/index.html` (galería de 28 capturas con filtros). Íconos: `node scripts/iconos_pwa.cjs`
+  escribe `web/static/iconos`, `sitio/iconos` y `sitio/terminal/static/iconos`; `manifest.json` relativo («../» = raíz
+  local y `/lynx-market/terminal/` en la demo). Revisar Pages local: preview `pages-local` (copiar antes a
+  `data/_pages_local/lynx-market` como en `pages.yml`).
+- Auditoría, cambios a conservar, mejoras y tier list de proveedores: `docs/auditoria-20261205.md`.
+
 ## Estado comprobado: plantilla oficial del portafolio (2-dic-2026)
 
 - Plantilla oficial del equipo (`Downloads/PORTAFOLIO DE INVERSIÓN FINAL.xlsx`, copia en `entregables/plantilla_oficial/`)
