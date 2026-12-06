@@ -171,7 +171,7 @@ Pruebas: Python 971 aprobadas antes de los cambios + 5 de Ficha y fundamentales;
 
 **Público**: página, demo, `sw.js`, banner, vista previa social, repositorio y YouTube responden 200. Demo estática: 0 faltantes, 0 errores.
 **Terminal local**: estado, cartera, propuestas, plan de acción, riesgo, universo, aprendizaje, portafolios, macro, ficha y backtests responden 200.
-**Seguridad**: ningún `.env`, `local.toml` ni `equipo.json` versionado; patrones de claves solo en el escáner y sus pruebas.
+**Seguridad**: historial completo de Git (todas las ramas, 341,852 líneas de diferencias) sin secretos con los patrones de `scripts/escanear_secretos.py`; ningún `.env`, `local.toml` ni `equipo.json` versionado; patrones de claves solo en el escáner y sus pruebas.
 **Pruebas**: Python 974 sin fallas (pytest código 0); Node 56/56.
 
 **Hallazgo que decide el usuario**: la carpeta de Drive y el ZIP están compartidos como «cualquier persona con el enlace puede
