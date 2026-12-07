@@ -200,3 +200,4 @@ La carpeta de entregables de Drive pasó de «cualquiera con el enlace: editor»
 se comprobaron los 17 archivos y carpetas que cita el mensaje a la maestra, y todos tienen el rol `reader`. Los enlaces no cambian.
 En el mensaje final, los tres Google Docs (informe, guion de la exposición y guion del video) se citan con `/view` en vez de
 `/edit`, y la frase quedó así: «Cualquier persona con el enlace puede ver los archivos (solo lectura)».
+Verificación sin sesión (curl): los 19 enlaces del mensaje responden 200 con el título del archivo correcto.

@@ -57,6 +57,9 @@ El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, pue
   color en el XML y comprueba que fórmulas y forma no cambien (respaldo `*_antes_colores.xlsx`). El generador de la terminal
   (`terminal/excel_markowitz.py`) ya no usa verde, azul ni naranja; entradas en gris muy claro con borde rojo punteado.
 - Excel y ZIP reemplazados en Drive con los mismos enlaces. Impreso solo el juego para la maestra; el guion va en digital.
+- Drive de entregables en **solo lectura** («cualquiera con el enlace: lector»; los archivos lo heredan). Mensaje final con
+  los Docs en `/view`; los 19 enlaces abren sin sesión. Imprimir solo
+  `entregables/entrega_final_8dic/1_Impreso/01_Juego_para_la_maestra_1_copia.pdf` (1 copia, 29 págs.).
 
 ## Estado comprobado: auditoría de pendientes (6-dic-2026, tarde)
 
