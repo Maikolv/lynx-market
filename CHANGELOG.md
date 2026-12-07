@@ -2,6 +2,11 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 6-dic-2026 (noche) — Drive en solo lectura y guion con 16 instrumentos
+
+- Carpeta de entregables en Drive en solo lectura; mensaje final con los Docs en `/view` y los 19 enlaces verificados sin sesión.
+- Guion: el bloque 7 decía «tomó nuestros 12 instrumentos» y la tarjeta 16; ahora dice que partió de 12 y los completó hasta 16 con el Ranking. Google Doc, PDF y ZIP reemplazados en Drive con los mismos enlaces.
+
 ## 6-dic-2026 (noche) — Excel en la paleta del proyecto
 
 - `scripts/recolorear_excel.py`: lleva cualquier .xlsx a blanco, rojo, negro y gris cambiando solo valores de color y verificando que fórmulas y forma no cambien.

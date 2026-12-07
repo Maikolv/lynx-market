@@ -60,6 +60,8 @@ El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, pue
 - Drive de entregables en **solo lectura** («cualquiera con el enlace: lector»; los archivos lo heredan). Mensaje final con
   los Docs en `/view`; los 19 enlaces abren sin sesión. Imprimir solo
   `entregables/entrega_final_8dic/1_Impreso/01_Juego_para_la_maestra_1_copia.pdf` (1 copia, 29 págs.).
+- Guion de la exposición corregido a **16 instrumentos** (bloque 7: «partió de nuestros 12, los completó hasta 16 con el
+  Ranking»; `scripts/guion_exposicion.cjs`). Google Doc, PDF y ZIP reemplazados en Drive con los mismos enlaces, en solo lectura.
 
 ## Estado comprobado: auditoría de pendientes (6-dic-2026, tarde)
 
