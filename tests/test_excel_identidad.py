@@ -17,7 +17,7 @@ def test_plantilla_identidad_y_formas():
         assert ws["A1"].font.color.rgb.endswith("FFFFFF")
         assert ws.sheet_properties.tabColor.rgb.endswith(excel_markowitz.MARCA)
     celdas = [c for ws in wb.worksheets for fila in ws.iter_rows() for c in fila]
-    entradas = [c for c in celdas if c.fill.fgColor.rgb and c.fill.fgColor.rgb.endswith("FFF5F5")]
+    entradas = [c for c in celdas if c.fill.fgColor.rgb and c.fill.fgColor.rgb.endswith("F5F5F4")]
     resultados = [c for c in celdas if c.fill.fgColor.rgb and c.fill.fgColor.rgb.endswith(excel_markowitz.GRIS_RESULTADO)]
     assert entradas and all(c.border.left.style == "dashed" for c in entradas)
     assert resultados and all(c.border.bottom.style == "double" and c.font.bold for c in resultados)

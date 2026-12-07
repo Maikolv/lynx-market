@@ -39,7 +39,7 @@ from .config import CONFIG_DIR
 # línea y negritas), no solo por color. Contraste: blanco sobre NEGRO 17:1, blanco sobre GRIS_CAB 15:1, ROJO_TEXTO 6.5:1.
 MARCA, TEXTO, TEXTO_2, BORDE = "D94848", "111318", "4A505A", "C9CBD0"
 NEGRO, GRIS_CAB, ROJO_TEXTO, GRIS_RESULTADO = "121419", "1B1E24", "B42626", "ECECE9"
-POSITIVO, SERIE_1, SERIE_2 = "1D6B3A", "1F5F8B", "B0600F"
+SERIE_1, SERIE_2 = "111318", "9AA0A8"  # negro y gris medio: solo blanco, rojo, negro y gris
 FUENTE = "Segoe UI"
 NEGRITA = Font(name=FUENTE, bold=True, color=TEXTO)
 TITULO = Font(name=FUENTE, bold=True, size=15, color="FFFFFF")
@@ -48,7 +48,7 @@ SUAVE = Font(name=FUENTE, size=10, color=TEXTO_2)
 FUENTE_CAB = Font(name=FUENTE, bold=True, color="FFFFFF")
 BANDA = PatternFill("solid", fgColor=NEGRO)
 CABECERA = PatternFill("solid", fgColor=GRIS_CAB)
-ENTRADA = PatternFill("solid", fgColor="FFF5F5")      # editable: relleno muy claro + borde rojo punteado
+ENTRADA = PatternFill("solid", fgColor="F5F5F4")      # editable: gris muy claro + borde rojo punteado
 RESULTADO = PatternFill("solid", fgColor=GRIS_RESULTADO)  # resultado: gris claro + negritas + doble línea inferior
 LINEA = Side(style="thin", color=BORDE)
 PUNTEADA = Side(style="dashed", color=ROJO_TEXTO)

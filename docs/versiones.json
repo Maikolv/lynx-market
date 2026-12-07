@@ -2,6 +2,14 @@
   "preambulo": "# Changelog\r\n\r\nFormato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.\r\n\r\n",
   "versiones": [
     {
+      "version": "117",
+      "fecha": "6-dic-2026",
+      "titulo": "Excel en la paleta del proyecto",
+      "commit": null,
+      "cifras": {},
+      "texto": "## 6-dic-2026 (noche) — Excel en la paleta del proyecto\n\n- `scripts/recolorear_excel.py`: lleva cualquier .xlsx a blanco, rojo, negro y gris cambiando solo valores de color y verificando que fórmulas y forma no cambien.\n- Los cinco Excel de la entrega y el ZIP, recoloreados y reemplazados en Drive con los mismos enlaces.\n- `terminal/excel_markowitz.py` sin verde, azul ni naranja.\n- Pruebas: 977 aprobadas (47 min); Node 56/56.\n"
+    },
+    {
       "version": "116",
       "fecha": "6-dic-2026",
       "titulo": "Auditoría de cierre y entregables de Drive sincronizados",

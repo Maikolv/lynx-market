@@ -179,3 +179,17 @@ Pruebas: Python 971 aprobadas antes de los cambios + 5 de Ficha y fundamentales;
 
 **Fuera de alcance sin decisión o sin mercado**: B1 (BMV completa, de pago), B2 (hora de resultados sin fuente gratuita),
 B8 (requiere mercado abierto), B10 (tiempo real, de pago) y la vista previa social (ajuste de la cuenta de GitHub).
+
+## 8. Excel en la paleta del proyecto (6-dic-2026, noche)
+
+Los cinco Excel de la entrega (Gemini, plantilla oficial, portafolio definitivo, revisión de Gemini y propuesta de Markowitz)
+traían azules, verdes, amarillos y naranjas (encabezados de Gemini, tema de Office, paleta heredada y comentarios).
+`scripts/recolorear_excel.py` cambia solo los valores de color del XML: neutros y tokens de DESIGN.md se conservan, los rojos
+pasan a #D94848/#B42626 y cualquier otro tono al gris de la misma luminancia (el contraste con el texto no cambia); el acento 1
+del tema pasa al rojo de marca. Una verificación interna exige que, fuera de los colores, cada parte del libro sea idéntica.
+Resultado: 0 colores fuera de blanco, rojo, negro y gris. El generador `terminal/excel_markowitz.py` dejó de usar verde, azul y
+naranja (series en negro y gris; entradas en gris muy claro con borde rojo punteado).
+
+Drive: los cinco Excel y el ZIP reconstruido se reemplazaron con los mismos enlaces. Juego para la maestra regenerado (29 págs.).
+Pruebas: 977 aprobadas (47 min); Node 56/56; 3 pruebas nuevas o ajustadas (`tests/test_recolorear_excel.py`, `tests/test_excel_identidad.py`).
+No se recolorearon `docs/terminal-pro-20261101-evidencia/excel/*` (evidencia histórica «antes/después» del 1-nov).

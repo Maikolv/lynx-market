@@ -51,12 +51,19 @@ Antes de leer archivos completos, busca el fragmento mínimo con
 `uv run python scripts/indice_contexto.py buscar "<tema>"` (ver `docs/token-budget.md`).
 El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, puerto 8765).
 
+## Estado comprobado: Excel en la paleta del proyecto (6-dic-2026, noche)
+
+- Los cinco Excel de la entrega usan solo blanco, rojo, negro y gris: `scripts/recolorear_excel.py` cambia solo valores de
+  color en el XML y comprueba que fórmulas y forma no cambien (respaldo `*_antes_colores.xlsx`). El generador de la terminal
+  (`terminal/excel_markowitz.py`) ya no usa verde, azul ni naranja; entradas en gris muy claro con borde rojo punteado.
+- Excel y ZIP reemplazados en Drive con los mismos enlaces. Impreso solo el juego para la maestra; el guion va en digital.
+
 ## Estado comprobado: auditoría de pendientes (6-dic-2026, tarde)
 
 - Cerrados B3 (Banxico SIE activo: tasa objetivo, bono M 10 años, INPC), B4 (textos del Reto en la interfaz), B6/B7 (demo con
   service worker y sus íconos rojos) y B9 (`terminal/fundamentales_sec.py`: SEC XBRL en la Ficha). Abiertos B1, B2, B8, B10.
 - Excel de Gemini con `_xlfn.` corregido y Re(P) del portafolio definitivo ensanchada; ambos reemplazados en Drive (mismo
-  enlace). El ZIP de Drive aún trae las versiones anteriores. Detalle: `docs/auditoria-20261205.md` §6.
+  enlace); el ZIP de Drive ya trae las versiones corregidas. Detalle: `docs/auditoria-20261205.md` §6–§8.
 
 ## Estado comprobado: accesos locales en azul, red privada e impresión (6-dic-2026)
 
