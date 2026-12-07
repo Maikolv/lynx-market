@@ -2,6 +2,11 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 7-dic-2026 — Verificación final de la entrega
+
+- Cifras del mensaje de estudio del equipo cotejadas contra el guion en PDF: todas coinciden.
+- Los 19 enlaces del mensaje a la maestra (y la terminal en línea) responden 200 sin sesión, con el título del archivo correcto.
+
 ## 6-dic-2026 (noche) — Drive en solo lectura y guion con 16 instrumentos
 
 - Carpeta de entregables en Drive en solo lectura; mensaje final con los Docs en `/view` y los 19 enlaces verificados sin sesión.
