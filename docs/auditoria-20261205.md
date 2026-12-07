@@ -201,3 +201,6 @@ se comprobaron los 17 archivos y carpetas que cita el mensaje a la maestra, y to
 En el mensaje final, los tres Google Docs (informe, guion de la exposición y guion del video) se citan con `/view` en vez de
 `/edit`, y la frase quedó así: «Cualquier persona con el enlace puede ver los archivos (solo lectura)».
 Verificación sin sesión (curl): los 19 enlaces del mensaje responden 200 con el título del archivo correcto.
+Guion corregido: el bloque 7 decía «tomó nuestros 12 instrumentos» y la tarjeta «16 instrumentos»; ahora dice «partió de nuestros
+12 instrumentos, los completó hasta 16 con los mejores del Ranking» (`scripts/guion_exposicion.cjs`). Google Doc, PDF y ZIP
+(99,572,623 bytes, SHA-256 `590b091f…b929`) actualizados en Drive con los mismos enlaces; siguen en solo lectura.
