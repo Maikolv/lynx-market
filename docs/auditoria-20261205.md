@@ -193,3 +193,10 @@ naranja (series en negro y gris; entradas en gris muy claro con borde rojo punte
 Drive: los cinco Excel y el ZIP reconstruido se reemplazaron con los mismos enlaces. Juego para la maestra regenerado (29 págs.).
 Pruebas: 977 aprobadas (47 min); Node 56/56; 3 pruebas nuevas o ajustadas (`tests/test_recolorear_excel.py`, `tests/test_excel_identidad.py`).
 No se recolorearon `docs/terminal-pro-20261101-evidencia/excel/*` (evidencia histórica «antes/después» del 1-nov).
+
+## 9. Drive en solo lectura (6-dic-2026, noche)
+
+La carpeta de entregables de Drive pasó de «cualquiera con el enlace: editor» a «lector». Los archivos heredan el permiso:
+se comprobaron los 17 archivos y carpetas que cita el mensaje a la maestra, y todos tienen el rol `reader`. Los enlaces no cambian.
+En el mensaje final, los tres Google Docs (informe, guion de la exposición y guion del video) se citan con `/view` en vez de
+`/edit`, y la frase quedó así: «Cualquier persona con el enlace puede ver los archivos (solo lectura)».
