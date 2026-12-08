@@ -64,10 +64,12 @@ El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, pue
   Claude Opus 5.5, Sonnet 5, Fable 5.2 y Codex con cita APA; proceso con el humano en el ciclo, reflexión y comprobación de fuentes);
   Referencias pasa a 6. **Sin anexo de videos**: los videos solo van en la hoja de QR; la plantilla oficial pasa a anexo F.
 - Pitch progresivo **Excel → Gema → terminal** (`scripts/pitch_bloques.cjs`, fuente única del pitch y de la tabla de la fase 6).
-- Video de fondo de 5:00 sincronizado con el pitch (`scripts/video_fondo_repentina.py`; terminal en 1080p con
-  `FORMATO=completo node scripts/grabar_terminal.cjs`): YouTube no listado https://youtu.be/bHqeOfkxqHc con miniatura, y en Drive.
+- Video de fondo **v2** (5:00, 1920×1080, CRF 14; `scripts/video_fondo_repentina.py`): tarjeta 1600×880 a la misma escala en
+  todos los tramos, sin pestañas, barra de tareas, cursor ni barra lateral de Gemini (chat cosido en `data/medios/video/fondo2/`).
+  YouTube no listado https://youtu.be/yPumX0c2tbM con miniatura; el anterior (bHqeOfkxqHc, mostraba chats) quedó **privado**, no borrado.
+  Drive con el mismo enlace (66.7 MB). Evidencia de la repentina recortada sin la barra lateral (originales en `data/medios/evidencia_original/`).
 - Hoja de QR (26 recursos) también en carta a 300 ppp: `HOJA=carta node scripts/qr_entrega.cjs` → 2550 × 3300 px.
-- ZIP de Drive con 45 archivos (130.9 MB), mismo enlace. Pendiente: el Google Doc del informe conserva la versión anterior (sin declaratoria).
+- ZIP con 45 archivos (173.5 MB: video v2, evidencia, PDF y QR nuevos), mismo enlace; respaldo previo en `data/medios/`. Pendiente: el Google Doc del informe conserva la versión anterior (sin declaratoria).
 
 ## Estado comprobado: Excel en la paleta del proyecto (6-dic-2026, noche)
 

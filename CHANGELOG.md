@@ -2,6 +2,12 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 8-dic-2026 (noche) — Video de fondo v2 sin chats de Gemini
+
+- Video rehecho: misma escala (tarjeta 1600×880) en todos los tramos, sin datos sensibles (pestañas, barra de tareas, cursor, barra lateral de Gemini), encabezado con pasos, subtítulos y barra de avance; CRF 14. Nueva miniatura.
+- YouTube no listado nuevo y el anterior en privado; Drive reemplazado con el mismo enlace. Evidencia, PDF de la repentina y proyecto integrado sin la barra lateral.
+- Hoja de QR (normal y carta) con el enlace nuevo (26 códigos leídos con OpenCV) y ZIP de 173.5 MB.
+
 ## 8-dic-2026 (tarde) — Declaratoria de IA, pitch progresivo y video de fondo
 
 - Informe: sección 5 «Declaratoria de uso de inteligencia artificial» con todos los modelos (Gemini, Claude Opus 5.5, Sonnet 5, Fable 5.2, Codex), sin anexo de videos (solo en la hoja de QR). Proyecto integrado de 37 páginas.

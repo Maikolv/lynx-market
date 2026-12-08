@@ -1,5 +1,11 @@
 # Historial de estado de actinver-terminal
 
+## Video de fondo v2 de la repentina — 8-dic-2026
+
+- El primer video y la evidencia mostraban la barra lateral de Gemini (títulos de chats). Se recortó la evidencia, se regeneraron
+  el PDF de la repentina y el proyecto integrado (37 págs.) y se rehízo el video: 66,660,573 bytes, 300.0 s, 1920×1080, CRF 14.
+- YouTube: nuevo no listado yPumX0c2tbM; el anterior bHqeOfkxqHc en privado. Drive: video y ZIP reemplazados con el mismo ID.
+
 ## Demo pública completa y cierre del desarrollo — 27-nov-2026
 
 La exportación estática graba 275 respuestas (antes 220), incluidos los cálculos interactivos del modo demo: el
