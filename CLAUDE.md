@@ -51,6 +51,16 @@ Antes de leer archivos completos, busca el fragmento mínimo con
 `uv run python scripts/indice_contexto.py buscar "<tema>"` (ver `docs/token-budget.md`).
 El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, puerto 8765).
 
+## Estado comprobado: Repentina con Gema de Gemini (8-dic-2026)
+
+- Repentina «Finanzas en la Era de la IA» (entrega del PDF 16:00, exposición 17:30, pitch de 5 min). Fases 1–4 con los 10 activos
+  de las etapas 1 y 2 del Reto, cierres mensuales 2026 en MXN (`scripts/repentina_gem.py`): máximo Sharpe 55.60 % / 18.18 % / 2.72;
+  1/N 34.04 % de riesgo y Sharpe 1.55; tope 25 %: Sharpe 2.61.
+- Gema «lynx-market-portafolio-optimo»: Google convirtió las Gems en **habilidades** (aviso en la cuenta); se creó ahí. Su resultado
+  coincide cifra por cifra con Python (pesos, métricas y modo simulador). Evidencia y PDF: `scripts/repentina_pdf.cjs`;
+  pitch: `scripts/pitch_5min.cjs`; QR: `scripts/qr_entrega.cjs` (enlaces en `data/medios/enlaces_entrega.json`).
+- Drive (solo lectura, misma carpeta): proyecto integrado (informe + repentina, 35 págs.), repentina, CSV y pitch. 24 enlaces 200 sin sesión.
+
 ## Estado comprobado: Excel en la paleta del proyecto (6-dic-2026, noche)
 
 - Los cinco Excel de la entrega usan solo blanco, rojo, negro y gris: `scripts/recolorear_excel.py` cambia solo valores de

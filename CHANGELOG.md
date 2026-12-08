@@ -2,6 +2,12 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 8-dic-2026 — Repentina: portafolio óptimo con la Gema de Gemini
+
+- `scripts/repentina_gem.py`: fases 1–4 (10 activos del Reto, 10,000 portafolios, frontera y máximo Sharpe) con comprobaciones internas.
+- Gema creada en Gemini (ahora «habilidades»); resultados idénticos a Python. PDF de evidencia, pitch de 5 min y hoja de 24 QR.
+- Proyecto integrado en Drive (informe + repentina).
+
 ## 7-dic-2026 — Verificación final de la entrega
 
 - Cifras del mensaje de estudio del equipo cotejadas contra el guion en PDF: todas coinciden.
