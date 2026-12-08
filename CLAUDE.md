@@ -59,7 +59,15 @@ El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, pue
 - Gema «lynx-market-portafolio-optimo»: Google convirtió las Gems en **habilidades** (aviso en la cuenta); se creó ahí. Su resultado
   coincide cifra por cifra con Python (pesos, métricas y modo simulador). Evidencia y PDF: `scripts/repentina_pdf.cjs`;
   pitch: `scripts/pitch_5min.cjs`; QR: `scripts/qr_entrega.cjs` (enlaces en `data/medios/enlaces_entrega.json`).
-- Drive (solo lectura, misma carpeta): proyecto integrado (informe + repentina, 35 págs.), repentina, CSV y pitch. 24 enlaces 200 sin sesión.
+- Drive (solo lectura, misma carpeta): proyecto integrado (informe + repentina, **37 págs.**), repentina, CSV, pitch y guion, reemplazados con los mismos enlaces.
+- Informe (`scripts/informe_concurso.cjs`, PDF con Word por COM): **sección 5 «Declaratoria de uso de IA»** (formato UVM: Gemini modo Hydrogen,
+  Claude Opus 5.5, Sonnet 5, Fable 5.2 y Codex con cita APA; proceso con el humano en el ciclo, reflexión y comprobación de fuentes);
+  Referencias pasa a 6. **Sin anexo de videos**: los videos solo van en la hoja de QR; la plantilla oficial pasa a anexo F.
+- Pitch progresivo **Excel → Gema → terminal** (`scripts/pitch_bloques.cjs`, fuente única del pitch y de la tabla de la fase 6).
+- Video de fondo de 5:00 sincronizado con el pitch (`scripts/video_fondo_repentina.py`; terminal en 1080p con
+  `FORMATO=completo node scripts/grabar_terminal.cjs`): YouTube no listado https://youtu.be/bHqeOfkxqHc con miniatura, y en Drive.
+- Hoja de QR (26 recursos) también en carta a 300 ppp: `HOJA=carta node scripts/qr_entrega.cjs` → 2550 × 3300 px.
+- ZIP de Drive con 45 archivos (130.9 MB), mismo enlace. Pendiente: el Google Doc del informe conserva la versión anterior (sin declaratoria).
 
 ## Estado comprobado: Excel en la paleta del proyecto (6-dic-2026, noche)
 

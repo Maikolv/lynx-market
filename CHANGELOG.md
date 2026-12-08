@@ -2,6 +2,13 @@
 
 Formato libre en español (inspirado en Keep a Changelog). Fecha = día del commit, hora de México.
 
+## 8-dic-2026 (tarde) — Declaratoria de IA, pitch progresivo y video de fondo
+
+- Informe: sección 5 «Declaratoria de uso de inteligencia artificial» con todos los modelos (Gemini, Claude Opus 5.5, Sonnet 5, Fable 5.2, Codex), sin anexo de videos (solo en la hoja de QR). Proyecto integrado de 37 páginas.
+- Pitch de 5 min reescrito como progresión Excel → Gema de Gemini → terminal; guion de la exposición sin referencia al anexo F.
+- `scripts/video_fondo_repentina.py`: video de fondo de 5:00 con hojas reales de Excel, capturas de la Gema y grabaciones de la terminal; YouTube no listado con miniatura y en Drive.
+- Hoja de QR en tamaño carta (2550 × 3300 px) y ZIP con 45 archivos, reemplazado en Drive con el mismo enlace.
+
 ## 8-dic-2026 — Repentina: portafolio óptimo con la Gema de Gemini
 
 - `scripts/repentina_gem.py`: fases 1–4 (10 activos del Reto, 10,000 portafolios, frontera y máximo Sharpe) con comprobaciones internas.
