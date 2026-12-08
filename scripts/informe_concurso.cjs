@@ -193,9 +193,13 @@ function plantillaOficial() {
 }
 
 const portada = [
-  new Paragraph({ spacing: { before: 1400, after: 300 }, alignment: AlignmentType.CENTER,
-    children: [new TextRun({ text: "Finanzas en la Era de la IA — Reto Actinver 2026", bold: true, size: 40, color: ROJO })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: "Informe escrito", size: 30 })] }),
+  // Párrafo vacío primero: el ajuste del logo del encabezado acorta la primera línea del cuerpo y descentraba el título.
+  new Paragraph({ spacing: { before: 1100, after: 0 }, children: [] }),
+  new Paragraph({ spacing: { before: 0, after: 300 }, alignment: AlignmentType.CENTER, indent: { left: 0, right: 0, firstLine: 0 },
+    children: [new TextRun({ text: "Finanzas en la Era de la IA", bold: true, size: 40, color: ROJO }),
+      new TextRun({ text: "Reto Actinver 2026", bold: true, size: 40, color: ROJO, break: 1 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, indent: { left: 0, right: 0, firstLine: 0 }, spacing: { after: 600 },
+    children: [new TextRun({ text: "Informe escrito", size: 30 })] }),
   ...[["Nombre del concurso", "Concurso «Finanzas en la Era de la IA» — Reto Actinver 2026"],
     ["Nombre del equipo", eq.equipo],
     ["Nombres completos de los integrantes", eq.integrantes && eq.integrantes.join(", ").replace(/, ([^,]+)$/, " y $1")],

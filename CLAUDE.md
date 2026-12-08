@@ -69,7 +69,8 @@ El arranque para vista previa está en `.claude/launch.json` (`lynx-market`, pue
   YouTube no listado https://youtu.be/yPumX0c2tbM con miniatura; el anterior (bHqeOfkxqHc, mostraba chats) quedó **privado**, no borrado.
   Drive con el mismo enlace (66.7 MB). Evidencia de la repentina recortada sin la barra lateral (originales en `data/medios/evidencia_original/`).
 - Hoja de QR (26 recursos) también en carta a 300 ppp: `HOJA=carta node scripts/qr_entrega.cjs` → 2550 × 3300 px.
-- ZIP con 45 archivos (173.5 MB: video v2, evidencia, PDF y QR nuevos), mismo enlace; respaldo previo en `data/medios/`. Pendiente: el Google Doc del informe conserva la versión anterior (sin declaratoria).
+- Portada del informe con el título centrado en dos líneas (párrafo vacío antes: el ajuste del logo acortaba la primera línea). PDF de los 26 QR en Drive (archivo nuevo).
+- ZIP local con 46 archivos (173.5 MB: video v2, informe, evidencia, PDF y QR nuevos); **pendiente subirlo a Drive** (mismo enlace). Respaldo previo en `data/medios/`. Pendiente: el Google Doc del informe conserva la versión anterior (sin declaratoria).
 
 ## Estado comprobado: Excel en la paleta del proyecto (6-dic-2026, noche)
 
