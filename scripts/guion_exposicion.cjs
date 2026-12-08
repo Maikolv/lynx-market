@@ -102,7 +102,7 @@ const BLOQUES = [
     notas: ["Si marcan el portafolio idóneo como principal, el plan de acción y Telegram comparan contra sus pesos."] },
   { tit: "9. Reflexión y cierre", min: "9:45–11:00", quien: CAMILA,
     dice: "Aprendimos que el riesgo de concentración se mide antes de buscar rendimiento, que siempre hay que comparar contra una referencia simple y que la IA acelera el análisis pero no adivina el futuro. Ningún modelo superó con claridad a repartir el dinero en partes iguales, y lo declaramos. Gracias: esto fue Lynx Market.",
-    muestra: "Video del proyecto (4 min 11 s) si hay tiempo, o su versión corta; enlace en el anexo F.",
+    muestra: "Video del proyecto (4 min 11 s) si hay tiempo, o su versión corta; enlace en la hoja de recursos con QR.",
     notas: ["Errores: tope por emisora demasiado alto, reacción tardía a la caída del sector, posiciones pequeñas sin valor informativo (SLV, ACTDUAL, PFE).",
       "Cerrar con el aviso: no es asesoría de inversión."] },
 ];

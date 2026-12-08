@@ -188,7 +188,7 @@ function plantillaOficial() {
     fuente(`Investing.com (cierres de fin de mes); cálculos de la plantilla y de Lynx Market; Sharpe con CETES 28 de ${pct(po.rf_anual)} anual. Riesgo de la plantilla original con la fórmula poblacional, como en el Excel.`),
     p(`La versión definitiva aplica esas correcciones: convierte las emisoras de EE. UU. a pesos con el tipo de cambio de cada mes, usa los 10 meses completos (sin el diciembre parcial), calcula la covarianza con fórmulas muestrales y agrega la tasa libre de riesgo y el Sharpe. Con un tope de 25 % por emisora, el Solver reparte ${pesosTxt(def.pesos)}: rendimiento esperado de ${pct(def.re)} mensual, riesgo de ${pct(def.ri)} y Sharpe de ${def.sharpe.toFixed(2)}.`),
     p(`Para ponderar mejor, el libro trae también los cierres diarios de Investing.com del ${fcorta(po.desde)} al ${fcorta(po.hasta)} de ${po.universo.n} emisoras de la cronología del Reto y de algunas candidatas (Walmart, Costco, Procter & Gamble y Disney), comparados contra los datos que ya tenía Lynx Market. Con ${po.universo.dias} días y un tope de 10 %, el portafolio de máximo Sharpe de todo ese universo tiene un rendimiento esperado anual de ${pct(po.universo.e, 1)} y un riesgo de ${pct(po.universo.s, 1)}. Son cifras del pasado: un año muy bueno para estas emisoras no se repite por sí solo.`),
-    vineta([b("Archivos: "), "Plantilla_Oficial_Lynx_Market.xlsx (la plantilla del equipo con el diseño de Lynx Market), Revision_Gemini_Plantilla_Oficial.xlsx (confirmaciones y correcciones de Gemini en comentarios) y Portafolio_Definitivo_Lynx_Market.xlsx (versión definitiva con Solver precargado). Ver el anexo G."]),
+    vineta([b("Archivos: "), "Plantilla_Oficial_Lynx_Market.xlsx (la plantilla del equipo con el diseño de Lynx Market), Revision_Gemini_Plantilla_Oficial.xlsx (confirmaciones y correcciones de Gemini en comentarios) y Portafolio_Definitivo_Lynx_Market.xlsx (versión definitiva con Solver precargado). Ver el anexo F."]),
     vineta([b("Quién hizo qué: "), "la plantilla la armó el equipo; Gemini la revisó; los libros con el diseño y los cierres diarios los generó Lynx Market, programado con Claude y Codex. Codex revisó además el cálculo de la ponderación."])];
 }
 
@@ -302,7 +302,7 @@ const final = [h1("4. Informe final (Entregable 3)"),
   ...captura("p124_0.png", "Figura 8. Portafolio el 10-nov-2026 tras iniciar la rotación (corte O37, evidencia E068)."),
   ...captura("p126_0.png", "Figura 9. Portafolio el 11-nov-2026, 10:36 (corte O38, evidencia E070)."),
   p("Nota: las pantallas del portal no muestran el nombre del equipo; el código y el nickname se anotan en el anexo B."),
-  p("La gráfica general del comportamiento del portafolio está en la sección 4.1. El video del proyecto, en formato horizontal y vertical, está en el anexo F con enlace y código QR."),
+  p("La gráfica general del comportamiento del portafolio está en la sección 4.1. Los videos del proyecto no se incluyen en este documento: se consultan desde la hoja de recursos con códigos QR que acompaña la entrega."),
   h2("4.4 Reflexión final"),
   vineta([b("Decisiones clave: "), "concentrar casi 50 % en MU al inicio (mayor impacto negativo) y rotar a consumo y salud en la última semana (redujo la volatilidad, pero tarde)."]),
   vineta([b("Errores: "), "no limitar el peso por emisora por debajo del tope del Reto; reaccionar a la caída del sector después y no antes; tomar posiciones pequeñas de bajo valor informativo (SLV, ACTDUAL, PFE)."]),
@@ -311,13 +311,40 @@ const final = [h1("4. Informe final (Entregable 3)"),
   ...(eq.constancias ? [vineta([b("Formación: "), `durante el Reto completamos ${eq.constancias.cursos.length} cursos de ${eq.constancias.emisor} (análisis técnico, ETFs, fondos, portafolios y planeación financiera); las constancias están en el anexo D.`])] : []),
   h2("4.5 Nota sobre el uso de la inteligencia artificial"),
   p("La inteligencia artificial fue una herramienta de apoyo, no la autora del trabajo. El equipo definió el perfil de inversión, eligió las emisoras, decidió cada compra y venta, y la capturó a mano en el simulador del Reto; ninguna operación la ejecutó una IA. Para el concurso usamos Gemini: con los cierres de los 16 instrumentos generó el código de optimización en Python (SciPy, 500 puntos de inicio) y el Excel con Solver del portafolio óptimo de Markowitz, y comprobó que es el máximo global. Ese portafolio lo ingresamos en Lynx Market sin modificar el programa. Lynx Market se programó antes con los asistentes Claude y Codex; ahí calculamos indicadores y ordenamos los datos del Reto."),
-  p("Todas las cifras de este informe se comprobaron contra las capturas del portal y fuentes oficiales (SEC EDGAR, Banxico y la ficha de Actinver), y las interpretaciones, conclusiones y errores son responsabilidad del equipo. Usamos la IA para trabajar más rápido y con más orden, no para sustituir nuestro criterio."),
+  p("Todas las cifras de este informe se comprobaron contra las capturas del portal y fuentes oficiales (SEC EDGAR, Banxico y la ficha de Actinver), y las interpretaciones, conclusiones y errores son responsabilidad del equipo. Usamos la IA para trabajar más rápido y con más orden, no para sustituir nuestro criterio. La declaratoria completa, con cada modelo utilizado, está en la sección 5."),
   ...propuesta(),
   ...plantillaOficial(),
   new Paragraph({ children: [new PageBreak()] })];
 
 // APA 7: orden alfabético, sangría francesa y cursivas marcadas con *…*.
-const refs = [h1("5. Referencias"),
+// Declaratoria de uso de IA (formato UVM): modelos con cita, proceso con el humano en el ciclo, reflexión y comprobación de fuentes.
+const declaratoria = [h1("5. Declaratoria de uso de inteligencia artificial"),
+  p("El equipo Lynx Market declara que utilizó herramientas de inteligencia artificial generativa como apoyo en este trabajo, en los términos que se describen a continuación. Ninguna IA tomó decisiones de inversión ni ejecutó operaciones: todas las compras y ventas del Reto las decidió y capturó el equipo a mano en el simulador de Actinver."),
+  h2("5.1 Modelos utilizados y cita en formato institucional"),
+  tabla(["Modelo", "Cita (APA 7)", "Para qué se usó"], [
+    ["Gemini, modo «Hydrogen» (Google), plan Plus", "Google. (2026). Gemini [Modelo de lenguaje de gran tamaño]. https://gemini.google.com. Consultado del 28 de noviembre al 8 de diciembre de 2026.", "Revisó celda por celda la plantilla oficial de Excel; generó el código de optimización en Python y el Excel con Solver del portafolio óptimo; es la Gema «lynx-market-portafolio-optimo» de la repentina (fases 1 a 5)."],
+    ["Claude Opus 5.5 (Anthropic), en Claude Code", "Anthropic. (2026). Claude Opus 5.5 [Modelo de lenguaje de gran tamaño]. https://claude.ai. Consultado de septiembre al 8 de diciembre de 2026.", "Programó la mayor parte de la terminal Lynx Market. Como apoyo al equipo: borradores del informe, los guiones y el pitch; edición del video; hoja de códigos QR; verificación de cifras y enlaces."],
+    ["Claude Sonnet 5 y Claude Fable 5.2 (Anthropic)", "Anthropic. (2026). Claude Sonnet 5; Claude Fable 5.2 [Modelos de lenguaje de gran tamaño]. https://claude.ai. Consultados en octubre y noviembre de 2026.", "Partes del código de la terminal y una revisión de mejoras (validación fuera de muestra de las reglas de riesgo)."],
+    ["Codex (OpenAI)", "OpenAI. (2026). Codex [Agente de programación basado en modelos de lenguaje]. https://openai.com/codex. Consultado de octubre a diciembre de 2026.", "Programó y revisó módulos de la terminal y revisó el script que arma la plantilla oficial del portafolio."]],
+    [2100, 3500, 3238]),
+  h2("5.2 Descripción del proceso (humano en el ciclo)"),
+  p("Construimos el proyecto en tres pasos, de lo manual a lo automático, y en cada uno la IA propuso y el equipo decidió:"),
+  vineta([b("Paso 1 · Excel: "), "llenamos la plantilla oficial con los precios de Investing.com y calculamos rendimientos, covarianza y el portafolio con Solver. Le pedimos a Gemini que revisara cada celda; marcó correcciones en comentarios (por ejemplo, el riesgo del portafolio bajó de 9.06 % a 2.21 % al corregir los pesos). Revisamos cada corrección, recalculamos el libro y decidimos cuáles aceptar."]),
+  vineta([b("Paso 2 · Gema de Gemini: "), "escribimos las instrucciones de la Gema y le dimos el archivo de precios. Ejecutó las fases 1 a 4 y la usamos como simulador (tope de 25 % por emisora y $1,000,000). No le creímos a ciegas: recalculamos todo con nuestro propio código en Python y las 19 cifras comparadas coincidieron. Cuando Google convirtió las Gems en habilidades, adaptamos la Gema a ese formato."]),
+  vineta([b("Paso 3 · Terminal Lynx Market: "), "le dimos a Claude y a Codex los requisitos (solo informar y simular, datos legales y gratuitos, nunca enviar órdenes) y revisamos lo que programaron con pruebas automáticas. Cuando los modelos no mostraron ventaja fuera de muestra frente a repartir en partes iguales, lo declaramos en vez de ocultarlo."]),
+  vineta([b("Apoyo al equipo: "), "Claude preparó borradores del informe, del guion, del pitch y del video. El equipo los leyó, corrigió errores (por ejemplo, el guion decía 12 instrumentos y lo corregimos a 16) y aprobó la versión final de cada texto."]),
+  p("En todo momento el equipo dirigió el proceso, validó la información, decidió qué incluir o descartar y asume la responsabilidad de la coherencia y la veracidad del trabajo final."),
+  h2("5.3 Reflexión sobre ventajas, limitaciones y aprendizajes"),
+  p("La principal ventaja fue la velocidad: la IA convirtió en minutos tareas de horas, como revisar una plantilla completa o recalcular la frontera eficiente con otro tope. También nos dio una segunda opinión: usar modelos distintos (Gemini, Claude y Codex) nos permitió que uno revisara el trabajo del otro. Las limitaciones fueron reales: Gemini entregó un Excel con funciones que fallaban en otros programas y hubo que corregirlas; las herramientas cambian sin aviso (las Gems pasaron a ser habilidades); y ningún modelo pudo predecir el mercado: con 11 meses de datos el error de estimación es grande y ningún modelo superó con claridad a la cartera equiponderada fuera de muestra. Aprendimos que la IA amplifica el trabajo solo cuando el equipo entiende lo que pide y comprueba lo que recibe; el criterio, las decisiones y los errores siguen siendo nuestros."),
+  h2("5.4 Comprobación de fuentes"),
+  p("Verificamos lo que generó la IA contra fuentes académicas y oficiales:"),
+  vineta([b("Markowitz (1952): "), "el modelo de media y varianza, la frontera eficiente y la diversificación que calcula la Gema siguen su planteamiento original."]),
+  vineta([b("DeMiguel, Garlappi y Uppal (2009): "), "justifica comparar siempre contra la cartera 1/N; con esa referencia evaluamos fuera de muestra lo que propuso cada modelo."]),
+  vineta([b("Ledoit y Wolf (2004): "), "respalda el ajuste de la matriz de covarianza que usa la terminal cuando hay pocos datos."]),
+  vineta([b("Datos: "), "precios de Investing.com, tasa de CETES 28 de Banxico y reportes de la SEC (EDGAR); cada cifra del informe se cotejó con las capturas del portal del Reto, y los resultados de la Gema se recalcularon de forma independiente en Python."]),
+  new Paragraph({ children: [new PageBreak()] })];
+
+const refs = [h1("6. Referencias"),
   ...["Actinver. (2026). *Reto Actinver 2026: bases y mecánica*. https://www.retoactinver.com/web/reto-actinver/bases-y-mecanica",
     "DeMiguel, V., Garlappi, L., & Uppal, R. (2009). Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? *The Review of Financial Studies, 22*(5), 1915–1953. https://doi.org/10.1093/rfs/hhm075",
     "Investing.com. (2026). *Datos históricos de acciones, ETF y USD/MXN* [Base de datos]. https://www.investing.com/equities/",
@@ -353,11 +380,7 @@ const anexos = [h1("Anexos"),
     : [p("Sección opcional según el formato; el equipo no incluye evidencias de asesorías.")]),
   h2("E. Herramienta de apoyo"), p("Lynx Market (proyecto independiente, sin afiliación con Grupo Actinver): https://github.com/Maikolv/lynx-market. Solo informa y simula; no envía órdenes."),
   p("Demo en línea, sin instalar nada y con datos simulados: https://maikolv.github.io/lynx-market/terminal/. Tiene las secciones de la terminal local y permite probar el generador de portafolios con Markowitz, las simulaciones, el backtesting y el asistente."),
-  ...(VIDEOS.length ? [h2("F. Videos del proyecto"),
-  p(`El video presenta el proyecto con la estética de la terminal: grabaciones de Lynx Market en la computadora del equipo (solo lectura) y las gráficas del informe (datos reales del Reto). ${VERSION ? "El video lleva las voces de los cuatro integrantes y se entrega en formato horizontal (presentación y YouTube) y vertical (TikTok)." : "Hay dos versiones de voz, cada una en formato horizontal para YouTube y vertical para TikTok."} Escanea el código QR o abre el enlace.`),
-  tablaVideos(),
-  fuente("Google Drive y YouTube «no listado»: los ve cualquier persona con el enlace; los mismos archivos MP4 van en el ZIP de la entrega.")] : []),
-  ...(po ? [h2("G. Plantilla oficial del portafolio (Excel)"),
+  ...(po ? [h2("F. Plantilla oficial del portafolio (Excel)"),
     p("Tres libros con el diseño de Lynx Market, en la carpeta «Plantilla oficial del portafolio» de Drive y en la carpeta plantilla_oficial del ZIP:"),
     tabla(["Archivo", "Contenido"], [
       ["Plantilla_Oficial_Lynx_Market.xlsx", "La plantilla del equipo tal como se entregó: precios de Investing.com, rendimientos, covarianza, proporciones y Re, Var y RI del portafolio."],
@@ -376,7 +399,7 @@ const doc = new Document({
   sections: [{ properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1417, right: 1701, bottom: 1417, left: 1701, header: 708, footer: 708 } } },
     headers: { default: new Header({ children: [new Paragraph("ENCABEZADO")] }) },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ children: [PageNumber.CURRENT] })] })] }) },
-    children: [...portada, ...indice, ...resumen, ...plan, ...seg, ...final, ...refs, ...anexos] }],
+    children: [...portada, ...indice, ...resumen, ...plan, ...seg, ...final, ...declaratoria, ...refs, ...anexos] }],
 });
 
 (async () => {

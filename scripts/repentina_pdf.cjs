@@ -146,12 +146,8 @@ ${tabla(["Cifra", "Gema de Gemini", "Python del equipo (scripts/repentina_gem.py
 la Gema y los Excel del portafolio óptimo son de Gemini.</p>
 
 <h2 class="salto">Fase 6 · Pitch de 5 minutos</h2>
-${tabla(["Tiempo", "Quién", "Qué decimos y mostramos"], [
-  ["0:00–0:40", "Miguel", "Equipo Lynx Market. El reto: el mejor equilibrio entre riesgo y rendimiento sin depender de una sola apuesta. Nuestra lección del Reto: casi 50 % en Micron nos costó −21.56 %."],
-  ["0:40–1:30", "Daniela", "Fases 1 y 2: los 10 activos de las etapas 1 y 2, cierres mensuales de 2026 en pesos, rendimiento y volatilidad anualizados, covarianza. XOM y PFE se mueven al revés que MU, AMD y AMAT."],
-  ["1:30–2:30", "Valeria", "Fases 3 y 4: 10,000 portafolios aleatorios sin cortos, la frontera eficiente y el máximo Sharpe: " + pct(r.optimo.rend, 1) + " de rendimiento, " + pct(r.optimo.riesgo, 1) + " de riesgo, Sharpe " + r.optimo.sharpe.toFixed(2) + " contra " + r.uno_n.sharpe.toFixed(2) + " de 1/N."],
-  ["2:30–4:00", "Miguel", "Fase 5 en vivo: la Gema de Gemini. Le damos el archivo, calcula y explica; en modo simulador cambiamos el tope a 25 % y el monto a $1,000,000. Coincide con nuestro Python y con Lynx Market."],
-  ["4:00–5:00", "Camila", "Cierre: diversificar baja el riesgo más que cualquier acción sola; la IA acelera el análisis pero no adivina el futuro (11 meses de datos). No es asesoría de inversión. Gracias."]])}
+<p>Ruta del proyecto, de lo manual a lo automático: <b>1) Excel → 2) Gema de Gemini → 3) terminal Lynx Market</b>.</p>
+${tabla(["Tiempo", "Quién", "Qué decimos y mostramos"], require("./pitch_bloques.cjs")(r).bloques.map((x) => [x[0], x[1], x[5]]))}
 
 <h2>Límites</h2>
 <p>Son 11 rendimientos mensuales: los promedios y la covarianza tienen mucho error de estimación y el pasado no garantiza resultados.
